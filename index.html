@@ -1,0 +1,2886 @@
+<!doctype html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>이호선상담소 신청 전 프리심리테스트</title>
+<style>
+  :root {
+    --bg: #FBF3E7;
+    --surface: #FFFCF6;
+    --surface-2: #F5E8D6;
+    --ink: #2A1810;
+    --muted: #7C6553;
+    --line: #E7D5BF;
+    --accent: #9E3B2B;
+    --accent-soft: #F8E2D8;
+    --gold: #B0832F;
+    --gold-soft: #F9EDD2;
+    --warm: #C0562F;
+    --warm-soft: #FBE5DA;
+    --anx: #6B4E7A;
+    --anx-soft: #F0E7F3;
+    --shadow: 0 10px 26px rgba(74, 38, 22, 0.07);
+    --radius: 20px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #17110D;
+      --surface: #211812;
+      --surface-2: #2C211A;
+      --ink: #F7ECDE;
+      --muted: #B8A28D;
+      --line: #3B2C21;
+      --accent: #E4836B;
+      --accent-soft: #3A231A;
+      --gold: #E0B25F;
+      --gold-soft: #3A2C19;
+      --warm: #E27C54;
+      --warm-soft: #3C251B;
+      --anx: #BCA3CE;
+      --anx-soft: #2B2233;
+      --shadow: 0 10px 28px rgba(0, 0, 0, 0.34);
+    }
+  }
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, sans-serif;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    background-image:
+      radial-gradient(circle at 8% 4%, rgba(176, 131, 47, 0.10), transparent 42%),
+      radial-gradient(circle at 96% 12%, rgba(158, 59, 43, 0.07), transparent 38%);
+  }
+  .wrap {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 16px 15px calc(40px + env(safe-area-inset-bottom));
+    min-width: 0;
+  }
+  header.topbar {
+    margin-bottom: 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--accent);
+    border-radius: 16px;
+    padding: 13px 15px 12px;
+    box-shadow: var(--shadow);
+  }
+  .topbar-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .brand { display: flex; align-items: flex-start; gap: 11px; min-width: 0; }
+  .brand-badge {
+    width: 42px; height: 42px;
+    border-radius: 13px;
+    background: linear-gradient(150deg, var(--gold-soft), var(--accent-soft));
+    border: 1px solid var(--line);
+    display: grid; place-items: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .brand h1 {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 19px;
+    margin: 0;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+  }
+  .brand .eyebrow {
+    margin: 0 0 2px;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    color: var(--gold);
+    font-weight: 800;
+    text-transform: uppercase;
+  }
+  .brand p.subline {
+    margin: 3px 0 0;
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .role-pill {
+    font-size: 11px;
+    font-weight: 700;
+    padding: 5px 9px;
+    border-radius: 999px;
+    background: var(--surface-2);
+    color: var(--muted);
+    white-space: nowrap;
+    border: 1px solid var(--line);
+  }
+  .tabs {
+    display: flex;
+    gap: 7px;
+    margin-bottom: 15px;
+    overflow-x: auto;
+    min-width: 0;
+    padding-bottom: 2px;
+  }
+  .tab-btn {
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--muted);
+    padding: 8px 13px;
+    border-radius: 999px;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    font-family: inherit;
+  }
+  .tab-btn.active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: #fff;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 17px;
+    box-shadow: var(--shadow);
+    margin-bottom: 13px;
+    min-width: 0;
+  }
+  .card-title {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 18px;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  .sub { color: var(--muted); font-size: 13px; margin: 0 0 14px; word-break: keep-all; }
+  .field { margin-bottom: 13px; }
+  .field label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+  input[type="text"], textarea {
+    width: 100%;
+    padding: 11px 13px;
+    border-radius: 12px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 15px;
+  }
+  textarea { resize: vertical; min-height: 72px; }
+  .chip-row { display: flex; flex-wrap: wrap; gap: 7px; }
+  .chip {
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    padding: 8px 13px;
+    border-radius: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+  }
+  .chip.active {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 12px 17px;
+    border-radius: 13px;
+    border: none;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .btn:active { transform: scale(0.985); }
+  .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+  .btn-warm { background: var(--warm); color: #fff; }
+  .btn-ghost { background: var(--surface-2); color: var(--ink); border: 1px solid var(--line); }
+  .btn-sm { padding: 8px 12px; font-size: 12.5px; border-radius: 10px; }
+  .btn-row { display: flex; gap: 7px; flex-wrap: wrap; }
+  .progress-wrap { margin-bottom: 15px; }
+  .progress-meta {
+    display: flex; justify-content: space-between;
+    font-size: 12px; color: var(--muted);
+    margin-bottom: 6px;
+    font-family: "JetBrains Mono", monospace;
+  }
+  .progress-bar { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); transition: width 0.25s ease; }
+  .q-tag {
+    display: inline-block;
+    font-size: 11px; font-weight: 800;
+    padding: 3px 9px;
+    border-radius: 999px;
+    background: var(--gold-soft);
+    color: var(--gold);
+    margin-bottom: 10px;
+    letter-spacing: 0.04em;
+  }
+  .q-text {
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 19px;
+    margin: 0 0 17px;
+    line-height: 1.5;
+    word-break: keep-all;
+  }
+  .likert { display: grid; gap: 7px; margin-bottom: 14px; }
+  .likert-btn {
+    text-align: left;
+    padding: 12px 14px;
+    border-radius: 13px;
+    border: 1px solid var(--line);
+    background: var(--bg);
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .likert-btn.selected {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 800;
+  }
+  .likert-num { font-family: "JetBrains Mono", monospace; font-size: 11px; opacity: 0.65; }
+  .metric-grid { display: grid; grid-template-columns: 1fr; gap: 9px; margin: 11px 0; }
+  @media (min-width: 600px) { .metric-grid.two { grid-template-columns: 1fr 1fr; } }
+  .metric-box { background: var(--bg); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+  .metric-head {
+    display: flex; justify-content: space-between; align-items: baseline;
+    margin-bottom: 6px; font-size: 12.5px; font-weight: 800; gap: 8px;
+  }
+  .metric-score { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--accent); white-space: nowrap; }
+  .bar-track { height: 7px; background: var(--surface-2); border-radius: 999px; overflow: hidden; margin-bottom: 6px; }
+  .bar-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+  .bar-fill.warm { background: var(--warm); }
+  .bar-fill.amber { background: var(--gold); }
+  .bar-fill.indigo { background: var(--anx); }
+  .metric-desc { font-size: 12px; color: var(--muted); margin: 0; }
+  .mbti-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 7px 13px;
+    border-radius: 13px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-family: "JetBrains Mono", monospace;
+    font-size: 19px; font-weight: 800;
+    margin-bottom: 8px;
+  }
+  .counsel-box { background: var(--surface-2); border-radius: 15px; padding: 14px; margin-top: 11px; font-size: 13.5px; }
+  .counsel-box h4 { margin: 12px 0 6px; font-size: 13.5px; color: var(--accent); font-family: Jua, sans-serif; }
+  .counsel-box h4:first-child { margin-top: 0; }
+  .counsel-box p { margin: 0 0 8px; word-break: keep-all; }
+  .counsel-box p:last-child { margin-bottom: 0; }
+  .one-line {
+    background: linear-gradient(140deg, var(--accent), #7B2A1E);
+    color: #FFF6EC;
+    border-radius: 16px;
+    padding: 16px 17px;
+    margin: 12px 0 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 16.5px;
+    line-height: 1.6;
+    box-shadow: 0 10px 22px rgba(120, 40, 28, 0.22);
+    word-break: keep-all;
+  }
+  @media (prefers-color-scheme: dark) {
+    .one-line {
+      background: linear-gradient(140deg, #7C3021, #3C1710);
+      color: #FFEFE2;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.35);
+    }
+  }
+  @media (max-width: 380px) {
+    .brand h1 { font-size: 16.5px; }
+    .q-text { font-size: 17.5px; }
+  }
+  .one-line span {
+    display: block;
+    font-family: Pretendard, sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.16em;
+    opacity: 0.75;
+    margin-bottom: 7px;
+    font-weight: 800;
+  }
+  .sub-item {
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px;
+    margin-bottom: 9px;
+    background: var(--bg);
+    cursor: pointer;
+  }
+  .sub-item.active { border-color: var(--accent); background: var(--accent-soft); }
+  .sub-item-head {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 8px; font-weight: 800; font-size: 13.5px;
+  }
+  .sub-item-head span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .status-dot {
+    font-size: 11px; padding: 3px 8px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold); font-weight: 800; white-space: nowrap;
+  }
+  .status-dot.done { background: var(--accent-soft); color: var(--accent); }
+  .code-box {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 11.5px;
+    background: var(--surface-2);
+    border: 1px dashed var(--gold);
+    padding: 11px 12px;
+    border-radius: 11px;
+    word-break: break-all;
+    margin: 8px 0;
+    user-select: all;
+    -webkit-user-select: all;
+  }
+  .notice {
+    font-size: 12px;
+    color: var(--muted);
+    background: var(--surface-2);
+    padding: 11px 13px;
+    border-radius: 12px;
+    margin-top: 10px;
+    word-break: keep-all;
+  }
+  .hidden { display: none !important; }
+  .report-card { border: 1.5px solid var(--accent); }
+  .report-body {
+    white-space: pre-wrap;
+    font-size: 13px;
+    line-height: 1.78;
+    background: var(--bg);
+    padding: 15px;
+    border-radius: 14px;
+    margin-top: 10px;
+    max-height: 580px;
+    overflow: auto;
+    word-break: keep-all;
+  }
+  .report-area {
+    min-height: 320px;
+    font-size: 12.6px;
+    line-height: 1.68;
+    white-space: pre-wrap;
+  }
+  .char-count {
+    font-family: "JetBrains Mono", monospace;
+    font-size: 12px;
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .guide-block {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+  .guide-block h4 {
+    margin: 0 0 9px;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 14.5px;
+    color: var(--accent);
+    letter-spacing: -0.01em;
+  }
+  .guide-block p { margin: 0 0 9px; font-size: 13.5px; line-height: 1.74; word-break: keep-all; }
+  .guide-block p:last-child { margin-bottom: 0; }
+  .guide-quote {
+    background: linear-gradient(140deg, var(--accent-soft), var(--gold-soft));
+    border-left: 3px solid var(--accent);
+    border-radius: 10px;
+    padding: 11px 13px;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 14px;
+    line-height: 1.62;
+    margin-bottom: 11px;
+    word-break: keep-all;
+  }
+  .naked-list { margin: 0; padding: 0; list-style: none; }
+  .naked-list li {
+    border-top: 1px dashed var(--line);
+    padding-top: 9px;
+    margin-top: 9px;
+    font-size: 13.5px;
+    line-height: 1.72;
+    word-break: keep-all;
+  }
+  .naked-list li:first-child { border-top: none; padding-top: 0; margin-top: 0; }
+  .naked-list b { color: var(--accent); }
+  .say { display: grid; gap: 6px; margin: 8px 0 10px; }
+  .say-row {
+    border-radius: 11px;
+    padding: 9px 12px;
+    font-size: 13px;
+    line-height: 1.64;
+    word-break: keep-all;
+  }
+  .say-bad { background: var(--surface-2); color: var(--muted); border-left: 3px solid var(--warm); }
+  .say-good { background: var(--accent-soft); color: var(--ink); border-left: 3px solid var(--accent); font-weight: 600; }
+  .say-tag {
+    display: block;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    font-weight: 800;
+    opacity: 0.85;
+    margin-bottom: 3px;
+  }
+  .rx-box {
+    background: linear-gradient(140deg, var(--gold-soft), var(--surface));
+    border: 1px dashed var(--gold);
+    border-radius: 13px;
+    padding: 13px;
+    margin: 10px 0;
+    font-size: 13.5px;
+    line-height: 1.72;
+    word-break: keep-all;
+  }
+  .rx-box b { color: var(--warm); }
+  .code-hero {
+    border: 2px solid var(--accent);
+    background: linear-gradient(155deg, var(--surface), var(--accent-soft));
+  }
+  .code-hero .code-box {
+    font-size: 12.5px;
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    box-shadow: inset 0 0 0 1px rgba(255, 252, 246, 0.4);
+  }
+  .code-hero .card-title { font-size: 17px; }
+  .disclaimer {
+    font-size: 11.5px;
+    line-height: 1.7;
+    color: var(--muted);
+    text-align: center;
+    padding: 6px 8px 0;
+    word-break: keep-all;
+  }
+  .divider-gold {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0.55;
+    margin: 4px 0 12px;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="topbar-row">
+      <div class="brand">
+        <div class="brand-badge">🐯</div>
+        <div>
+          <p class="eyebrow">금동이마음톡톡센터</p>
+          <h1>이호선상담소 신청 전 프리심리테스트</h1>
+          <p class="subline">가족·부부·원가족 관계 1차 셀프테스트 · 100문항</p>
+        </div>
+      </div>
+      <span class="role-pill" id="rolePill">불러오는 중</span>
+    </div>
+  </header>
+
+  <nav class="tabs hidden" id="ownerTabs">
+    <button class="tab-btn active" data-view="admin">내 화면(어드민)</button>
+    <button class="tab-btn" data-view="test">검사지 풀기</button>
+  </nav>
+
+  <main id="appRoot"></main>
+</div>
+
+<script>
+const QUESTIONS = [
+  { id: 1, pair: "ns", dir: 1, y: "지금 사귀는 방식이 답답하면 참고 넘기기보다 '우리 이번 주말부터 만나는 방식을 좀 바꿔 보자'고 먼저 꺼내는 쪽이다.", m: "집안이 굴러가는 방식이 마음에 안 들면, 참고 지내기보다 '이번 주말에 다 같이 자리 좀 바꿔 보자'고 식탁에서 먼저 꺼내는 쪽이다.", s: "은퇴 뒤 하루가 늘 똑같아 답답하면, '우리 아침에 나가는 시간을 좀 바꿔 보자'고 먼저 꺼내는 쪽이다.", dim: { NS: 1, O: 0.5 } },
+  { id: 2, y: "연인이 '너 덕분에 이번 일 잘 풀렸어'라고 말해 줄 때, 비싼 데이트보다 그 한마디가 오래 남는다.", m: "배우자가 '당신이 있어서 이 집이 굴러간다'고 말해 줄 때, 비싼 선물보다 그 한마디가 오래 남는다.", s: "배우자가 '여보 덕분에 우리 애들 잘 컸다'고 말해 줄 때, 지난 세월이 한 번에 보상받는 기분이 든다.", dim: { LL_WORD: 1 } },
+  { id: 3, pair: "ei", dir: -1, y: "회사 회식이나 친구 모임에서 하루 종일 웃고 떠들고 나면, 집에 오는 지하철에서 말수가 확 줄고 혼자 있고 싶어진다.", m: "큰집에 친척들이 다 모인 날, 하루 종일 웃고 떠들고 나면 차에 타는 순간 말수가 확 줄고 혼자 있고 싶어진다.", s: "경조사나 동창 모임에서 하루 종일 사람을 만나고 돌아오면, 현관 들어서는 순간 말수가 확 줄고 방에 들고 싶어진다.", dim: { EI: -1, E: -1 } },
+  { id: 4, pair: "stai_s", dir: 1, y: "요즘 밤에 카드 명세서와 월세 이체 내역을 넘기다 보면 가슴이 조여 오고 숨이 얕아질 때가 있다.", m: "요즘 밤에 카드 명세서를 넘기다 보면 가슴이 조여 오고 숨이 얕아질 때가 있다.", s: "요즘 밤에 병원비 영수증과 연금 통장을 대조하다 보면 가슴이 조여 오고 숨이 얕아질 때가 있다.", dim: { STAI_S: 1 } },
+  { id: 5, pair: "ha", dir: 1, y: "연인이 톡을 읽고 답이 한 시간 넘게 없으면, 사고가 난 건 아닌지 싶어 위치를 확인하고 전화를 두세 번 걸게 된다.", m: "배우자가 퇴근 시간이 한 시간 넘게 지나도 연락이 없으면, 사고가 난 건 아닌지 싶어 위치 확인을 하고 전화를 두세 번 걸게 된다.", s: "배우자가 병원에 갔다가 귀가 시간이 한 시간 넘게 지나도 연락이 없으면, 쓰러진 건 아닌지 싶어 전화를 두세 번 걸게 된다.", dim: { HA: 1, JP: 0.4 } },
+  { id: 6, y: "친구가 연애 문제로 울면서 하소연하면, 같이 화내 주기 전에 '너는 그 자리에서 왜 그렇게 말했어?' 하고 원인부터 짚는다.", m: "아이가 친구 문제로 울면서 들어오면, 같이 울어 주기 전에 '너는 그 자리에서 왜 그렇게 말했어?' 하고 원인부터 짚는다.", s: "성인 자녀가 회사 문제로 힘들다며 들어오면, 같이 속상해하기 전에 '그 자리에서 너는 어떻게 대응했어?' 하고 원인부터 짚는다.", dim: { TF: 1 } },
+  { id: 7, pair: "dep", dir: 1, y: "최근 2주, 알람을 여러 번 꺼도 눈이 떠지지 않아 출근 준비만 하는 데 삼십 분이 걸렸다.", m: "최근 2주, 아침에 눈을 떠도 몸이 돌덩이처럼 무거워서 일어나는 데만 삼십 분이 걸렸다.", s: "최근 2주, 아침에 눈을 떠도 몸이 무거워서 이불 밖으로 나오는 데만 삼십 분이 걸렸다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 8, y: "연인이 휴대폰을 엎어 놓고 내 눈을 보며 '오늘 하루 어땠어' 물어 주는 그 십 분이 하루를 버티게 한다.", m: "배우자가 휴대폰을 엎어 놓고 내 눈을 보며 '오늘 하루 어땠어' 물어 주는 그 십 분이 하루를 버티게 한다.", s: "배우자가 리모컨을 내려놓고 내 눈을 보며 '오늘 어땠어' 물어 주는 그 십 분이 하루를 버티게 한다.", dim: { LL_TIME: 1 } },
+  { id: 9, pair: "rd", dir: 1, y: "연인이 답장을 짧게 보내거나 말끝을 흐리면, 내가 뭘 잘못했는지 밤새 곱씹게 된다.", m: "배우자가 대답 없이 한숨만 쉬어도, 그게 나 때문인지 밤새 곱씹게 된다.", s: "배우자가 말없이 한숨만 쉬면, 그게 내 말 때문인지 밤새 뒤척이며 곱씹게 된다.", dim: { RD: 1, STAI_T: 0.4 } },
+  { id: 10, y: "데이트 비용이나 공과금은 '알아서 하겠지'가 아니라, 어디에 얼마를 썼는지 숫자와 영수증으로 확인해야 마음이 놓인다.", m: "생활비 이야기는 '알아서 하겠지'가 아니라, 어디에 얼마를 썼는지 숫자와 영수증으로 확인해야 마음이 놓인다.", s: "연금과 생활비는 '알아서 굴러가겠지'가 아니라, 이번 달에 어디서 얼마가 빠져나갔는지 통장을 직접 봐야 마음이 놓인다.", dim: { SN: -1, O: -0.5 } },
+  { id: 11, y: "친구들 사이가 자주 틀어지는 걸 보면 '결국 내가 사람 하나 제대로 못 챙겨서'라는 생각이 든다.", m: "식구들이 자주 부딪히는 걸 보면 '결국 내가 사람 하나 제대로 못 챙겨서'라는 생각이 든다.", s: "자녀들 형제 사이가 틀어지거나 며느리와 어색해지면 '결국 내가 가장 노릇을 못해서'라는 생각이 든다.", dim: { DEP: 1, DEP_COG: 1 } },
+  { id: 12, y: "연인이 아파서 눕는다고 하면 내 약속은 다 미뤄 두고, '내가 챙겨 두면 된다'며 죽·약·병원까지 혼자 다 챙긴다.", m: "배우자가 지쳐 쓰러져 있으면 내 일은 다 미뤄 두고, '내가 참고 다 해 두면 된다'며 밥상·빨래·아이 숙제까지 혼자 떠안는다.", s: "배우자나 노모가 아프다고 하면 내 일은 다 미뤄 두고, '내가 참고 하면 된다'며 병원·약·식사까지 혼자 다 떠안는다.", dim: { PS: 1, C: 0.7 } },
+  { id: 13, y: "아무 날도 아닌데 연인이 '이거 네가 좋아하던 거'라며 작은 봉투를 내밀면, 그게 기념일 선물보다 오래 남는다.", m: "아무 날도 아닌데 배우자가 '이거 네가 좋아하던 거'라며 작은 봉투를 내밀면, 그게 명절 선물보다 오래 남는다.", s: "아무 날도 아닌데 자녀가 '좋아하시던 거'라며 작은 봉투를 들고 오면, 그게 생신 선물보다 오래 남는다.", dim: { LL_GIFT: 1 } },
+  { id: 14, y: "여행이라도 가려면 사흘 전부터 짐 목록과 동선을 적어 두고, 당일 아침에 빠진 게 없나 세 번 확인한다.", m: "제사나 생신상은 전날 밤에 몰아서 준비하면 불안해서, 사흘 전부터 장을 보고 목록을 적어 둔다.", s: "명절이나 집안 행사가 있으면 사흘 전부터 장 볼 목록을 적어 두고, 당일 아침에 빠진 게 없나 세 번 확인한다.", dim: { JP: 1, C: 0.8 } },
+  { id: 15, pair: "stai_t", dir: 1, y: "'그 자리에서 아무 말도 못 했다'는 생각이 몇 달이 지난 지금도 떠오르면 얼굴이 화끈거린다.", m: "명절에 국을 태운 일을, 몇 달이 지난 지금도 시댁 식구들 앞에서 다시 떠올리며 창피해한다.", s: "자녀 결혼식 날 실수한 일을, 몇 년이 지난 지금도 떠올리며 창피해한다.", dim: { STAI_T: 1, HA: 0.5 } },
+  { id: 16, y: "연인과 크게 싸우고 나서도, 내가 먼저 연락하기보다 저쪽이 먼저 다가오기를 기다린다.", m: "부부싸움 뒤 집안 공기가 얼어붙어도, 내가 먼저 말을 걸기보다 저쪽이 먼저 다가오기를 기다린다.", s: "며칠째 말이 없어도, 먼저 화해하자고 꺼내기보다 상대가 다가오기를 기다린다.", dim: { SD: -1 } },
+  { id: 17, pair: "co", dir: 1, y: "부모님이 자취방 가구 배치나 생활비 쓰는 방식을 두고 이래라저래라 하셔도, '그렇게 할게요' 하고 넘긴다.", m: "어머니가 우리 집 가구 배치까지 바꾸자고 하셔도, '어머니가 편하시면 그렇게 해요' 하고 넘긴다.", s: "자녀가 부모 집 살림을 정리하자거나 이사하자고 해도, '네가 하자는 대로 하자' 하고 넘긴다.", dim: { CO: 1, A: 0.8 } },
+  { id: 18, pair: "ns", dir: -1, y: "주말에 만나는 시간, 가는 카페까지 정해진 순서가 편하고, 굳이 새로 바꾸고 싶지 않다.", m: "주말에 먹는 메뉴, 장 보는 순서까지 정해진 대로가 편하고, 굳이 새로 바꾸고 싶지 않다.", s: "아침에 일어나는 시간, 산책하는 코스까지 정해진 순서가 편하고, 굳이 새로 바꾸고 싶지 않다.", dim: { NS: -1, O: -0.6 } },
+  { id: 19, y: "연인이 '힘들지' 한마디 없이, 내가 씻는 동안 설거지를 해 두었을 때 마음이 확 놓인다.", m: "배우자가 '힘들지' 한마디 없이, 내가 설거지하는 동안 조용히 빨래를 걷어 개어 두었을 때 마음이 확 놓인다.", s: "배우자가 말없이 내 약을 챙겨 물까지 떠 놓았을 때, 그게 '사랑한다'는 말보다 크게 느껴진다.", dim: { LL_ACT: 1 } },
+  { id: 20, y: "요즘도 친구들과 밥을 먹고 수다 떠는 일에서 웃음이 나고 재미가 있다.", m: "요즘도 식구들과 마트에 가고 저녁상을 차리는 일에서 웃음이 나고 재미가 있다.", s: "요즘도 지인들과 만나 밥을 먹고 이야기하는 일에서 웃음이 나고 재미가 있다.", dim: { DEP: -1, DEP_AN: -1 } },
+  { id: 21, pair: "stai_s", dir: -1, y: "이번 주는 새로 생긴 일도 없이 지나가서, 밤에 누워도 마음이 비교적 가볍다.", m: "이번 주는 집안에 별일 없이 지나가서, 밤에 누워도 마음이 비교적 가볍다.", s: "이번 주는 몸도 마음도 잔잔하게 지나가서, 밤에 누워도 마음이 비교적 가볍다.", dim: { STAI_S: -1 } },
+  { id: 22, pair: "ei", dir: 1, y: "모임에서 먼저 안부를 묻고 웃으면서 분위기를 띄우는 쪽은 나다.", m: "친척들이 모인 자리에서 먼저 안부를 묻고 웃으면서 분위기를 띄우는 쪽은 나다.", s: "동네 모임이나 계 모임에서 먼저 안부를 묻고 분위기를 띄우는 쪽은 나다.", dim: { EI: 1, E: 1 } },
+  { id: 23, y: "연인이 갑자기 '주말에 기차 타고 어디 가자'고 해도, 일단 따라 나서고 숙소는 가는 길에 잡는다.", m: "배우자가 갑자기 '주말에 차 끌고 바다 보러 가자'고 해도, 일단 따라 나서고 숙소는 가는 길에 잡는다.", s: "배우자가 갑자기 '차 끌고 어디 좀 다녀오자'고 해도, 일단 따라 나서고 점심은 가는 길에 정한다.", dim: { HA: -1, NS: 0.5 } },
+  { id: 24, y: "부모님이나 회사에서 온 문자를 열기 전에, 손이 떨리고 심장이 먼저 뛴다.", m: "가족에게서 온 문자를 열기 전에, 손이 떨리고 심장이 먼저 뛴다.", s: "자녀나 병원에서 온 문자를 열기 전에, 손이 떨리고 심장이 먼저 뛴다.", dim: { STAI_S: 1 } },
+  { id: 25, y: "말다툼이 끝난 뒤 연인이 말없이 내 손을 잡아 줄 때, 아직 서운한데도 마음이 풀린다.", m: "말다툼이 끝난 뒤 배우자가 말없이 내 어깨를 감싸 안아 줄 때, 아직 서운한데도 마음이 풀린다.", s: "말다툼이 끝난 뒤 배우자가 말없이 어깨에 손을 얹어 줄 때, 아직 서운한데도 마음이 풀린다.", dim: { LL_TOUCH: 1 } },
+  { id: 26, y: "윗사람이 사실과 다른 말을 해도, 그 자리에서 바로잡으면 일이 커질까 봐 삼킨다.", m: "어른이 사실과 다른 말을 하셔도, 그 자리에서 바로잡으면 기분 상하실까 봐 삼킨다.", s: "자녀나 의사가 사실과 다르게 말해도, 그 자리에서 바로잡으면 분위기가 상할까 봐 삼킨다.", dim: { TF: -1, A: 0.7 } },
+  { id: 27, y: "싸운 다음 날도 '그때 그 말만 안 했으면' 하며 대화를 처음부터 다시 재생해 본다.", m: "부부싸움만 하면 몇 년 전 일까지 꺼내 '그때도 그랬잖아'로 시작하고, 끝나면 밤새 그 대화를 다시 재생한다.", s: "며칠 전 다툰 일도 '그때 그 말만 안 했으면' 하며 밤마다 대화를 처음부터 다시 재생해 본다.", dim: { SN: 1, O: 0.8 } },
+  { id: 28, y: "주말에 목적지 없이 버스를 타고 나가다가, 눈에 띄는 국숫집에 들어가는 게 낙이다.", m: "주말에 목적지 없이 차를 몰고 나가다가, 눈에 띄는 국숫집에 들어가는 게 우리 집 낙이다.", s: "배우자와 목적지 없이 차를 몰고 나가다가, 국숫집에서 국수 한 그릇 먹는 게 낙이다.", dim: { NS: 1, JP: -0.6 } },
+  { id: 29, y: "연인과 같이 시작한 헬스장도, 회사 일이 바빠지면 두 달을 넘기지 못하고 끊는다.", m: "배우자와 같이 시작한 운동도, 가계부 쓰기도 두 달을 넘기지 못하고 흐지부지된다.", s: "배우자와 같이 시작한 걷기 모임도, 몸이 안 좋아지면 두 달을 넘기지 못하고 흐지부지된다.", dim: { PS: -1, C: -0.6 } },
+  { id: 30, y: "생일 파티에서 웃고는 있지만, 요즘은 촛불을 끄는 순간에도 아무 느낌이 없다.", m: "생일상에서 웃고는 있지만, 요즘은 초를 끄는 순간에도 아무 느낌이 없다.", s: "생신상에서 웃고는 있지만, 요즘은 초를 끄는 순간에도 아무 느낌이 없다.", dim: { DEP: 1, DEP_AN: 1 } },
+  { id: 31, y: "'네가 있어서 내가 버틴다'는 말 한마디를 들으면, 그날 밤 야근이 하나도 힘들지 않다.", m: "'당신이 이 집에서 제일 고생 많아'라는 말 한마디를 들으면, 그날 밤 설거지가 하나도 힘들지 않다.", s: "'여보, 평생 고생 많았어'라는 말 한마디를 들으면, 그날 밤이 훨씬 따뜻하다.", dim: { LL_WORD: 1 } },
+  { id: 32, y: "부모님이 '너는 왜 그렇게 사니' 하셔도, 내 인생은 내 방식대로 하면 된다고 생각한다.", m: "친정엄마가 '너는 왜 그렇게 사니' 하셔도, 내 살림은 내 방식대로 하면 된다고 생각한다.", s: "자녀가 '부모님은 왜 그렇게 사세요' 해도, 내 살아온 방식대로 하면 된다고 생각한다.", dim: { RD: -1 } },
+  { id: 33, y: "친구들과 여행은 숙소만 잡아 두고, 그날그날 기분 따라 움직이는 편이 훨씬 즐겁다.", m: "가족 여행은 숙소만 잡아 두고, 그날그날 기분 따라 움직이는 편이 훨씬 즐겁다.", s: "여행은 숙소만 잡아 두고, 그날그날 컨디션 따라 움직이는 편이 훨씬 즐겁다.", dim: { JP: -1 } },
+  { id: 34, y: "친구가 응급실에 실려 갔을 때도, 손 떨지 않고 보호자 연락처와 카드부터 챙겨 나가는 편이다.", m: "가족이 응급실에 실려 갔을 때도, 손 떨지 않고 보험증과 지갑부터 챙겨 나가는 편이다.", s: "배우자가 응급실에 실려 갔을 때도, 손 떨지 않고 신분증과 건강보험증부터 챙겨 나가는 편이다.", dim: { STAI_T: -1, SD: 0.4 } },
+  { id: 35, pair: "sd", dir: 1, y: "싸운 뒤 친구에게 하소연만 하다가, 결국 '내가 무엇을 다르게 말할 수 있었나'를 혼자 적어 보는 쪽이다.", m: "싸움 뒤에는 '저 사람이 왜 저러나'보다 '내가 무엇을 다르게 말할 수 있었나'를 먼저 적어 본다.", s: "다툰 뒤에는 '저 사람이 왜 저러나'보다 '내가 무엇을 다르게 말할 수 있었나'를 먼저 곱씹어 본다.", dim: { SD: 1, C: 0.5 } },
+  { id: 36, y: "저녁 메뉴나 주말 약속을 정하는 사소한 결정도 머리가 하얘져서 '아무거나'로 미룬다.", m: "저녁 메뉴를 정하는 사소한 결정도 머리가 하얘져서 '아무거나'로 미룬다.", s: "오늘 뭐 먹을지, 어디를 다녀올지 같은 사소한 결정도 머리가 하얘져서 '아무거나'로 미룬다.", dim: { DEP: 1, DEP_COG: 1 } },
+  { id: 37, y: "설거지까지 끝내고 연인과 마주 앉아 한 시간 수다 떠는 시간이 그 주를 버티게 한다.", m: "설거지까지 끝내고 배우자와 마주 앉아 한 시간 수다 떠는 시간이 그 주를 버티게 한다.", s: "저녁을 마치고 배우자와 마주 앉아 한 시간 이야기하는 시간이 그 주를 버티게 한다.", dim: { LL_TIME: 1 } },
+  { id: 38, pair: "co", dir: -1, y: "부모님이 내 연애나 진로에 이래라저래라 하시면, 분위기가 어색해져도 '제가 정할게요'라고 말한다.", m: "시댁에서 우리 부부 일에 이래라저래라 하시면, 분위기가 어색해져도 '저희가 정할게요'라고 말한다.", s: "자녀가 우리 부부 일이나 건강 관리에 이래라저래라 하면, 분위기가 어색해져도 '우리가 정할게요'라고 말한다.", dim: { CO: -1, A: -0.5 } },
+  { id: 39, y: "가스불이나 현관문을 두고 나왔을까 봐, 지하철에서 다시 집으로 돌아간 적이 자주 있다.", m: "가스불이나 현관문을 두고 나왔을까 봐, 엘리베이터에서 다시 올라간 적이 자주 있다.", s: "가스불이나 현관문을 두고 나왔을까 봐, 버스에서 내려 다시 집으로 돌아간 적이 자주 있다.", dim: { HA: 1 } },
+  { id: 40, y: "새벽 세 시에 눈이 떠지면 오늘 할 일만 떠오르고, 다시 잠들기까지 두 시간이 걸린다.", m: "새벽 세 시에 눈이 떠지면 배우자 코 고는 소리만 들리고, 다시 잠들기까지 두 시간이 걸린다.", s: "새벽 세 시에 눈이 떠지면 어깨가 아파 뒤척이다가, 다시 잠들기까지 두 시간이 걸린다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 41, y: "모임에서 나는 주로 뒷정리나 계산을 맡고, 말은 필요한 만큼만 한다.", m: "집안 모임에서 나는 주로 설거지나 상 차리는 일을 하고, 말은 필요한 만큼만 한다.", s: "경조사 자리에서 나는 주로 조용히 앉아 있고, 말은 필요한 만큼만 한다.", dim: { EI: -1, E: -0.8 } },
+  { id: 42, y: "삼 년째 같은 방식으로 크리스마스를 보내면, 이번엔 다르게 해 보고 싶어 몸이 근질거린다.", m: "삼 년째 같은 순서로 명절을 보내면, 이번엔 다르게 해 보고 싶어 몸이 근질거린다.", s: "십 년째 같은 순서로 명절을 보내면, 이번엔 다르게 해 보고 싶어 몸이 근질거린다.", dim: { NS: 1 } },
+  { id: 43, y: "밤에 누워 밀린 카드값과 다음 달 월세가 떠오르면 가슴이 답답해진다.", m: "식구들 다 잠든 뒤 거실에 앉아 있으면, 밀린 카드값과 관리비가 떠오르며 가슴이 답답해진다.", s: "밤에 누워 이번 달 병원비와 다음 달 생활비가 떠오르면 가슴이 답답해진다.", dim: { STAI_S: 1 } },
+  { id: 44, y: "몇 달 전에 무심코 말한 물건을 연인이 기억해 사 왔을 때, 값보다 '기억했다'는 사실에 울컥한다.", m: "몇 달 전에 무심코 말한 물건을 배우자가 기억해 사 왔을 때, 값보다 '기억했다'는 사실에 울컥한다.", s: "몇 달 전에 무심코 말한 물건을 배우자나 자녀가 기억해 사 왔을 때, 값보다 '기억했다'는 사실에 울컥한다.", dim: { LL_GIFT: 1 } },
+  { id: 45, y: "취업이나 진로 고민을 상담할 때도, 조건 따지기 전에 '이렇게 살면 어떨까' 하고 큰 그림부터 그린다.", m: "아이 진로 문제로 부부가 부딪히면, 조건 따지기 전에 '이렇게 살면 어떨까' 하고 큰 그림부터 그린다.", s: "자녀나 손주의 진로 이야기가 나오면, 조건 따지기 전에 '이렇게 살면 어떨까' 하고 큰 그림부터 그린다.", dim: { SN: 1, O: 0.7 } },
+  { id: 46, y: "친구가 내 연인 흉을 늘어놓으면, 같이 맞장구치기보다 '그 자리에서 네가 뭐라고 했는데?' 하고 사실을 확인한다.", m: "친구가 배우자 흉을 늘어놓으면, 같이 욕해 주기보다 '그 자리에서 네가 뭐라고 했는데?' 하고 사실을 확인한다.", s: "지인이 배우자 흉을 늘어놓으면, 같이 욕해 주기보다 '그 자리에서 네가 뭐라고 했는데?' 하고 사실을 확인한다.", dim: { TF: 1 } },
+  { id: 47, pair: "dep", dir: 1, y: "최근 2주, 알람을 끄고 다시 누우면 이유 없이 마음이 축 가라앉아 이불 속에서 한참을 나오지 못한다.", m: "최근 2주, 특별히 나쁜 일이 없는데도 아침부터 마음이 축 가라앉아 있다.", s: "최근 2주, 특별히 나쁜 일이 없는데도 아침부터 이유 없이 마음이 가라앉아 있다.", dim: { DEP: 1, DEP_EMO: 1 } },
+  { id: 48, y: "'네가 사 준 커피가 제일 맛있다'는 말 한마디에, 다음 날도 그 사람을 위해 뭔가 해 주고 싶어진다.", m: "'네가 만든 김치찌개가 제일 맛있다'는 말 한마디에, 다음 날도 부엌에 서게 된다.", s: "'평생 네 밥이 제일 맛있었다'는 말 한마디에, 다음 날도 아침 일찍 부엌에 서게 된다.", dim: { RD: 1, A: 0.5 } },
+  { id: 49, y: "다음 달 여행과 새로 시작하는 일을 생각하면, 지금도 마음이 먼저 들뜬다.", m: "다음 달 가족 여행과 경사스러운 일을 생각하면, 지금도 마음이 먼저 들뜬다.", s: "다음 달 자녀 집 방문과 오랜 친구 만남을 생각하면, 지금도 마음이 먼저 들뜬다.", dim: { DEP: -1, DEP_EMO: -1 } },
+  { id: 50, y: "몸이 아픈 날 연인이 말없이 약과 죽을 사 들고 오면, 그게 '사랑한다'는 말보다 크게 느껴진다.", m: "몸이 아픈 날 배우자가 '병원은 갔어?' 한마디 없이 지나가면 서운하고, 말없이 집안일과 저녁을 다 챙겨 두면 그게 '사랑한다'는 말보다 크게 느껴진다.", s: "몸이 아픈 날 배우자가 말없이 밥과 약을 챙겨 주면, 그게 '사랑한다'는 말보다 크게 느껴진다.", dim: { LL_ACT: 1 } },
+  { id: 51, y: "친구들과 여행 계획을 내가 잡았으면, 중간에 누가 '그만 가자'고 해도 일정을 끝까지 마무리한다.", m: "가족 여행 계획을 내가 잡았으면, 중간에 누가 '그만 가자'고 해도 일정을 끝까지 마무리한다.", s: "모임이나 여행 계획을 내가 잡았으면, 중간에 누가 '그만하자'고 해도 끝까지 마무리한다.", dim: { PS: 1, C: 0.8 } },
+  { id: 52, y: "책상 서랍과 옷장이 내 기준대로 정리되어 있지 않으면 잠이 잘 안 온다.", m: "냉장고 반찬통과 수건장이 내 기준대로 정리되어 있지 않으면 잠이 잘 안 온다.", s: "냉장고 반찬통과 약통이 내 기준대로 정리되어 있지 않으면 잠이 잘 안 온다.", dim: { JP: 1, C: 0.7 } },
+  { id: 53, y: "연인이 차를 타고 나가면, 도착했다는 연락이 올 때까지 사고 장면이 머릿속에 그려진다.", m: "가족이 차를 타고 나가면, 도착했다는 연락이 올 때까지 사고 장면이 머릿속에 그려진다.", s: "자녀가 차를 타고 먼 길을 가면, 도착했다는 연락이 올 때까지 사고 장면이 머릿속에 그려진다.", dim: { STAI_T: 1, HA: 0.5 } },
+  { id: 54, y: "약속이 있는 날도 방문을 닫고 누워 숏폼을 보다가, 나가기로 한 시간을 그냥 넘긴다.", m: "식구들이 거실에 있는데도 방문을 닫고 누워 게임이나 숏폼을 보다가 그대로 잠든다.", s: "집에 사람이 있어도 방으로 들어가 TV만 틀어 놓고, 하루가 그냥 지나간다.", dim: { SD: -1, C: -0.5 } },
+  { id: 55, y: "부모님이 밤마다 전화해 회사 불만과 연애 걱정을 늘어놓으시면, 다 받아 주고 나면 내 하루는 텅 비어 있다.", m: "친정엄마가 새벽마다 전화해 남편 흉을 늘어놓으시면, 다 받아 주고 나면 내 하루는 텅 비어 있다.", s: "성인 자녀가 밤마다 전화해 회사 불만을 늘어놓으면, 다 받아 주고 나면 내 하루는 텅 비어 있다.", dim: { CO: 1, A: 0.9 } },
+  { id: 56, y: "힘든 날 연인이 말없이 뒷머리를 쓸어 넘겨 줄 때, 그 손길에 눈물이 난다.", m: "아이들과 하루 종일 씨름하고 나서 배우자가 뒷머리를 쓸어 넘겨 줄 때, 그 손길에 눈물이 난다.", s: "하루 종일 병원에 있다 돌아온 날, 배우자가 어깨를 주물러 줄 때 눈물이 난다.", dim: { LL_TOUCH: 1 } },
+  { id: 57, y: "월급 통장을 보자마자 해외여행을 끊거나 큰 가전을 질러 놓는 식의 지출은 거의 없다.", m: "월급날 갑자기 해외여행을 끊거나 카드로 큰 가전을 질러 놓는 식의 지출은 거의 없다.", s: "연금 받는 날 갑자기 큰 가전을 사거나 먼 여행을 끊는 식의 지출은 거의 없다.", dim: { NS: -1, JP: 0.4 } },
+  { id: 58, pair: "ha", dir: -1, y: "친구가 고열로 응급실에 가도 '이 정도면 금방 낫겠지' 하고 크게 동요하지 않는 편이다.", m: "가족이 고열로 응급실에 가도 '이 정도면 금방 낫겠지' 하고 크게 동요하지 않는 편이다.", s: "배우자가 고열로 응급실에 가도 '이 정도면 금방 낫겠지' 하고 크게 동요하지 않는 편이다.", dim: { HA: -1 } },
+  { id: 59, y: "야근하고 아침을 거르는 날이 많아, 내 끼니는 커피 한 잔으로 때울 때가 많다.", m: "식구 반찬 챙기고 도시락 싸느라, 내 밥그릇은 늘 맨 나중이고 점심은 커피 한 잔으로 때울 때가 많다.", s: "배우자 식사와 약 챙기느라, 내 점심은 커피 한 잔으로 때울 때가 많다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 60, y: "카톡 알림이 울리기만 해도, 오늘은 또 무슨 말이 나올까 해서 어깨에 힘이 들어간다.", m: "현관문 열리는 소리만 들어도, 오늘은 또 무슨 말이 나올까 해서 어깨에 힘이 들어간다.", s: "전화벨이 울리기만 해도, 오늘은 또 무슨 일이 생길까 해서 어깨에 힘이 들어간다.", dim: { STAI_S: 1 } },
+  { id: 61, y: "회사 발표나 부모님 생신상 전날이면, 내가 실수할까 봐 밤새 무슨 말을 할지 대본을 외운다.", m: "부모님 생신상이나 집안 행사 전날이면, 내가 실수할까 봐 밤새 무슨 말을 할지 대본을 외운다.", s: "집안 행사나 병원 설명 전날이면, 내가 실수할까 봐 밤새 무슨 말을 할지 대본을 외운다.", dim: { STAI_T: 1 } },
+  { id: 62, y: "'너는 늘 이 모양이야'라는 말이 나오면, 그날 하루는 아무 맛이 없다.", m: "'다 너 잘되라고 하는 소리야'라는 잔소리가 밥상에서 나오면, 그날 저녁은 아무 맛이 없다.", s: "'당신은 늘 그 모양이야'라는 말이 나오면, 그날 저녁은 아무 맛이 없다.", dim: { LL_WORD: 1 } },
+  { id: 63, y: "약속이 없는 주말에 방에만 있으면, 누구든 만나 수다 떨고 싶어 견딜 수 없다.", m: "주말 내내 집안일만 하고 있으면, 누구든 만나 수다 떨고 싶어 견딜 수 없다.", s: "주말 내내 집에만 있으면, 누구든 만나 이야기하고 싶어 견딜 수 없다.", dim: { EI: 1, E: 1 } },
+  { id: 64, y: "연애 조언 영상을 봐도 '왜 그런지' 설명보다 '그래서 뭐부터 하라'는 순서가 먼저 궁금하다.", m: "부부 상담 책을 읽어도 '왜 그런지' 설명보다 '그래서 뭐부터 하라'는 순서가 먼저 궁금하다.", s: "건강이나 부부 관계 책을 읽어도 '왜 그런지' 설명보다 '그래서 뭐부터 하라'는 순서가 먼저 궁금하다.", dim: { SN: -1 } },
+  { id: 65, y: "연인이 논리적으로 틀린 말을 해도, 지금 지적하면 하루 종일 조용해질 게 뻔해서 넘어간다.", m: "배우자가 논리적으로 틀린 말을 해도, 지금 지적하면 저녁 내내 조용해질 게 뻔해서 넘어간다.", s: "배우자나 자녀가 틀린 말을 해도, 지금 지적하면 저녁 내내 조용해질 게 뻔해서 넘어간다.", dim: { TF: -1, A: 0.6 } },
+  { id: 66, y: "방 청소나 이사 준비도, 날이 코앞에 닥쳐야 손이 빨라진다.", m: "집안 대청소나 손님 맞을 준비도, 날이 코앞에 닥쳐야 손이 빨라진다.", s: "병원 예약이나 관공서 서류도, 마감이 코앞에 닥쳐야 손이 빨라진다.", dim: { JP: -1 } },
+  { id: 67, y: "연인이 표정 없이 들어오면 '내가 뭐 잘못했나' 싶어, 할 말을 고르고 또 고른다.", m: "배우자가 표정 없이 들어오면 '내가 뭐 잘못했나' 싶어, 할 말을 고르고 또 고른다.", s: "자녀가 표정 없이 전화를 끊으면 '내가 무슨 말을 잘못했나' 싶어, 다시 걸까 말까 고민한다.", dim: { RD: 1, HA: 0.4 } },
+  { id: 68, y: "설거지와 빨래처럼 끝이 안 보이는 일은, 하다가 중간에 손을 놓게 된다.", m: "설거지와 빨래처럼 해도 해도 끝이 안 보이는 일은, 하다가 중간에 손을 놓게 된다.", s: "집안일처럼 해도 해도 끝이 안 보이는 일은, 하다가 중간에 소파에 앉아 버린다.", dim: { PS: -1 } },
+  { id: 69, y: "이야기하는데 연인이 휴대폰을 보며 '어, 어'만 하면, 나는 그 자리에서 말을 접는다.", m: "이야기하는데 배우자가 TV를 보며 '어, 어'만 하면, 나는 그 자리에서 말을 접는다.", s: "이야기하는데 배우자가 신문이나 휴대폰만 보면, 나는 그 자리에서 말을 접는다.", dim: { LL_TIME: 1 } },
+  { id: 70, y: "앞으로 내가 뭘 하며 살고 싶은지, 서른 전에 뭘 해 볼지가 비교적 또렷하게 그려져 있다.", m: "앞으로 내가 뭘 하며 살고 싶은지, 아이가 크면 뭘 할지가 비교적 또렷하게 그려져 있다.", s: "남은 시간을 뭘 하며 살고 싶은지, 어떤 일을 해 보고 싶은지가 비교적 또렷하게 그려져 있다.", dim: { SD: 1 } },
+  { id: 71, y: "모임에 새로 온 사람이 어색하게 앉아 있으면, 먼저 다가가 물을 따라 주고 말을 건다.", m: "친척 모임에 새로 온 사람이 어색하게 앉아 있으면, 먼저 다가가 물을 따라 주고 말을 건다.", s: "동네 모임에 새로 온 사람이 어색하게 앉아 있으면, 먼저 다가가 말을 건다.", dim: { CO: 1, E: 0.4 } },
+  { id: 72, y: "부모님이나 윗사람 앞에서 내 의견을 꺼냈다가 눈치 보일까 봐, 결국 하고 싶은 말을 못 한다.", m: "가족들 앞에서 내 의견을 꺼냈다가 눈치 보일까 봐, 결국 하고 싶은 말을 못 한다.", s: "자녀들 앞에서 내 의견을 꺼냈다가 눈치 보일까 봐, 결국 하고 싶은 말을 못 한다.", dim: { STAI_T: 1, RD: 0.4 } },
+  { id: 73, y: "야근하고 돌아와 소파에 앉으면 일어나기 싫어서, 저녁을 굶고 그대로 잠들 때가 있다.", m: "퇴근하고 소파에 앉으면 일어나기 싫어서, 저녁을 굶고 그대로 잠들 때가 있다.", s: "낮잠이 저녁까지 이어져, 저녁을 굶고 그대로 잠들 때가 있다.", dim: { DEP: 1, DEP_SOM: 1 } },
+  { id: 74, y: "이번 주는 알람보다 먼저 눈이 떠지고, 출근 전에 운동까지 거뜬히 해낸다.", m: "이번 주는 여섯 시에 눈이 떠지고, 아침에 집안일까지 거뜬히 해낸다.", s: "이번 주는 여섯 시에 눈이 떠지고, 아침 산책까지 거뜬히 해낸다.", dim: { DEP: -1, DEP_SOM: -1 } },
+  { id: 75, y: "남들이 다 하는 데이트 대신 우리는 주말마다 클라이밍을 간다. 우리만의 방식을 만드는 게 재미있다.", m: "남들이 다 하는 방식 대신 우리는 주말마다 등산을 간다. 우리 집만의 방식을 만드는 게 재미있다.", s: "남들이 다 하는 방식 대신 우리 부부는 주말마다 다른 동네 시장에 간다. 우리만의 방식을 만드는 게 재미있다.", dim: { NS: 1, O: 0.7 } },
+  { id: 76, y: "모임에서 한 번 크게 망신을 당한 뒤로는, 비슷한 자리는 되도록 피하게 된다.", m: "가족 모임에서 한 번 크게 혼난 뒤로는, 비슷한 자리는 되도록 피하게 된다.", s: "집안 행사에서 한 번 크게 혼난 뒤로는, 비슷한 자리는 되도록 피하게 된다.", dim: { HA: 1 } },
+  { id: 77, y: "단톡방이 조용해지면 내가 먼저 '요즘 다들 뭐 해?' 하고 말을 던진다.", m: "식탁이 조용해지면 내가 먼저 '요즘 재밌는 거 있어?' 하고 입을 연다.", s: "식탁이 조용해지면 내가 먼저 '요즘 어떻게 지내?' 하고 입을 연다.", dim: { EI: 1, E: 0.8 } },
+  { id: 78, y: "요즘은 사는 일에 무슨 일이 있어도 밤에 잠이 잘 오고 낮에도 마음이 느긋하다.", m: "요즘은 집안에 무슨 일이 있어도 밤에 잠이 잘 오고 낮에도 마음이 느긋하다.", s: "요즘은 건강 걱정이 있어도 밤에 잠이 잘 오고 낮에도 마음이 느긋하다.", dim: { STAI_S: -1 } },
+  { id: 79, y: "톡 한 줄에서 시작해 '그러면 혹시 이런 뜻 아닐까' 상상을 타고 가다 보면, 처음과 전혀 다른 결론에 서 있다.", m: "한 말에서 시작해 '그러면 혹시 이런 뜻 아닐까' 상상을 타고 가다 보면, 처음과 전혀 다른 결론에 서 있다.", s: "자녀의 한마디에서 시작해 '혹시 나를 귀찮아하는 건 아닐까' 상상을 타고 가다 보면, 밤새 결론이 바뀐다.", dim: { SN: 1, O: 0.6 } },
+  { id: 80, y: "친구와 싸운 일을 정리할 때도 '기분이 어땠냐'보다 '무슨 일이 있었고 누가 뭘 했냐'를 차례로 맞춰야 풀린다.", m: "싸움을 정리할 때도 '기분이 어땠냐'보다 '무슨 일이 있었고 누가 뭘 했냐'를 차례로 맞춰야 풀린다.", s: "부부싸움을 정리할 때도 '기분이 어땠냐'보다 '무슨 일이 있었고 누가 뭘 했냐'를 차례로 맞춰야 풀린다.", dim: { TF: 1 } },
+  { id: 81, y: "주말에 갑자기 친구들이 온다고 하면, 준비할 것부터 떠올라 짜증이 확 올라온다.", m: "주말에 갑자기 손님이 온다고 하면, 준비할 것부터 떠올라 짜증이 확 올라온다.", s: "아침에 갑자기 손님이 온다고 하면, 준비할 것부터 떠올라 짜증이 확 올라온다.", dim: { JP: 1, HA: 0.3 } },
+  { id: 82, y: "친구들 몫까지 챙기다 지칠 때면 '내가 없는 게 오히려 낫겠다'는 생각이 든다.", m: "가족 몫까지 챙기다 지칠 때면 '내가 없는 게 이 집에 오히려 낫겠다'는 생각이 든다.", s: "집안일과 병원 일을 다 챙기다 지칠 때면 '내가 짐이 되는 건 아닌가' 하는 생각이 든다.", dim: { DEP: 1, DEP_COG: 1, SD: -0.4 } },
+  { id: 83, y: "친구들 웃음소리가 들려도 예전처럼 같이 웃고 싶지 않고, 자리를 피하고 싶다.", m: "식구들 웃음소리가 들려도 예전처럼 같이 웃고 싶지 않고, 방으로 들어가고 싶다.", s: "자녀들 웃음소리가 들려도 예전처럼 같이 웃고 싶지 않고, 혼자 있고 싶다.", dim: { DEP: 1, DEP_AN: 1 } },
+  { id: 84, y: "'이번 주에 전등 좀 갈아 줘' 부탁했는데 삼 주째 그대로면, 그 약속을 오래 기억한다.", m: "'이번 주에 세탁기 좀 고쳐 줘' 부탁했는데 삼 주째 그대로면, 그 약속을 오래 기억한다.", s: "'이번 주에 병원 한 번 같이 가 달라' 부탁했는데 몇 주째 미루면, 그 약속을 오래 기억한다.", dim: { LL_ACT: 1 } },
+  { id: 85, pair: "rd", dir: -1, y: "연인이 하루 이틀 연락이 없어도 '바쁘겠지' 하고 넘어간다. 서운하지 않다.", m: "가족이 며칠 연락 없이 지내도 '바쁘겠지' 하고 넘어간다. 서운하지 않다.", s: "자녀가 며칠 연락 없이 지내도 '바쁘겠지' 하고 넘어간다. 서운하지 않다.", dim: { RD: -1 } },
+  { id: 86, y: "친구들과 함께 정한 목표는 중간에 힘들어도 내가 끝까지 끌고 간다.", m: "가족과 함께 정한 목표는 중간에 힘들어도 내가 끝까지 끌고 간다.", s: "부부가 함께 정한 목표는 중간에 힘들어도 내가 끝까지 끌고 간다.", dim: { PS: 1 } },
+  { id: 87, pair: "sd", dir: -1, y: "연인과 틀어졌을 때도 내가 먼저 풀지 않고, 저쪽이 먼저 사과하기를 기다린다.", m: "서운한 일이 생겨도 내가 먼저 풀어 보기보다, 저쪽이 먼저 사과하기를 기다린다.", s: "서운한 일이 생겨도 먼저 화해하자고 꺼내기보다, 상대가 먼저 알아주기를 기다린다.", dim: { SD: -1 } },
+  { id: 88, y: "부모님 용돈이나 생활비 문제로 형제와 앉으면, 배려보다 내 몫과 내 주장을 먼저 내세운다.", m: "형제·자매와 부모님 병원비나 재산 문제로 앉으면, 배려보다 내 몫과 내 주장을 먼저 내세운다.", s: "형제들과 노모 병원비나 재산 문제로 앉으면, 배려보다 내 몫과 내 주장을 먼저 내세운다.", dim: { CO: -1, A: -0.7 } },
+  { id: 89, pair: "stai_t", dir: -1, y: "모임에서 실수한 일도 다음 날이면 잊고, 다시 그 자리에 나간다.", m: "명절에 실수한 일도 다음 날이면 잊고, 다시 그 집 부엌에 들어간다.", s: "집안 행사에서 실수한 일도 다음 날이면 잊고, 다시 그 집에 간다.", dim: { STAI_T: -1 } },
+  { id: 90, y: "연인이 보내 준 영상을 틀어 놓아도 오 분이면 멍하니 손만 만지작거리고 있다.", m: "배우자가 보내 준 영상을 틀어 놓아도 오 분이면 멍하니 손만 만지작거리고 있다.", s: "자녀가 보내 준 영상을 틀어 놓아도 오 분이면 멍하니 손만 만지작거리고 있다.", dim: { DEP: 1, DEP_COG: 1 } },
+  { id: 91, y: "연락 시간, 귀가 시간, 주말 약속이 정해져 있는 관계가 마음 편하다.", m: "귀가 시간, 식사 시간, 외출 규칙이 벽에 붙어 있는 집이 마음 편하다.", s: "식사 시간, 약 먹는 시간, 산책 시간이 정해져 있는 하루가 마음 편하다.", dim: { NS: -1, JP: 0.5 } },
+  { id: 92, y: "싸우다 화가 치밀면 '헤어지자'가 먼저 튀어나오고, 다음 날 후회한다.", m: "싸우다 화가 치밀면 '이혼하자', '당장 나가 살아'가 먼저 튀어나오고, 다음 날 후회한다.", s: "싸우다 화가 치밀면 '당장 짐 싸서 나가'가 먼저 튀어나오고, 다음 날 후회한다.", dim: { HA: -1 } },
+  { id: 93, y: "하소연을 끝까지 들어 주고 '그래서 네 마음이 어땠어' 물어 줄 때, 하루가 다 풀린다.", m: "내 말을 끊지 않고 끝까지 듣고 '그래서 네 마음이 어땠어' 물어 줄 때, 하루가 다 풀린다.", s: "내 말을 끊지 않고 끝까지 듣고 '많이 힘드셨겠어' 한마디 해 줄 때, 하루가 다 풀린다.", dim: { RD: 1, TF: -0.4 } },
+  { id: 94, y: "친구들과 웃고 떠드는 자리에서 문득 '여기 내 자리가 있나' 싶은 공허함이 밀려온다.", m: "가족이 웃고 떠드는 거실에서 문득 '여기 내 자리가 있나' 싶은 공허함이 밀려온다.", s: "'이제 내가 할 일이 뭔가' 싶은 공허함이 아침마다 밀려온다.", dim: { DEP: 1, DEP_EMO: 1 } },
+  { id: 95, y: "친구들 생일상을 정성껏 차려 놓고 상 앞에 서면, 힘들어도 뿌듯하다.", m: "제사 음식 열두 가지를 다 차려 놓고 상 앞에 서면, 허리는 아파도 뿌듯하다.", s: "제삿상이나 생신상을 정성껏 차려 놓고 상 앞에 서면, 허리는 아파도 뿌듯하다.", dim: { PS: 1, C: 0.6 } },
+  { id: 96, y: "누가 시키지 않아도 아침에 일어나 방 정리하고 하루 계획을 세운다.", m: "누가 시키지 않아도 새벽에 일어나 청소하고 하루 계획을 세운다.", s: "누가 시키지 않아도 아침 일찍 일어나 약을 챙기고 하루 계획을 세운다.", dim: { SD: 1, C: 0.6 } },
+  { id: 97, y: "나와 정반대인 친구를 보면서도, '저 사람은 저 나름의 이유가 있겠지' 하고 한 번 더 생각한다.", m: "나와 정반대인 가족을 보면서도, '저 사람은 저 나름의 이유가 있겠지' 하고 한 번 더 생각한다.", s: "나와 정반대인 자녀 세대를 보면서도, '저 사람들은 저 나름의 이유가 있겠지' 하고 한 번 더 생각한다.", dim: { CO: 1, A: 0.8 } },
+  { id: 98, y: "씻고 누워도 목덜미와 어깨가 굳어 있어서, 잠들 때까지 이를 악물고 있다.", m: "씻고 누워도 목과 어깨가 굳어 있어서, 잠들 때까지 이를 악물고 있다.", s: "씻고 누워도 허리와 어깨가 굳어 있어서, 잠들 때까지 이를 악물고 있다.", dim: { STAI_S: 1 } },
+  { id: 99, y: "부모님이나 연인 이름이 적힌 서류 봉투를 받으면, 뜯기 전에 '혹시 사고 소식이면 어쩌지' 하는 생각이 먼저 든다.", m: "가족 이름이 적힌 서류 봉투를 받으면, 뜯기 전에 '혹시 사고 소식이면 어쩌지' 하는 생각이 먼저 든다.", s: "자녀나 배우자 이름이 적힌 서류 봉투를 받으면, 뜯기 전에 '혹시 사고 소식이면 어쩌지' 하는 생각이 먼저 든다.", dim: { STAI_T: 1, HA: 0.5 } },
+  { id: 100, y: "크게 다툰 다음 날에도 아침에 챙겨 입고 나가서, 저녁엔 먼저 연락해 본다.", m: "크게 다툰 다음 날에도 아침에 밥을 차리고, 저녁엔 웃으면서 식탁에 앉는다.", s: "크게 다툰 다음 날에도 아침에 밥을 차리고, 저녁엔 먼저 말을 건넨다.", dim: { DEP: -1, DEP_EMO: -1, SD: 0.4 } },
+
+];
+
+const LIKERT_LABELS = [
+  { v: 1, label: "전혀 아니다" },
+  { v: 2, label: "아닌 편이다" },
+  { v: 3, label: "보통이다" },
+  { v: 4, label: "그런 편이다" },
+  { v: 5, label: "매우 그렇다" }
+];
+
+/* =========================================================
+   이호선상담소 신청 전 프리심리테스트 (유료판)
+   금동이마음톡톡센터 제작 · 참여자 즉시 결과 + 내 화면(어드민)
+   ========================================================= */
+const STATIC_ONLY = /*__STATIC__*/ true;
+const BRAND = "이호선상담소 신청 전 프리심리테스트";
+const CODE_PREFIX = "LH5-";
+
+/* ---------- 3트랙(생애주기) 차별화 ---------- */
+const TRACK_LABELS = ["미혼·청년", "기혼·중년", "장년·시니어"];
+const TRACK_KEY_LABEL = { y: "미혼·청년", m: "기혼·중년", s: "장년·시니어" };
+/* 기존에 저장된 라벨도 오류 없이 열리도록 자동 매핑한다. */
+const LEGACY_AGE_MAP = {
+  "미혼·청년": "미혼·청년", "미혼": "미혼·청년", "청년": "미혼·청년", "미혼청년": "미혼·청년",
+  "기혼·중년": "기혼·중년", "기혼": "기혼·중년", "중년": "기혼·중년", "기혼중년": "기혼·중년",
+  "기혼·부부(양육기)": "기혼·중년", "기혼·부부": "기혼·중년", "부부(양육기)": "기혼·중년", "양육기": "기혼·중년",
+  "장년·시니어": "장년·시니어", "장년": "장년·시니어", "시니어": "장년·시니어", "장년시니어": "장년·시니어",
+  "중장년·시니어": "장년·시니어", "중장년": "장년·시니어", "중년·시니어": "장년·시니어"
+};
+function normalizeAge(a) {
+  const key = String(a == null ? "" : a).trim();
+  if (LEGACY_AGE_MAP[key]) return LEGACY_AGE_MAP[key];
+  return "기혼·중년";
+}
+function trackKey(a) {
+  const label = normalizeAge(a);
+  if (label === "미혼·청년") return "y";
+  if (label === "장년·시니어") return "s";
+  return "m";
+}
+/* 트랙별 문항 문장 */
+function qText(q, a) {
+  const k = trackKey(a);
+  if (k === "y" && q.y) return q.y;
+  if (k === "s" && q.s) return q.s;
+  return q.m || q.text || "";
+}
+function displayAge(a) {
+  return normalizeAge(a);
+}
+function say(k, y, m, s) {
+  if (k === "y") return y;
+  if (k === "s") return s;
+  return m;
+}
+
+
+const state = {
+  role: "member",
+  hasBackend: false,
+  isViewOnly: false,
+  webAdmin: false,
+  view: "admin",
+  mySubmission: null,
+  submissions: [],
+  selectedSubId: null,
+  decoded: null,
+  targetKind: "decoded",
+  reportText: "",
+  reportTarget: null,
+  reportInfo: "",
+  reportBusy: false,
+  testStep: "intro",
+  nickname: "",
+  ageGroup: "기혼·중년",
+  qIdx: 0,
+  answers: Array(QUESTIONS.length).fill(null)
+};
+
+/* ---------- 점수 계산 ---------- */
+function computeScores(answers) {
+  const keys = ["NS","HA","RD","PS","SD","CO","EI","SN","TF","JP","O","C","E","A","STAI_S","STAI_T","DEP","DEP_EMO","DEP_COG","DEP_SOM","DEP_AN","LL_WORD","LL_TIME","LL_GIFT","LL_ACT","LL_TOUCH"];
+  const sums = {};
+  const maxs = {};
+  keys.forEach((k) => { sums[k] = 0; maxs[k] = 0; });
+
+  QUESTIONS.forEach((q, idx) => {
+    const val = Number(answers[idx] || 3) - 3;
+    Object.entries(q.dim).forEach(([k, w]) => {
+      sums[k] += val * w;
+      maxs[k] += 2 * Math.abs(w);
+    });
+  });
+
+  const pct = (k) => {
+    if (!maxs[k]) return 50;
+    return Math.max(5, Math.min(95, Math.round(((sums[k] + maxs[k]) / (2 * maxs[k])) * 100)));
+  };
+
+  const tci = { NS: pct("NS"), HA: pct("HA"), RD: pct("RD"), PS: pct("PS"), SD: pct("SD"), CO: pct("CO") };
+  const mbtiAxes = { E: pct("EI"), N: pct("SN"), T: pct("TF"), J: pct("JP") };
+  const mbti =
+    (mbtiAxes.E >= 50 ? "E" : "I") +
+    (mbtiAxes.N >= 50 ? "N" : "S") +
+    (mbtiAxes.T >= 50 ? "T" : "F") +
+    (mbtiAxes.J >= 50 ? "J" : "P");
+
+  const stai = { state: pct("STAI_S"), trait: pct("STAI_T") };
+  const depression = pct("DEP");
+  const depSub = { emo: pct("DEP_EMO"), cog: pct("DEP_COG"), som: pct("DEP_SOM"), an: pct("DEP_AN") };
+  const loveLang = { word: pct("LL_WORD"), time: pct("LL_TIME"), gift: pct("LL_GIFT"), act: pct("LL_ACT"), touch: pct("LL_TOUCH") };
+
+  const pairGroups = {};
+  QUESTIONS.forEach((q, idx) => {
+    if (q.pair) {
+      if (!pairGroups[q.pair]) pairGroups[q.pair] = [];
+      pairGroups[q.pair].push({ val: Number(answers[idx] || 3), dir: q.dir });
+    }
+  });
+  let errSum = 0;
+  let pairCount = 0;
+  Object.values(pairGroups).forEach((g) => {
+    if (g.length === 2) {
+      pairCount += 1;
+      if (g[0].dir === g[1].dir) errSum += Math.abs(g[0].val - g[1].val);
+      else errSum += Math.abs(g[0].val + g[1].val - 6);
+    }
+  });
+  const maxErr = Math.max(4, pairCount * 4);
+  const consistency = Math.max(20, Math.min(100, Math.round((1 - errSum / maxErr) * 100)));
+
+  return { tci, mbti, mbtiAxes, stai, depression, depSub, loveLang, consistency };
+}
+
+/* ---------- 결과 코드 ---------- */
+function encodeResultCode(nickname, ageGroup, answers) {
+  const payload = JSON.stringify({ n: nickname, a: ageGroup, r: answers });
+  const bytes = new TextEncoder().encode(payload);
+  let bin = "";
+  bytes.forEach((b) => { bin += String.fromCharCode(b); });
+  return CODE_PREFIX + btoa(bin);
+}
+
+function decodeResultCode(code) {
+  const raw = String(code || "").trim().replace(/\s+/g, "");
+  if (!raw.startsWith(CODE_PREFIX)) throw new Error("LH5- 로 시작하는 결과 코드를 입력해 주세요. (금동이마음톡톡센터 프리심리테스트 코드)");
+  let obj;
+  try {
+    const bin = atob(raw.slice(CODE_PREFIX.length));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    obj = JSON.parse(new TextDecoder().decode(bytes));
+  } catch (e) {
+    throw new Error("코드를 읽을 수 없어요. 복사한 코드가 잘리지 않았는지 확인해 주세요.");
+  }
+  if (!Array.isArray(obj.r) || obj.r.length !== QUESTIONS.length) throw new Error("문항 개수가 맞지 않아요. 최신 100문항 코드인지 확인해 주세요.");
+  return {
+    nickname: String(obj.n || "응답자"),
+    age_group: normalizeAge(obj.a),
+    answers: obj.r,
+    scores: computeScores(obj.r),
+    result_code: raw,
+    report_text: ""
+  };
+}
+
+/* ---------- 라벨 ---------- */
+function bandLabel(v) {
+  if (v >= 65) return "높음";
+  if (v <= 35) return "낮음";
+  return "보통";
+}
+function clinicalBand(v) {
+  if (v >= 70) return "주의 필요(높음)";
+  if (v >= 50) return "경계(약간 높음)";
+  return "안정(양호)";
+}
+function bandPick(v, high, mid, low, hi = 65, lo = 35) {
+  if (v >= hi) return high;
+  if (v <= lo) return low;
+  return mid;
+}
+
+/* ---------- 쉬운 말 사전 ---------- */
+const PLAIN_NAME = {
+  NS: "새것에 끌리는 힘",
+  HA: "걱정하고 조심하는 마음",
+  RD: "사람 마음 읽는 힘",
+  PS: "끝까지 붙잡는 힘",
+  SD: "내 삶을 내가 끄는 힘",
+  CO: "함께 어울리는 힘"
+};
+
+const TCI_PLAIN = {
+  NS: {
+    high: "새로운 것 앞에서 가슴이 먼저 뛰는 사람입니다. 지금 사는 방식이 답답하면 '한번 바꿔 보자'는 말이 먼저 나옵니다. 시작은 누구보다 빠른데, 재미가 줄면 끝맺음에서 힘이 빠지는 것이 이 기질의 값입니다. 가족에게 새 방식을 꺼낼 때는 '내일부터 다 바꾸자'가 아니라 '이번 주에 한 가지만'으로 말하세요. 그래야 가족이 따라옵니다.",
+    mid: "새로운 것과 익숙한 것 사이에서 균형을 잡습니다. 낯선 자리에서도 한두 번 해 보면 적응하고, 좋아하는 일에는 오래 머뭅니다. 다만 결정을 자꾸 미루면 새 시도도 익숙함도 깊어지지 않습니다. 이번 달에 집안에서 하나만 새로 바꿔 보세요. 문턱이 낮아집니다.",
+    low: "검증된 방법과 익숙한 순서에서 마음이 놓입니다. 같은 식당, 같은 자리, 같은 루틴이 편하고 그 안에서 실수가 적습니다. 대신 집안에 갑작스러운 변화가 오면 마음의 준비 시간이 필요합니다. 변화를 만났을 때 '일단 하루만 지켜보자'고 스스로에게 말해 주세요. 그 하루가 사람을 훨씬 덜 지치게 합니다."
+  },
+  HA: {
+    high: "아직 일어나지 않은 일을 미리 걱정하는 마음이 큰 편입니다. 배우자 전화가 안 받으면 머릿속으로 사고 장면이 먼저 그려지고, 자녀가 조금만 늦으면 문 앞에서 서성입니다. 덕분에 큰일을 미리 막아 온 경우가 많지만, 그만큼 마음이 쉬지 못합니다. 걱정이 올라오면 '지금 확인할 것'과 '기다려도 되는 것'을 종이에 나눠 적어 보세요.",
+    mid: "위험을 알아차리는 감각과 새로 시작하는 용기가 비교적 균형을 이룹니다. 중요한 일 앞에서는 충분히 따져 보고, 평소에는 가볍게 움직입니다. 다만 피곤하거나 평가받는 자리에서는 조심하는 마음이 갑자기 커집니다. 그럴 때는 큰 결정을 하루 미루는 것만으로도 충분합니다.",
+    low: "실패를 크게 두려워하지 않고 일단 부딪혀 보는 편입니다. 집안일도 '해 보면 되지'로 시작해서 빨리 굴러갑니다. 다만 되돌리기 어려운 결정, 곧 돈·이혼·이사·건강 같은 문제에서는 한 번 더 확인하는 습관이 필요합니다. 욱하는 순간의 결정은 대개 가장 비싼 결정이 됩니다."
+  },
+  RD: {
+    high: "가족이 한숨만 쉬어도 '내가 뭘 잘못했나' 싶고, 배우자 말투가 조금만 달라져도 오래 신경이 쓰입니다. 사람 마음을 잘 읽고 위로를 잘 건네는 힘이 여기서 나옵니다. 다만 가족 기분을 지키느라 내가 원하는 것을 뒤로 미루기 쉽습니다. 오늘 한 번은 '나는 이게 힘들어'를 짧게 말해 보세요.",
+    mid: "관계를 소중히 여기면서도 남의 평가에 지나치게 흔들리지 않습니다. 가족 모임에서 무리 없이 어울리고, 혼자 할 일은 혼자 정리합니다. 다만 오래 참다가 한 번에 터지는 패턴이 생기지 않도록, 서운함은 그때그때 짧게 꺼내 두는 편이 좋습니다.",
+    low: "남의 눈치보다 내 기준이 또렷한 편입니다. 감정적인 호소보다 이유와 논리로 설득될 때 움직이고, 가족의 기분에 과하게 휘둘리지 않습니다. 다만 마음이 없다기보다 표현이 적을 뿐이라는 것을 한 번씩 말해 주세요. 그 한마디가 가족의 오해를 크게 줄입니다."
+  },
+  PS: {
+    high: "해야 할 일은 끝까지 붙잡고 갑니다. 가족이 지쳐도 '내가 참으면 된다'며 일을 떠안고, 끝내야 마음이 놓여서 밤을 새우는 일이 생깁니다. 성실함의 원천이지만, 이 힘은 가족이 당신의 몫을 당연하게 여기게 만드는 데도 쓰입니다. '충분히 했다'고 스스로 선언하는 연습이 꼭 필요합니다.",
+    mid: "해야 할 일은 해내되, 막히면 다른 길도 살펴봅니다. 꾸준함과 유연함이 함께 있어 오래 가는 편입니다. 흥미가 떨어지는 구간에서는 마감과 작은 보상을 미리 정해 두면 힘이 유지됩니다.",
+    low: "한 가지에 오래 매달리기보다 여러 가지를 오가며 힘을 냅니다. 순발력과 전환이 빠른 대신, 오래 걸리는 일은 마무리가 흩어지기 쉽습니다. 집안일을 30분 단위로 쪼개고 끝내는 날을 달력에 적어 두는 방식이 잘 맞습니다."
+  },
+  SD: {
+    high: "내 삶의 방향을 스스로 정하고 감정과 충동을 조절하며 책임지려는 힘이 잘 자라 있습니다. 실수해도 원인을 찾아 고쳐 나갑니다. 다만 혼자 다 해내려는 습관이 생기면 도움을 청할 때를 놓칩니다. 배우자에게 '이번엔 네가 해 줘'라고 말하는 것도 이 힘의 일부입니다.",
+    mid: "스스로 결정하는 힘과 주변의 도움을 받아들이는 힘이 함께 있습니다. 다만 지치거나 불확실한 시기에는 결정이 늦어지고 미루기가 늘 수 있습니다. 그럴 때일수록 결정을 작게 쪼개세요. '오늘 저녁 메뉴'처럼 확실히 정할 수 있는 것부터요.",
+    low: "목표를 세우고 지키는 힘이 기분과 상황에 따라 흔들립니다. 결정을 미루다 결국 다른 사람에게 물어보게 되고, 시작한 일을 이어 가기 어려울 때가 있습니다. 이것은 의지가 약해서가 아니라 아직 연습량이 적은 기술에 가깝습니다. 큰 목표 하나를 '오늘 20분이면 되는 행동'으로 바꾸면 훨씬 잘 움직입니다."
+  },
+  CO: {
+    high: "다른 사람의 입장을 이해하고 함께하려는 마음이 큽니다. 집안 분위기를 부드럽게 만들고, 갈등이 생겨도 관계를 끊기보다 풀어 보려 합니다. 다만 모두를 만족시키려다 내 몫을 잃거나, 거절을 못 해 지치기 쉽습니다. 가족의 감정 쓰레기통 역할까지 떠안고 있지는 않은지 돌아보세요.",
+    mid: "협력이 필요한 자리에서는 잘 어울리고, 혼자 할 일은 혼자 정리합니다. 관계에서 과한 부담을 지지도, 지나치게 선을 긋지도 않는 편입니다. 이 균형을 유지하려면 부탁과 거절을 한 번씩 연습해 두는 것이 좋습니다.",
+    low: "일의 본질을 먼저 보고 집단의 분위기보다 내 기준을 따릅니다. 복잡한 자리에서 핵심을 짚는 데 유리하지만, 결정을 알릴 때 이유를 한두 문장 덧붙이면 협력이 훨씬 수월해집니다. 특히 배우자에게는 결론보다 과정을 먼저 말해 주세요."
+  }
+};
+
+const MBTI_PLAIN = {
+  E: "사람과 활동에서 힘을 얻습니다. 이야기하며 생각이 정리되고 함께할 때 추진력이 오릅니다. 혼자 오래 있으면 가라앉을 수 있어 하루 한 번은 사람과 말을 나누는 게 좋습니다.",
+  I: "혼자 정리하는 시간에서 힘을 얻습니다. 말하기 전 머릿속으로 한 번 정리할 시간이 필요하고, 사람 많은 자리에 오래 있으면 쉽게 지칩니다. 가족 모임 뒤에는 혼자 회복할 틈을 꼭 비워 두세요.",
+  N: "보이는 사실보다 그 뒤의 의미와 가능성을 먼저 봅니다. 큰 그림을 그리는 힘이 좋은 대신 실행 단계에서 세부가 빠질 수 있습니다. 생각을 '오늘 할 한 가지'로 내려놓으면 균형이 잡힙니다.",
+  S: "지금 보이는 사실과 해 본 경험을 믿습니다. 예시·숫자·순서가 잘 들어오고, 한 번 익힌 일을 정확히 반복하는 힘이 좋습니다. 한 달에 한 번 낯선 시도를 넣어 두면 폭이 넓어집니다.",
+  T: "결정할 때 논리와 일관성을 먼저 봅니다. 원인을 짚고 해결책을 찾는 데 능합니다. 다만 힘든 가족에게는 맞는 말이 곧 위로가 되지 않습니다. 감정을 한 번 인정한 뒤에 해결책을 꺼내세요.",
+  F: "결정할 때 사람과 관계의 영향까지 봅니다. 상대 기분을 살피고 분위기를 부드럽게 만드는 힘이 좋습니다. 모두를 만족시키려다 내 필요를 미루기 쉬우니 '나는 이렇게 느꼈다'를 말하는 연습이 필요합니다.",
+  J: "계획을 세우고 미리 끝내는 방식에서 안정을 얻습니다. 결정이 빨라 일이 앞으로 나갑니다. 계획이 틀어지면 불안해지기 쉬우니 일정에 여유 20%를 미리 넣어 두세요.",
+  P: "정해진 것보다 열린 가능성을 두고 유연하게 움직입니다. 변화에 잘 적응하고 마감이 다가올 때 집중력이 강해집니다. 미루기가 쌓이지 않도록 스스로 만든 중간 마감을 두세요."
+};
+
+const MBTI_NICK = {
+  ISTJ: "책임과 절차로 신뢰를 쌓는 관리자형", ISFJ: "조용히 챙기고 지키는 수호자형",
+  INFJ: "사람 마음을 읽고 방향을 그리는 통찰형", INTJ: "구조를 설계하고 밀어붙이는 전략형",
+  ISTP: "문제를 손으로 풀어내는 실전형", ISFP: "자기 취향과 감각을 지키는 예술가형",
+  INFP: "가치와 진심을 좇는 이상주의형", INTP: "원리를 파고드는 분석형",
+  ESTP: "지금 이 순간에 강한 승부사형", ESFP: "분위기를 살리는 흥행형",
+  ENFP: "사람과 가능성에 불을 붙이는 영감형", ENTP: "아이디어로 판을 흔드는 발명형",
+  ESTJ: "목표를 현실로 바꾸는 추진형", ESFJ: "관계를 정리하고 챙기는 조율형",
+  ENFJ: "사람을 성장시키는 이끄는 형", ENTJ: "결정하고 이끄는 지휘형"
+};
+
+const LOVE_META = [
+  { key: "word", name: "인정하는 말", emoji: "💬" },
+  { key: "time", name: "함께하는 시간", emoji: "🕰️" },
+  { key: "gift", name: "선물", emoji: "🎁" },
+  { key: "act", name: "도움의 손길", emoji: "🤝" },
+  { key: "touch", name: "스킨십", emoji: "🫂" }
+];
+
+const LOVE_PLAIN = {
+  word: {
+    high: "'고맙다', '네가 있어서 좋다', '이번에 정말 잘했어' 같은 말을 들을 때 마음이 채워집니다. 반대로 퉁명스러운 한마디에 오래 가라앉습니다. 가족이 당신의 수고를 말로 알아봐 주지 않으면, 일을 더 해도 채워지지 않습니다.",
+    tip: "가족에게 '칭찬은 구체적으로 해 주면 좋겠다'고 미리 말해 두세요. 그리고 당신도 가족에게 그렇게 해 주세요."
+  },
+  time: {
+    high: "같이 있는 시간의 양보다 밀도가 중요합니다. 휴대폰을 내려놓고 눈을 맞추는 20분이 하루 종일 옆에 있는 것보다 위로가 됩니다. 대화 중에 딴 데를 보면 크게 서운해집니다.",
+    tip: "주 1회 '아무것도 안 하면서 함께 있는 30분'을 미리 정해 두세요. 이게 가장 현실적인 처방입니다."
+  },
+  gift: {
+    high: "비싼 것보다 '나를 떠올렸다'는 증표에서 사랑을 느낍니다. 평소 무심코 한 말을 기억해 준 작은 선물이 오래 남습니다. 반대로 기념일을 잊으면 마음이 크게 상합니다.",
+    tip: "기념일의 형식보다 '기억해 주는 마음'이 핵심이라는 것을 서로 말해 두세요."
+  },
+  act: {
+    high: "말보다 행동이 진심을 보여 준다고 느낍니다. 지칠 때 말없이 일을 거들어 주는 손길, 실제로 문제를 풀어 주는 행동이 가장 큰 위로입니다. 말만 앞서면 신뢰가 흔들립니다.",
+    tip: "'무엇을 도와주면 좋을지' 구체적으로 물어보세요. '알아서 하겠지'는 이 언어를 쓰는 사람에게는 사랑이 아닙니다."
+  },
+  touch: {
+    high: "어깨를 토닥이거나 손을 잡는 자연스러운 접촉에서 안정을 느낍니다. 말보다 몸의 온도가 먼저 마음을 풉니다. 다만 신뢰가 쌓이기 전의 갑작스러운 접촉은 부담이 될 수 있습니다.",
+    tip: "가까운 사이에서도 '지금은 괜찮아?'를 확인하며 시작하면 훨씬 자연스럽습니다."
+  }
+};
+
+const DEP_FACTOR = {
+  emo: { name: "마음이 가라앉고 공허한 정도", ex: "이유 없이 눈물이 나거나, 아무 느낌도 없이 하루가 지나가는 느낌" },
+  cog: { name: "생각이 나를 탓하는 정도", ex: "'나는 왜 이 모양이지', 사소한 결정도 못 내려 멍하니 있는 시간" },
+  som: { name: "몸이 먼저 아픈 정도", ex: "잠들기 어렵거나 새벽에 깨고, 어깨·목이 굳고, 밥맛이 없거나 피곤함" },
+  an: { name: "즐거움이 사라진 정도", ex: "좋아하던 드라마·운동·취미에 손이 가지 않고, 해도 재미가 없음" }
+};
+
+function loveRankOf(scores) {
+  return LOVE_META.map((m) => ({ ...m, val: scores.loveLang[m.key] })).sort((a, b) => b.val - a.val);
+}
+/* ---------- 트랙별 기질·사랑의 언어 말풍선 ---------- */
+const TCI_OVERRIDE = {
+  y: {
+    NS: {
+      high: "새로운 것 앞에서 가슴이 먼저 뛰는 사람입니다. 지금 사는 방식이 답답하면 '한번 바꿔 보자'는 말이 먼저 나옵니다. 시작은 누구보다 빠른데, 재미가 줄면 끝맺음에서 힘이 빠지는 것이 이 기질의 값입니다. 주변 사람에게 새 방식을 꺼낼 때는 '내일부터 다 바꾸자'가 아니라 '이번 주에 한 가지만'으로 말하세요.",
+      mid: "새로운 것과 익숙한 것 사이에서 균형을 잡습니다. 낯선 자리에서도 한두 번 해 보면 적응하고, 좋아하는 일에는 오래 머뭅니다. 다만 결정을 자꾸 미루면 새 시도도 익숙함도 깊어지지 않습니다. 이번 달에 하나만 새로 해 보세요. 문턱이 낮아집니다.",
+      low: "새로운 자리보다 익숙한 사람, 익숙한 코스가 편합니다. 처음 만나는 자리나 갑작스러운 약속 변경 앞에서는 마음의 준비 시간이 필요합니다. 새로운 시도가 필요할 때는 '오늘 한 번만'이라고 스스로에게 말해 보세요." },
+    HA: {
+      high: "연인 톡이 안 읽히면 머릿속으로 최악의 장면이 먼저 그려지고, 부모님 전화가 오면 '또 무슨 일인가' 싶어 손이 먼저 떨립니다. 덕분에 큰일을 미리 막아 온 적이 많지만, 그만큼 마음이 쉬지 못합니다. 걱정이 올라오면 '지금 확인할 것'과 '기다려도 되는 것'을 종이에 나눠 적어 보세요.",
+      low: "실패를 크게 두려워하지 않고 일단 부딪혀 보는 편입니다. 새 사람을 만나고 새 일을 시작하는 데 망설임이 적습니다. 다만 되돌리기 어려운 결정, 곧 돈·결혼·이사·건강 같은 문제에서는 한 번 더 확인하는 습관이 필요합니다. 욱하는 순간의 결정은 대개 가장 비싼 결정이 됩니다."
+    },
+    RD: {
+      high: "연인의 말투가 조금만 달라져도 오래 신경이 쓰이고, 부모님의 한숨 하나에 '내가 뭘 잘못했나' 싶어집니다. 사람 마음을 잘 읽고 위로를 잘 건네는 힘이 여기서 나옵니다. 다만 상대 기분을 지키느라 내가 원하는 것을 뒤로 미루기 쉽습니다. 오늘 한 번은 '나는 이게 힘들어'를 짧게 말해 보세요.",
+      mid: "관계를 소중히 여기면서도 남의 평가에 지나치게 흔들리지 않습니다. 모임에서 무리 없이 어울리고, 혼자 할 일은 혼자 정리합니다. 다만 오래 참다가 한 번에 터지는 패턴이 생기지 않도록, 서운함은 그때그때 짧게 꺼내 두는 편이 좋습니다."
+    },
+    PS: {
+      high: "해야 할 일은 끝까지 붙잡고 갑니다. 연인이 지쳐 보이면 '내가 챙기면 된다'며 일을 떠안고, 끝내야 마음이 놓여서 밤을 새우는 일이 생깁니다. 성실함의 원천이지만, 이 힘은 주변 사람이 당신의 몫을 당연하게 여기게 만드는 데도 쓰입니다. '충분히 했다'고 스스로 선언하는 연습이 필요합니다.",
+      low: "한 가지에 오래 매달리기보다 여러 가지를 오가며 힘을 냅니다. 순발력과 전환이 빠른 대신, 오래 걸리는 일은 마무리가 흩어지기 쉽습니다. 할 일을 30분 단위로 쪼개고 끝내는 날을 달력에 적어 두는 방식이 잘 맞습니다."
+    },
+    CO: {
+      high: "다른 사람의 입장을 이해하고 함께하려는 마음이 큽니다. 모임 분위기를 부드럽게 만들고, 갈등이 생겨도 관계를 끊기보다 풀어 보려 합니다. 다만 모두를 만족시키려다 내 몫을 잃거나, 거절을 못 해 지치기 쉽습니다. 부모님이나 친구의 감정 쓰레기통 역할까지 떠안고 있지는 않은지 돌아보세요.",
+      low: "일의 본질을 먼저 보고 집단의 분위기보다 내 기준을 따릅니다. 복잡한 자리에서 핵심을 짚는 데 유리하지만, 결정을 알릴 때 이유를 한두 문장 덧붙이면 협력이 훨씬 수월해집니다. 특히 연인이나 부모님에게는 결론보다 과정을 먼저 말해 주세요."
+    },
+    SD: { high: "내 삶의 방향을 스스로 정하고 책임지려는 힘이 잘 자라 있습니다. 다만 혼자 다 해내려는 습관이 생기면 도움을 청할 때를 놓칩니다. 연인이나 친구에게 '이번엔 네가 좀 도와줘'라고 말하는 것도 이 힘의 일부입니다." }
+  },
+  s: {
+    NS: { low: "검증된 방법과 익숙한 순서에서 마음이 놓입니다. 매일 같은 시간에 나가고 같은 코스를 걷는 루틴이 편하고, 그 안에서 실수가 적습니다. 다만 몸이나 상황이 갑자기 바뀌면 마음의 준비 시간이 필요합니다. 변화를 만났을 때 '일단 하루만 지켜보자'고 스스로에게 말해 주세요." },
+    HA: {
+      high: "아직 일어나지 않은 일을 미리 걱정하는 마음이 큰 편입니다. 배우자가 병원에 갔다가 연락이 없으면 머릿속에 최악의 장면이 먼저 그려지고, 자녀가 조금만 늦으면 문 앞에서 서성입니다. 덕분에 큰일을 미리 막아 온 경우가 많지만, 그만큼 마음이 쉬지 못합니다. 걱정이 올라오면 '지금 확인할 것'과 '기다려도 되는 것'을 종이에 나눠 적어 보세요.",
+      low: "실패를 크게 두려워하지 않고 '해 보면 되지'로 움직입니다. 다만 되돌리기 어려운 결정, 곧 건강·돈·집·자녀 문제에서는 한 번 더 확인하는 습관이 필요합니다. 욱하는 순간의 결정은 대개 가장 비싼 결정이 됩니다."
+    },
+    RD: { high: "배우자가 한숨만 쉬어도 '내가 뭘 잘못했나' 싶고, 자녀의 말투가 조금만 달라져도 오래 신경이 쓰입니다. 사람 마음을 잘 읽는 힘이 여기서 나옵니다. 다만 가족 기분을 지키느라 내가 원하는 것을 뒤로 미루기 쉽습니다. 오늘 한 번은 '나는 이게 힘들어'를 짧게 말해 보세요." },
+    PS: { high: "해야 할 일은 끝까지 붙잡고 갑니다. 병원 일정도 집안일도 '내가 하면 된다'며 떠안고, 끝내야 마음이 놓습니다. 성실함의 원천이지만, 이 힘은 가족이 당신의 몫을 당연하게 여기게 만드는 데도 쓰입니다. '충분히 했다'고 스스로 선언하는 연습이 필요합니다." },
+    CO: { high: "다른 사람의 입장을 이해하고 함께하려는 마음이 큽니다. 자녀 일까지 다 받아 주다 내 몫을 잃거나, 거절을 못 해 지치기 쉽습니다. 가족의 감정 쓰레기통 역할까지 떠안고 있지는 않은지 돌아보세요." },
+    SD: { high: "내 삶의 방향을 스스로 정하고 책임지려는 힘이 잘 자라 있습니다. 다만 혼자 다 해내려는 습관이 생기면 도움을 청할 때를 놓칩니다. 자녀에게 '이번엔 네가 좀 도와줘'라고 말하는 것도 이 힘의 일부입니다." }
+  }
+};
+function tciPlainFor(k) {
+  const out = {};
+  Object.keys(TCI_PLAIN).forEach((key) => {
+    out[key] = Object.assign({}, TCI_PLAIN[key]);
+    const ov = (TCI_OVERRIDE[k] || {})[key];
+    if (ov) Object.assign(out[key], ov);
+  });
+  return out;
+}
+
+const LOVE_TIP_OVERRIDE = {
+  y: {
+    word: "연인에게 '칭찬은 구체적으로 해 주면 좋겠다'고 미리 말해 두세요. 그리고 당신도 그렇게 해 주세요.",
+    act: "'무엇을 도와주면 좋을지' 구체적으로 물어보세요. '알아서 하겠지'는 이 언어를 쓰는 사람에게는 사랑이 아닙니다.",
+    time: "주 1회 '아무것도 안 하면서 함께 있는 30분'을 미리 정해 두세요. 이게 가장 현실적인 처방입니다."
+  },
+  s: {
+    word: "배우자에게 '칭찬은 구체적으로 해 주면 좋겠다'고 미리 말해 두세요. 그리고 당신도 그렇게 해 주세요.",
+    time: "하루 30분, 리모컨을 내려놓고 마주 앉는 시간을 미리 정해 두세요. 이게 가장 현실적인 처방입니다.",
+    touch: "오래된 사이일수록 '지금 잠깐 손잡아도 돼?'처럼 확인하며 시작하면 훨씬 자연스럽습니다."
+  }
+};
+function loveTipFor(k, key) {
+  const ov = (LOVE_TIP_OVERRIDE[k] || {})[key];
+  return ov || LOVE_PLAIN[key].tip;
+}
+
+const LOVE_HIGH_OVERRIDE = {
+  y: {
+    word: "'고맙다', '네가 있어서 좋다', '이번에 정말 잘했어' 같은 말을 들을 때 마음이 채워집니다. 반대로 퉁명스러운 한마디에 오래 가라앉습니다. 연인이 당신의 수고를 말로 알아봐 주지 않으면, 일을 더 해도 채워지지 않습니다."
+  },
+  s: {
+    word: "'고맙다', '네가 있어서 좋다', '이번에 정말 잘했어' 같은 말을 들을 때 마음이 채워집니다. 반대로 퉁명스러운 한마디에 오래 가라앉습니다. 배우자나 자녀가 당신의 수고를 말로 알아봐 주지 않으면, 일을 더 해도 채워지지 않습니다."
+  }
+};
+function loveHighFor(k, key) {
+  return ((LOVE_HIGH_OVERRIDE[k] || {})[key]) || LOVE_PLAIN[key].high;
+}
+
+const MBTI_OVERRIDE = {
+  y: {
+    I: "혼자 정리하는 시간에서 힘을 얻습니다. 말하기 전 머릿속으로 한 번 정리할 시간이 필요하고, 사람 많은 자리에 오래 있으면 쉽게 지칩니다. 약속이 몰린 주 뒤에는 혼자 회복할 틈을 꼭 비워 두세요.",
+    T: "결정할 때 논리와 일관성을 먼저 봅니다. 원인을 짚고 해결책을 찾는 데 능합니다. 다만 힘든 사람에게는 맞는 말이 곧 위로가 되지 않습니다. 감정을 한 번 인정한 뒤에 해결책을 꺼내세요."
+  }
+};
+function mbtiPlainFor(k, letter) {
+  return ((MBTI_OVERRIDE[k] || {})[letter]) || MBTI_PLAIN[letter];
+}
+
+/* ---------- 이호선 스타일 한 줄 촌철살인 ---------- */
+function oneLiner(scores, ageGroup) {
+  const k = trackKey(ageGroup);
+  const t = scores.tci;
+  const st = scores.stai;
+  const dp = scores.depression;
+  const love = loveRankOf(scores);
+
+  if (k === "y") {
+    if (t.CO >= 65 && t.SD <= 50) return "부모님 걱정, 연인 걱정을 다 받아 주느라 정작 당신 이야기는 아무에게도 못 했습니다. 오늘 저녁, 당신 이야기를 먼저 꺼내 보세요.";
+    if (t.HA >= 65 && t.SD <= 50) return "연락이 없다고 관계가 흔들리는 게 아니라, 확인하지 못해 견디지 못하는 마음이 문제입니다. 오늘 확인은 두 번까지만.";
+    if (t.RD >= 65 && t.SD <= 50) return "썸에서 참는 건 배려가 아닙니다. '지금 이게 힘들어' 한 문장이 관계를 살립니다.";
+    if (dp >= 65) return "마음이 아픈 건 의지가 약해서가 아닙니다. 이 나이의 불안과 허기는 흔한 일입니다. 지금은 이를 악물 때가 아니라 손을 내밀 때입니다.";
+    if (st.state >= 65) return "지금 당신의 몸은 계속 사이렌을 울리고 있습니다. 그 소리를 무시하지 마세요. 숨을 길게 내쉬는 것부터.";
+    if (t.NS >= 60 && t.PS <= 45) return "벌여 놓은 일이 많을수록 마음은 더 초라해집니다. 새로 시작하기 전에 하나만 끝내세요.";
+    if (love[0].key === "word") return "당신이 원하는 건 비싼 선물이 아니라 '네가 있어서 좋다' 한마디입니다. 그 말을 기다리지 말고 먼저 해 보세요. 돌아옵니다.";
+    if (love[0].key === "time") return "하루 20분, 휴대폰을 내려놓은 시간이 당신의 관계를 살립니다. 길이보다 밀도입니다.";
+    return "지금 상태는 나쁘지 않습니다. 다만 괜찮다는 말로 넘기지 말고, 이번 주에 나를 위한 한 시간을 미리 정해 두세요.";
+  }
+
+  if (k === "s") {
+    if (t.CO >= 65 && t.SD <= 50) return "자녀 일까지 다 챙기느라 정작 당신 오늘 하루는 아무도 묻지 않았습니다. 오늘 저녁은 당신 이야기부터 꺼내 보세요.";
+    if (dp >= 65) return "마음이 가라앉는 건 나이가 들어서가 아닙니다. 지금은 버틸 때가 아니라 도움을 청할 때입니다. 잠부터 되찾으세요.";
+    if (t.RD >= 65 && t.SD <= 50) return "말없는 밥상에서 참은 세월이 길면 참는 것과 체념하는 것의 경계가 흐려집니다. 오늘 한 문장만 꺼내 보세요.";
+    if (t.HA >= 65 && t.SD <= 50) return "자녀 걱정, 배우자 걱정을 다 짊어지고 있습니다. 오늘 확인 전화는 두 번까지만.";
+    if (st.state >= 65) return "몸이 보내는 신호를 늙은 탓으로 넘기지 마세요. 숨을 길게 내쉬고, 잠을 먼저 되찾으세요.";
+    if (t.SD >= 60 && love[0].key === "time") return "하루 30분, 서로 마주 앉는 시간이 남은 삶의 온도를 바꿉니다. 길이보다 밀도입니다.";
+    return "이제는 남이 아니라 당신을 위해 쓸 시간입니다. 오늘 하루에 '내가 하고 싶어서 하는 일' 하나를 넣어 보세요.";
+  }
+
+  if (t.CO >= 65 && t.SD <= 50) return "가족이 편하려고 당신이 늘 뒤로 빠지면, 그 가족은 당신이 없는 밥상을 배웁니다. 오늘 한 끼는 당신이 먼저 드세요.";
+  if (t.HA >= 65 && t.SD <= 50) return "걱정이 많은 게 문제가 아니라, 걱정을 혼자 다 짊어지는 습관이 문제입니다. 오늘 확인 전화는 두 번까지만.";
+  if (t.RD >= 65 && t.SD <= 50) return "참는 게 배려가 아닙니다. 참은 서운함은 쌓였다가 엉뚱한 데서 터집니다. '지금 이게 힘들어' 한 문장부터.";
+  if (t.NS >= 60 && t.PS <= 45) return "벌여 놓은 일이 많을수록 마음은 더 초라해집니다. 새로 시작하기 전에 하나만 끝내세요.";
+  if (dp >= 65) return "마음이 아픈 건 의지가 약해서가 아닙니다. 지금은 이를 악물 때가 아니라 손을 내밀 때입니다. 잠부터 되찾으세요.";
+  if (st.state >= 65) return "지금 당신의 몸은 계속 사이렌을 울리고 있습니다. 그 소리를 무시하지 마세요. 숨을 길게 내쉬는 것부터.";
+  if (t.PS >= 65 && t.HA >= 60) return "끝까지 해내는 힘은 좋은데, 멈추는 법을 아직 배우지 않았습니다. 일정에 빈칸을 넣는 것도 일입니다.";
+  if (t.RD >= 65) return "당신은 늘 다른 사람의 기분을 먼저 읽습니다. 오늘은 당신 기분을 먼저 물어보세요. 그게 가정을 지키는 일입니다.";
+  if (t.SD >= 65 && t.CO >= 60) return "당신은 이미 자기 자리를 잡은 사람입니다. 이제 그 힘을 남이 아니라 당신 자신에게 조금 쓰세요.";
+  if (love[0].key === "word") return "당신이 원하는 건 비싼 선물이 아니라 '고맙다' 한마디입니다. 그 말을 기다리지 말고 먼저 가족에게 해 보세요. 돌아옵니다.";
+  if (love[0].key === "time") return "하루 20분, 휴대폰을 내려놓은 시간이 당신의 가정을 살립니다. 길이보다 밀도입니다.";
+  return "지금 상태는 나쁘지 않습니다. 다만 괜찮다는 말로 넘기지 말고, 이번 주에 나를 위한 한 시간을 미리 정해 두세요.";
+}
+/* ---------- 이호선 상담소장 스타일 종합 처방 리포트 (5,500~6,000자) ---------- */
+function makeReport(item) {
+  const s = item.scores;
+  const k = trackKey(item.age_group);
+  const tci = s.tci;
+  const tciP = tciPlainFor(k);
+  const stai = s.stai;
+  const dep = s.depression;
+  const sub = s.depSub || { emo: dep, cog: dep, som: dep, an: dep };
+  const mbti = s.mbti;
+  const ax = s.mbtiAxes;
+  const consistency = s.consistency ?? 85;
+  const name = item.nickname || "응답자";
+  const age = normalizeAge(item.age_group);
+  const love = loveRankOf(s);
+  const loveTip = loveTipFor(k, love[0].key);
+  const diffST = stai.state - stai.trait;
+  const depArr = ["emo", "cog", "som", "an"]
+    .map((key) => ({ key: key, ...DEP_FACTOR[key], val: sub[key] }))
+    .sort((a, b) => b.val - a.val);
+  const SC = Math.round((tci.SD + tci.CO) / 2);
+  const oneLine = oneLiner(s, age);
+  const relationWord = say(k, "관계", "가족·관계", "가족·관계");
+
+  const blocks = [];
+  const add = (text, priority) => blocks.push({ text: text, priority: priority || 0, on: true });
+
+  /* ── 표지 ───────────────────────────────────── */
+  add(
+`■ ${name}님 ${relationWord} 종합 처방 리포트
+금동이마음톡톡센터 · 이호선상담소 신청 전 프리심리테스트 100문항
+연령대 ${age} · 응답 일관성 ${consistency}% · 기질 6척도 · MBTI · 사랑의 언어 · 불안 · 우울`);
+
+  /* ── 읽는 방법 ─────────────────────────────── */
+  add(`● 이 리포트를 읽는 방법
+이 리포트는 성적표가 아니라 지도입니다. 지금 ${name}님이 ${say(k, "연인과 부모님 사이에서", "가족 안에서", "바뀐 자리에서")} 어디에 서 있고, 어디가 아프고, 어디부터 손대면 숨이 트이는지를 적었습니다. 점수는 사람에 대한 판정이 아니라 지금의 방향입니다. 읽다가 '이건 내 이야기다' 싶은 문단에 표시를 해 두세요. 그 문단이 이번 달에 바꿀 한 가지입니다.`, 3);
+
+  /* ── Ⅰ ─────────────────────────────────────── */
+  add(`Ⅰ. 먼저 드리는 한마디
+${oneLine}
+${say(k,
+  "미혼·청년의 고민은 대개 '아직 정하지 못한 것'과 '혼자 감당하는 것'에서 옵니다. 연애도, 부모님과의 거리도, 앞으로의 일도 정답이 없어서 자꾸 미루게 됩니다. 이 리포트는 그 미루기를 오늘 할 수 있는 한 문장으로 바꾸는 데 씁니다.",
+  "중년의 고민은 대개 '이미 오래 참은 것'에서 옵니다. 부부도, 시댁도, 아이도, 일도 다 해 오면서 정작 내 몫은 남겨 두지 못했습니다. 이 리포트는 그 오래된 참음을 말로 바꾸는 데 씁니다.",
+  "장년·시니어의 고민은 대개 '자리'가 바뀐 데서 옵니다. 은퇴하고, 자녀가 떠나고, 몸이 예전 같지 않은데 마음은 아직 그 자리에 있습니다. 이 리포트는 바뀐 자리에서 다시 서는 법을 다룹니다.")}
+공감만 해 준다고 인생이 나아지지는 않습니다. 그래서 이 리포트에는 위로 다음에 반드시 '무엇을, 언제, 어떻게'가 붙습니다. 오늘 다 하지 마시고 한 가지만 골라 이번 주에 해 보세요.`);
+
+  /* ── Ⅱ 기질 ─────────────────────────────────── */
+  add(`Ⅱ. 타고난 반응 — 기질 네 가지
+기질은 생각하기 전에 먼저 일어나는 반응입니다. 없애려 하면 더 커지고, 언제 올라오는지 알아 두면 다룰 수 있습니다.`);
+  add(`· ${PLAIN_NAME.NS} ${tci.NS}% (${bandLabel(tci.NS)}) — ${bandPick(tci.NS, tciP.NS.high, tciP.NS.mid, tciP.NS.low)}`);
+  add(`· ${PLAIN_NAME.HA} ${tci.HA}% (${bandLabel(tci.HA)}) — ${bandPick(tci.HA, tciP.HA.high, tciP.HA.mid, tciP.HA.low)}`);
+  add(`· ${PLAIN_NAME.RD} ${tci.RD}% (${bandLabel(tci.RD)}) — ${bandPick(tci.RD, tciP.RD.high, tciP.RD.mid, tciP.RD.low)}`);
+  add(`· ${PLAIN_NAME.PS} ${tci.PS}% (${bandLabel(tci.PS)}) — ${bandPick(tci.PS, tciP.PS.high, tciP.PS.mid, tciP.PS.low)}`);
+  add(`${say(k,
+    "연애에서 이 네 가지가 만드는 오해는 대개 '표현의 속도'에서 옵니다. 마음이 먼저 앞서는 사람과, 확인이 되어야 마음이 움직이는 사람은 같은 사랑을 다르게 표현합니다.",
+    "부부에서 이 네 가지가 만드는 갈등은 대개 '일을 처리하는 방식'에서 옵니다. 미리 해 두어야 마음이 놓이는 사람과, 닥치면 하는 사람은 같은 집안일을 두고도 서로를 게으르다거나 조급하다고 느낍니다.",
+    "배우자와 붙어 있는 시간이 길어지면서 이 네 가지가 그대로 부딪힙니다. 하루 종일 같은 집에 있으면 사소한 속도 차이가 그날의 온도를 정합니다.")}`);
+
+  /* ── Ⅲ 성격 ─────────────────────────────────── */
+  add(`Ⅲ. 성격 자원 — 기질을 다루는 운전 실력
+기질이 차의 성능이라면 성격은 운전 실력입니다. 성능은 못 바꿔도 운전은 배울 수 있고, 배운 만큼 같은 길이 편해집니다.`);
+  add(`· ${PLAIN_NAME.SD} ${tci.SD}% (${bandLabel(tci.SD)}) — ${bandPick(tci.SD, tciP.SD.high, tciP.SD.mid, tciP.SD.low)}`);
+  add(`· ${PLAIN_NAME.CO} ${tci.CO}% (${bandLabel(tci.CO)}) — ${bandPick(tci.CO, tciP.CO.high, tciP.CO.mid, tciP.CO.low)}`);
+  add(`두 점수를 합친 성숙도 지표는 ${SC}%입니다. ${SC >= 65 ? "자기 삶을 스스로 끌면서 사람과도 잘 연결되는 편입니다. 이제는 그 힘을 남에게만 쓰지 마세요." : SC >= 45 ? "스스로 서는 힘과 함께하는 힘이 고르게 자라는 중간 지점입니다. 최근의 스트레스가 이 힘을 잠시 흔들었을 수 있습니다." : "지금은 스스로 결정하고 책임지는 경험이 쌓이는 중입니다. 이 점수는 판정이 아니라 연습이 필요한 자리를 알려 주는 표시입니다."}`);
+
+  /* ── Ⅳ 반복 장면 ───────────────────────────── */
+  const combos = [];
+  if (k === "y") {
+    if (tci.HA >= 60 && tci.SD <= 50) combos.push(`[확인하고 또 확인하는 고리] 걱정은 큰데 통제감이 약한 조합은 "톡 씹힘 → 최악의 상상 → 전화 세 번 → '감시한다'는 말 → 밤에 혼자 미안함"을 반복합니다. 의지로 끊기 어려우니 횟수와 시간을 정하세요. "확인은 하루 두 번, 오후와 자기 전"처럼요.`);
+    if (tci.RD >= 60 && tci.SD <= 50) combos.push(`[썸에서 참다 터지는 고리] 마음에 민감한데 중심이 약하면 서운함을 말하지 못하고 쌓아 두다 엉뚱한 일에 크게 터집니다. 필요한 건 냉정이 아니라 짧은 한 문장입니다. "그 말은 나한테 서운했어."`);
+    if (tci.NS >= 60 && tci.PS <= 45) combos.push(`[벌이고 못 끝내는 고리] 자격증도 운동도 사이드 프로젝트도 시작은 빠른데 마무리가 약해 스스로에게 실망합니다. 새로 시작하기 전에 지금 벌인 일 하나를 끝낼 날을 달력에 먼저 적으세요.`);
+    if (tci.CO >= 65 && tci.SD <= 50) combos.push(`[부모님의 감정까지 떠안는 고리] 함께하는 힘이 큰데 중심이 약하면 부모님의 불만과 연인의 서운함을 모두 받아 주다 내 몫을 잃습니다. 마음의 독립도 경제의 독립도 '한 번씩 거절하기'에서 시작됩니다.`);
+    if (tci.PS >= 65 && tci.HA >= 60) combos.push(`[멈추지 못하는 고리] 걱정도 많고 인내력도 강하면 "완벽해지기 전엔 시작 못 하고, 시작하면 멈추지 못하는" 패턴이 생깁니다. 결과는 좋지만 몸이 먼저 지칩니다. 일정에 빈칸을 넣는 건 사치가 아니라 안전장치입니다.`);
+    if (!combos.length) combos.push(`[무난하지만 흐릿한 고리] 기질이 크게 치우치지 않아 상황에 따라 유연하게 반응합니다. 다만 "내가 어떤 사람인지"가 흐릿하게 느껴질 수 있습니다. 내가 중요하게 여기는 가치 두세 가지를 적어 두면 판단이 빨라집니다.`);
+  } else if (k === "s") {
+    if (tci.HA >= 60 && tci.SD <= 50) combos.push(`[자녀·배우자 걱정으로 밤을 새는 고리] 걱정은 큰데 내가 끌고 간다는 감각이 약하면 "연락 없음 → 최악의 상상 → 전화 → '잔소리' → 미안함"을 반복합니다. 확인을 줄이는 게 아니라 '도착하면 한 줄, 병원 끝나면 한 줄'처럼 규칙을 정하세요.`);
+    if (tci.RD >= 60 && tci.SD <= 50) combos.push(`[말없는 밥상에서 참다 터지는 고리] 마음에 민감한데 중심이 약하면 서운함을 말하지 못하고 밥숟가락만 놓습니다. 참는 것과 체념하는 것은 다릅니다. 체념은 관계를 조용히 끝냅니다. 필요한 건 짧은 한 문장입니다.`);
+    if (tci.NS >= 60 && tci.PS <= 45) combos.push(`[은퇴 후 벌이고 못 끝내는 고리] 배우기로 한 것도, 운동도, 여행 계획도 시작은 빠른데 마무리가 약해 집 한쪽에 반쯤 한 일만 남습니다. 새로 시작하기 전에 하나를 끝낼 날을 달력에 적으세요.`);
+    if (tci.CO >= 65 && tci.SD <= 50) combos.push(`[자녀 일까지 떠안는 고리] 함께하는 힘이 큰데 중심이 약하면 자녀의 고민과 손주 돌봄까지 다 받아 주다 내 몫을 잃습니다. 다 해 준다고 자녀가 고마워하지 않습니다. 당연하게 여길 뿐이에요.`);
+    if (tci.PS >= 65 && tci.HA >= 60) combos.push(`[멈추지 못하는 고리] 정확해야 마음이 놓여 병원 서류도 집안일도 혼자 끝냅니다. 결과는 좋지만 허리와 잠이 먼저 망가집니다. 일정에 빈칸을 넣는 건 사치가 아니라 안전장치입니다.`);
+    if (!combos.length) combos.push(`[무난하지만 흐릿한 고리] 기질이 크게 치우치지 않아 상황에 따라 유연하게 반응합니다. 다만 "요즘 내가 어떤 사람인지"가 흐릿하게 느껴질 수 있습니다. 지금 중요하게 여기는 것 두세 가지를 적어 두면 판단이 빨라집니다.`);
+  } else {
+    if (tci.HA >= 60 && tci.SD <= 50) combos.push(`[확인하고 또 확인하는 고리] 걱정은 큰데 통제감이 약한 조합은 "전화 안 받음 → 최악의 상상 → 또 전화 → 짜증 → 미안함"을 반복합니다. 의지로 끊기 어려우니 횟수와 시간을 정하세요. "확인은 하루 두 번, 오전 열한 시와 저녁 일곱 시"처럼요.`);
+    if (tci.RD >= 60 && tci.SD <= 50) combos.push(`[참다가 터지는 고리] 마음에 민감한데 중심이 약하면 서운함을 말하지 못하고 쌓아 두다 엉뚱한 일에 크게 터집니다. 필요한 건 냉정이 아니라 짧은 한 문장입니다. "그 말은 나한테 서운했어."`);
+    if (tci.NS >= 60 && tci.PS <= 45) combos.push(`[벌이고 못 끝내는 고리] 시작은 잘하는데 마무리가 약해 집안일에 이것저것 벌여 놓고 스스로에게 실망합니다. 새로 시작하기 전에 지금 벌인 일 하나를 끝낼 날을 달력에 먼저 적으세요.`);
+    if (tci.CO >= 65 && tci.SD <= 50) combos.push(`[혼자 다 떠안는 고리] 함께하는 힘이 큰데 중심이 약하면 가족의 감정과 일을 모두 받아 주다 내 몫을 잃습니다. 본인이 노예처럼 버틴다고 가족이 고마워하지 않습니다. 당연하게 여길 뿐이에요. 하루에 한 가지 일은 일부러 하지 마세요.`);
+    if (tci.PS >= 65 && tci.HA >= 60) combos.push(`[멈추지 못하는 고리] 걱정도 많고 인내력도 강하면 "완벽해지기 전엔 시작 못 하고, 시작하면 멈추지 못하는" 패턴이 생깁니다. 결과는 좋지만 몸이 먼저 지칩니다. 일정에 빈칸을 넣는 건 사치가 아니라 안전장치입니다.`);
+    if (!combos.length) combos.push(`[무난하지만 흐릿한 고리] 기질이 크게 치우치지 않아 상황에 따라 유연하게 반응합니다. 다만 "내가 어떤 사람인지"가 흐릿하게 느껴질 수 있습니다. 내가 중요하게 여기는 가치 두세 가지를 적어 두면 판단이 빨라집니다.`);
+  }
+  add(`Ⅳ. 기질이 만나서 만드는 ${say(k, "연애의", "집안의", "집안의")} 반복 장면
+같은 기질도 만나면 특정 장면을 반복해서 만듭니다. 아래 장면이 익숙하다면 성격이 나빠서가 아니라 이 조합의 작동 방식입니다.`);
+  add(combos[0]);
+  if (combos[1]) add(combos[1], 2);
+
+  /* ── Ⅴ MBTI ─────────────────────────────────── */
+  add(`Ⅴ. ${say(k, "연인·부모님과의", "부부·가족", "배우자·자녀와의")} 대화 코드 — MBTI 네 지표
+· 에너지 방향 ${ax.E >= 50 ? "외향" : "내향"}(${ax.E}%) — ${mbtiPlainFor(k, ax.E >= 50 ? "E" : "I")}
+· 정보를 받는 방식 ${ax.N >= 50 ? "직관" : "감각"}(${ax.N}%) — ${ax.N >= 50 ? MBTI_PLAIN.N : MBTI_PLAIN.S}
+· 판단 기준 ${ax.T >= 50 ? "사고" : "감정"}(${ax.T}%) — ${mbtiPlainFor(k, ax.T >= 50 ? "T" : "F")}
+· 생활 양식 ${ax.J >= 50 ? "판단" : "인식"}(${ax.J}%) — ${ax.J >= 50 ? MBTI_PLAIN.J : MBTI_PLAIN.P}
+네 지표를 합치면 ${mbti}, '${MBTI_NICK[mbti] || "고유한 성향"}'입니다. ${say(k,
+  "이 유형이 연인이나 부모님과 부딪히는 지점은 대개 말의 속도와 결론을 내는 시점입니다.",
+  "이 유형이 가족과 부딪히는 지점은 대개 말의 속도와 결론을 내는 시점입니다.",
+  "이 유형이 배우자나 자녀와 부딪히는 지점은 대개 말의 속도와 결론을 내는 시점입니다.")} 상대가 나와 다르게 반응해도 무관심이 아니라 방식이 다른 것뿐입니다.`);
+
+  /* ── Ⅵ 사랑의 언어 ─────────────────────────── */
+  add(`Ⅵ. 마음이 열리는 통로 — 사랑의 언어
+1순위 ${love[0].emoji} ${love[0].name}(${love[0].val}%) — ${loveHighFor(k, love[0].key)}
+2순위는 ${love[1].name}(${love[1].val}%), 그 아래로 ${love[2].name} ${love[2].val}%, ${love[3].name} ${love[3].val}%, ${love[4].name} ${love[4].val}% 순입니다. 1순위가 반복해서 무시되면 작은 실수도 크게 느껴집니다.`);
+  add(`${loveTip} ${say(k, "이 통로를 연인에게 미리 말해 두면 오해가 크게 줄어듭니다.", "이 통로를 배우자에게 말해 두면 서운함이 크게 줄어듭니다.", "이 통로를 배우자와 자녀에게 말해 두면 서운함이 크게 줄어듭니다.")}`, 1);
+
+  /* ── Ⅶ 불안 ─────────────────────────────────── */
+  let staiText = "";
+  if (stai.state >= 65 && stai.trait >= 65) {
+    staiText = `지금의 불안과 평소의 불안이 함께 높습니다. 쉬는 순간에도 몸이 긴장을 놓지 못하는 상태로 보입니다. 이때는 마음을 다잡기보다 잠·식사·호흡을 먼저 되찾는 게 순서입니다.`;
+  } else if (stai.state >= 60 && diffST >= 10) {
+    staiText = `평소에는 담담한 편인데 최근 불안이 ${diffST}%p 올라 있습니다. 특정한 사건이 만든 '요즘의 긴장'일 가능성이 큽니다. 요즘 가장 신경 쓰이는 일을 한 문장으로 적어 보세요.`;
+  } else if (stai.state >= 55) {
+    staiText = `요즘의 긴장이 경계 수준입니다. 큰일이 없는데도 몸이 긴장을 놓지 못하고 잠들기 전 생각이 정리되지 않는다면, 수면과 일정을 먼저 가볍게 만드세요.`;
+  } else if (stai.trait >= 65) {
+    staiText = `평소의 불안이 지금보다 높습니다. 겉으로는 차분해 보여도 속으로는 결과를 미리 걱정하고 실수를 오래 곱씹습니다. 준비를 잘하게 만드는 자원이지만, 걱정이 '준비'가 아니라 '반복'이 되면 힘을 빼앗습니다.`;
+  } else {
+    staiText = `지금의 불안과 평소의 불안이 모두 안정 범위입니다. 스트레스가 있어도 회복이 빠르고, 긴장되는 자리에서도 크게 흔들리지 않습니다. 지금의 수면과 활동 패턴을 유지하는 게 가장 좋은 예방입니다.`;
+  }
+  add(`Ⅶ. 불안 — 요즘의 온도와 평소의 체질
+상태불안 ${stai.state}%는 '요즘의 온도', 특성불안 ${stai.trait}%는 '평소의 체질'입니다. ${staiText}`);
+  add(`불안이 올라올 때는 몸이 먼저 신호를 보냅니다. 가슴 두근거림, 어깨·목의 굳음, 얕은 숨, 잠들기 전 꼬리를 무는 생각이 대표적입니다. ${say(k, "요즘 당신에게 그 신호가 오는 자리는 대개 밤의 침대와, 카톡 알림이 뜨는 순간입니다.", "요즘 당신에게 그 신호가 오는 자리는 대개 밤의 침대와, 현관문이 열리는 순간입니다.", "요즘 당신에게 그 신호가 오는 자리는 대개 새벽 세 시와, 전화벨이 우는 순간입니다.")} 위험하다는 뜻이 아니라 '지금 긴장이 높다'는 알림입니다.`, 1);
+
+  /* ── Ⅷ 우울 ─────────────────────────────────── */
+  const depBand = dep >= 70 ? "높음" : dep >= 60 ? "경계 상단" : dep >= 45 ? "경계선" : dep >= 30 ? "낮은 편" : "매우 낮음";
+  const depLines = depArr.map((d) => `· ${d.name} ${d.val}% — ${d.val >= 65 ? "지금 가장 힘든 곳입니다." : d.val >= 45 ? "피곤할 때 늘어납니다." : "지금은 두드러지지 않습니다."}`);
+  let depExtra = "";
+  if (sub.som >= 60 && sub.som - sub.emo >= 10) {
+    depExtra = "※ 마음이 슬프다기보다 몸이 먼저 아픈 형태입니다. 잠자는 시간과 낮 햇빛을 먼저 고치세요.";
+  }
+  if (tci.HA >= 60 && tci.SD <= 45) {
+    depExtra += (depExtra ? " " : "") + "※ 기분이 내려갈 때 '내 탓'으로 굳어지기 쉬우니, '내가 잘못해서'를 '지금 상황이 어려운 것'으로 바꿔 말해 보세요.";
+  }
+  add(`Ⅷ. 우울 — 네 가지 얼굴로 나누어 보기
+우울 총점 ${dep}%(${depBand})입니다. 우울은 한 덩어리가 아니라 네 얼굴로 나타나므로, 어느 얼굴이 큰지 알면 도울 방법도 정할 수 있습니다.
+${depLines.join("\n")}${depExtra ? "\n" + depExtra : ""}
+우울한 기분이나 흥미 저하가 2주 넘게 거의 매일 이어지고 잠·식욕·집중력·피로 문제가 함께 나타나면 전문가 상담이 필요한 단계입니다.`);
+
+  /* ── Ⅸ 경계 ─────────────────────────────────── */
+  const weakSpot = tci.CO >= 65 ? "'내가 참고 맞추면 된다'는 과잉 책임" : tci.HA >= 65 ? "'내가 미리 다 해 두어야 한다'는 과잉 대비" : tci.RD >= 65 ? "'상대 기분을 내가 책임져야 한다'는 과잉 감수" : "'말하면 갈등이 커진다'는 회피";
+  if (k === "y") {
+    add(`Ⅸ. 관계 경계 처방 — 가까울수록 선이 필요합니다
+지금 ${name}님의 응답에서 가장 자주 보이는 지점은 ${weakSpot}입니다. 부모님과 연인 사이에서 당신은 늘 중간에 서 있고, 양쪽 이야기를 다 들어 주다 정작 내 이야기는 맨 마지막에 합니다. 가까운 사이라고 해서 선이 없어도 되는 건 아닙니다. 경계는 벽이 아니라 문입니다.`);
+    add(`부모님과도, 연인과도 예의가 필요합니다. '가족이니까', '우리 사이인데'라는 말로 무례를 덮으면 그 무례는 사라지지 않고 쌓여서 병이 됩니다. 싫은 말을 웃으면서 넘기는 습관은 관계를 좋게 만드는 게 아니라 오래 버티게 만드는 것입니다.`);
+    add(`당신이 다 해 준다고 고마워하지 않습니다. 당연하게 여길 뿐이에요. 부탁 하나를 미루고, 밤 열한 시 이후의 전화는 받지 않는 연습부터 하세요. 처음엔 미안하고 불편합니다. 그 불편을 견디는 것이 진짜 사랑입니다.`);
+    add(`지난 일을 녹용처럼 계속 우려먹으면 오늘의 대화가 재판이 됩니다. 지난 일은 "그때 내가 이렇게 느꼈다"로 한 번만 말하고, 그다음부터는 오늘 일만 다루세요.`);
+    add(`진짜 헤어질 생각이 아니면 욱하는 순간 입에 주먹을 집어넣으세요. "헤어지자", "네가 없으면 안 돼"는 한쪽은 협박이고 한쪽은 붙잡기입니다. 둘 다 상대 마음을 조금씩 지웁니다. 화가 치밀면 20분만 자리를 피하세요.`);
+    add(`마음의 독립도 경제의 독립도 '한 번씩 거절하기'로 시작됩니다. 부모님의 지원을 받고 있다면 그 사실을 부끄러워할 필요는 없지만, 그 지원이 내 선택의 조건이 되는 순간 빚이 됩니다.`);
+  } else if (k === "s") {
+    add(`Ⅸ. 가족 경계 처방 — 다 해 주는 것과 사랑은 다릅니다
+지금 ${name}님의 응답에서 가장 자주 보이는 지점은 ${weakSpot}입니다. 자녀와 배우자 사이에서 당신은 늘 중간에 서 있고, 양쪽 이야기를 다 들어 주다 정작 내 이야기는 맨 마지막에 합니다. 살이 너무 비벼지면 진물이 납니다. 가족끼리도 건강한 경계가 있어야 오래 갑니다. 경계는 벽이 아니라 문입니다.`);
+    add(`가족도 사회적 관계예요. 자녀에게도 예의를 지키고 함부로 찌르지 마셔야 합니다. "내가 낳아 키웠는데"라는 말로 무례를 덮으면 그 무례는 사라지지 않고 쌓여서 병이 됩니다.`);
+    add(`자녀 일까지 다 해 준다고 자녀가 고마워하지 않습니다. 당연하게 여길 뿐이에요. 손주 돌봄도, 병원 동행도, 하던 일 하나씩 내려놓고 자녀가 그 자리를 채우게 하세요. 처음엔 서툴고 불편합니다. 그 불편을 견디는 것이 진짜 사랑입니다.`);
+    add(`자녀가 어릴 때 일을 지금까지 꺼내면 자녀는 변명만 하게 됩니다. 지난 일은 "그때 내가 이렇게 느꼈다"로 한 번만 말하고, 그다음부터는 오늘 일만 다루세요.`);
+    add(`은퇴 뒤에는 결정권도 함께 넘기기 쉽습니다. 자녀가 정해 주는 노후가 편할 수 있지만, 하루를 어떻게 보낼지까지 남이 정하면 그 하루는 내 것이 아닙니다. "이건 내가 정한다"를 말로 지키세요.`);
+    add(`당신이 건강해야 가정도 삽니다. 약 시간 지키고, 끼니 거르지 말고, 아프면 미루지 말고 병원에 가세요. 그게 이기적인 게 아니라 가족을 지키는 일입니다.`);
+  } else {
+    add(`Ⅸ. 가족 경계 처방 — 살이 비벼지면 진물이 납니다
+지금 ${name}님의 응답에서 가장 자주 보이는 지점은 ${weakSpot}입니다. 살이 너무 비벼지면 진물이 납니다. 가족끼리도 건강한 경계가 있어야 썩지 않습니다. 경계는 벽이 아니라 문입니다.`);
+    add(`가족도 사회적 관계예요. 가까울수록 예의를 지키고 함부로 찌르지 마셔야 합니다. "가족이니까"라는 말로 무례를 덮으면 그 무례는 사라지지 않고 쌓여서 병이 됩니다.`);
+    add(`본인이 노예처럼 버틴다고 가족이 고마워하지 않습니다. 당연하게 여길 뿐이에요. 하던 일을 하루에 하나씩 내려놓고 가족이 그 자리를 채우게 하세요. 처음엔 서툴고 불편합니다. 그 불편을 견디는 것이 진짜 사랑입니다.`);
+    add(`과거 일을 녹용처럼 계속 우려먹으면 오늘의 밥상이 독이 됩니다. 지난 일은 "그때 내가 이렇게 느꼈다"로 한 번만 말하고, 그다음부터는 오늘 일만 다루세요.`);
+    add(`진짜 갈라서고 싶은 게 아니면 욱하는 순간 입에 주먹을 집어넣으세요. "이혼하자", "나가 살겠다"는 말은 협박이 아니라 상대의 마음을 조금씩 지웁니다. 화가 치밀면 20분만 자리를 피하세요.`);
+    add(`당신이 살아야 가정도 삽니다. 내 밥그릇부터 챙기세요. 끼니 거르지 말고, 잠 줄이지 말고, 아플 때는 미루지 말고 병원에 가세요. 그게 이기적인 게 아니라 가정을 지키는 일입니다.`);
+  }
+
+  /* ── Ⅹ 말투 ─────────────────────────────────── */
+  add(`Ⅹ. 말투 처방 — 빠·삐·용
+${say(k,
+  "빠 — 빠지지 마세요. 연인과의 약속, 부모님 생신에 '바빠서'로 빠지면 그 자리는 다른 사람이 채웁니다.\n삐 — 삐지지 마세요. 서운한 것을 말하지 않고 답장을 늦추고 표정으로만 알리면 상대는 영문을 모릅니다. 삐침은 감정 숨기기입니다.\n용 — 용기 내어 말하세요. \"이번 주말엔 내가 쉬고 싶어\", \"그 말은 나한테 상처였어\"처럼 한 문장으로요. 짧게 말하면 관계가 끊기지 않고, 길게 설명하면 싸움이 됩니다.",
+  "빠 — 빠지지 마세요. 가족 식사와 자녀 행사에 '바빠서'로 빠지면 그 자리는 다른 사람이 채웁니다. 한 달에 한 번은 꼭 지키세요.\n삐 — 삐지지 마세요. 서운한 것을 말하지 않고 잠수 타고 표정으로만 알리면 상대는 영문을 모릅니다. 삐침은 감정 숨기기입니다.\n용 — 용기 내어 말하세요. \"이번 주말엔 네가 아이 좀 봐 줘\", \"이 돈은 나는 못 빌려줘\"처럼 한 문장으로요. 짧게 말하면 관계가 끊기지 않고, 길게 설명하면 싸움이 됩니다.",
+  "빠 — 미루지 마세요. 자녀 집 방문도, 모임도, 검진도 '다음에'로 미루면 그 자리는 사라집니다.\n삐 — 삐지지 마세요. 말없이 밥숟가락을 놓고 방으로 들어가면 상대는 영문을 모릅니다. 삐침은 감정 숨기기입니다.\n용 — 용기 내어 말하세요. \"나 오늘 좀 힘들어\", \"이번 명절은 우리끼리 보내자\"처럼 한 문장으로요. 짧게 말하면 관계가 끊기지 않고, 길게 설명하면 싸움이 됩니다.")}`);
+
+  /* ── Ⅺ 몸 ───────────────────────────────────── */
+  add(`Ⅺ. 내 몸과 생활 — 막·공·나·만
+${say(k,
+  "막 — 질병을 막으세요. 잠을 줄이고 끼니를 거르면 감정이 먼저 무너집니다. 혈압·체중·수면을 챙기고, 몸이 보내는 신호를 '젊어서 괜찮다'로 넘기지 마세요.\n공 — 공부하세요. 배우는 사람은 흔들려도 덜 무너집니다. 자격증 하나, 언어 하나, 툴 하나도 좋습니다.\n나 — 밖으로 나가세요. 하루 20분 걷기, 주 3회면 충분합니다. 햇빛을 쬐면 잠이 돌아오고 감정도 돌아옵니다.\n만 — 사람을 만나세요. 연인만으로는 부족합니다. 나를 '누구의 연인'이 아닌 이름으로 불러 주는 사람이 꼭 필요합니다.",
+  "막 — 질병을 막으세요. 혈압·혈당·잠을 챙기고, 40대 이후라면 국가건강검진을 미루지 마세요.\n공 — 공부하세요. 새로운 걸 배우는 사람은 늙지 않습니다. 스마트폰 기능 하나, 자격증 하나도 좋습니다.\n나 — 밖으로 나가세요. 하루 20분 걷기, 주 3회면 충분합니다. 햇빛을 쬐면 잠이 돌아오고 감정도 돌아옵니다.\n만 — 사람을 만나세요. 가족만으로는 부족합니다. 나를 '엄마'나 '아내'가 아닌 이름으로 불러 주는 사람이 꼭 필요합니다.",
+  "막 — 질병을 막으세요. 약 시간을 지키고, 혈압·혈당·잠을 챙기고, 검진과 치과를 미루지 마세요. 넘어지지 않는 것도 건강 관리입니다.\n공 — 배우세요. 은퇴 뒤의 배움은 취미가 아니라 새 자리를 만드는 일입니다. 스마트폰 기능 하나, 악기 하나도 좋습니다.\n나 — 밖으로 나가세요. 하루 20분 걷기와 가벼운 근력 운동이 잠과 기분을 함께 끌어올립니다. 햇빛은 약보다 먼저 챙기세요.\n만 — 사람을 만나세요. 배우자만으로는 부족합니다. 나를 '누구의 배우자'가 아닌 이름으로 불러 주는 사람이 꼭 필요합니다.")}`);
+
+  /* ── Ⅻ 4주 ─────────────────────────────────── */
+  add(`Ⅻ. 4주 실천 계획
+${say(k,
+  "1주 — 몸의 리듬. 자고 깨는 시간을 30분 안으로 맞추고 아침 햇빛을 10분 쬐세요. 잠이 무너지면 감정도 함께 무너집니다. 카페인은 잠들기 4~6시간 전부터 끊으세요.\n2주 — 경계 한 문장. 이번 주에 딱 한 번, 부모님이나 연인에게 부탁이나 거절을 말로 해 보세요. 말한 뒤 상대가 불편해 보여도 곧바로 주워 담지 마세요.\n3주 — 녹용 끊기. 싸우면 지난 일은 꺼내지 않기로 정하세요. \"오늘 네가 그렇게 말해서 나는 이랬어\"로 시작하세요. 과거를 소환하면 대화는 재판이 되고, 재판에서는 아무도 이기지 못합니다.\n4주 — 내 밥그릇. 나만을 위한 두 시간을 미리 달력에 적으세요. 밥을 제대로 먹고 걷고 배우고 사람을 만나세요.",
+  "1주 — 몸의 리듬. 자고 깨는 시간을 30분 안으로 맞추고 아침 햇빛을 10분 쬐세요. 잠이 무너지면 감정도 함께 무너집니다. 카페인은 잠들기 4~6시간 전부터 끊으세요.\n2주 — 경계 한 문장. 이번 주에 딱 한 번, 부탁이나 거절을 말로 해 보세요. 말한 뒤 상대가 불편해 보여도 곧바로 주워 담지 마세요. 그 불편은 관계가 자라는 값입니다.\n3주 — 녹용 끊기. 싸우면 지난 일은 꺼내지 않기로 정하세요. \"오늘 네가 그렇게 말해서 나는 이랬어\"로 시작하세요. 과거를 소환하면 대화는 재판이 되고, 재판에서는 아무도 이기지 못합니다.\n4주 — 내 밥그릇. 나만을 위한 두 시간을 미리 달력에 적으세요. 밥을 제대로 먹고 산책하고 배우고 사람을 만나세요.",
+  "1주 — 잠과 약. 자고 깨는 시간을 30분 안으로 맞추고, 약은 같은 시간에 드세요. 밤에 깨면 시계를 보지 말고 누워서 길게 숨만 쉬세요.\n2주 — 하루 한 가지. 이번 주에는 '내가 하고 싶어서 하는 일'을 하루 하나씩 넣어 보세요. 자녀 일이나 집안일이 아니라 나를 위한 일이어야 합니다.\n3주 — 자녀 일 경계. 자녀의 고민에 답을 주지 말고 한 번만 물어보세요. \"네가 어떻게 하고 싶어?\" 결정은 자녀가 합니다.\n4주 — 사람과 배움. 밖으로 나가 사람을 만나고, 배우는 자리 하나를 정하세요. 은퇴 뒤의 배움은 취미가 아니라 새 자리를 만드는 일입니다.")}`);
+
+  /* ── ⅩⅢ 도움 ───────────────────────────────── */
+  add(`ⅩⅢ. 이럴 때는 도움을 받으세요
+잠들기 어렵거나 새벽에 자주 깨는 날이 계속됨, 밥맛과 체중의 뚜렷한 변화, 사소한 일도 결정하기 어려움, 사람을 피하고 싶고 말할 힘이 없음, 아무것도 재미없음 — 이런 신호가 2주 넘게 이어지면 전문가와 상담하세요.
+'사라지고 싶다'는 생각이 들거나 자해 충동이 스치면 한 번만 스쳐도 바로 알려 주세요. 자살예방상담전화 109(24시간), 정신건강상담 1577-0199에서 무료로 도와줍니다.`);
+  add(`${say(k, "학교나 직장 스트레스가 크면 청소년 상담 1388(만 9~24세)과 정신건강복지센터를 함께 이용할 수 있습니다.", "", "치매상담콜센터 1899-9988도 24시간 열려 있습니다.")} ${say(k, "", "가정폭력·학대가 있다면 1366, 법률 문제는 132로 연결하면 됩니다.", "학대나 방임이 의심되면 노인보호전문기관 1577-1389, 법률 문제는 132로 연결하면 됩니다.")}`.trim(), 1);
+
+  /* ── 마무리 ─────────────────────────────────── */
+  add(`■ 마무리
+점수는 지금의 사진 한 장이고 사람은 계속 변합니다. 이 리포트에서 두세 문장만 골라 이번 달에 해 보세요. 바뀌는 것은 의지가 아니라 반복되는 작은 행동입니다.
+${say(k,
+  `${name}님, 아직 정하지 못한 게 많아서 불안한 겁니다. 정하지 않아도 괜찮습니다. 대신 오늘 한 가지만 골라 해 보세요.`,
+  `${name}님, 당신은 지금까지 참 많이 버텼습니다. 이제 버티는 대신 조금씩 제대로 살아 보세요. 당신이 살아야 가정도 삽니다.`,
+  `${name}님, 지금까지 참 많이 버텼습니다. 이제 버티는 대신 조금씩 당신 삶을 살아 보세요. 남은 시간은 생각보다 길고, 오늘부터 달라질 수 있습니다.`)}`);
+  add(`● 이 리포트가 기댄 기준 — 기질·성격은 Cloninger의 TCI 모형, 불안은 Spielberger의 STAI 구분을 따랐고, 진단이 아닌 경향 확인용입니다. 수면 규칙·복식호흡·주 3회 걷기는 질병관리청 국가건강정보포털 권고를, '작은 행동부터 다시 시작하기'는 2020년 Cochrane 리뷰를 참고했습니다. 5가지 사랑의 언어는 참고 틀로만 활용해 주세요.`, 4);
+  add(`※ 이 검사는 금동이마음톡톡센터가 '이호선 상담소' 스타일의 ${relationWord} 점검을 모티브로 제작한 1차 셀프테스트이며, 의료·법률·전문 상담을 대체하지 않습니다.`);
+
+  /* ── 글자 수 보정: 5,500~6,000자 ─────────────── */
+  const renderAll = () => blocks.filter((b) => b.on).map((b) => b.text).join("\n\n");
+  let text = renderAll();
+
+  const trimmable = blocks
+    .map((b, i) => ({ b: b, i: i }))
+    .filter((x) => x.b.priority > 0)
+    .sort((a, b) => b.b.priority - a.b.priority);
+  for (const item2 of trimmable) {
+    if (text.length <= 5940) break;
+    item2.b.on = false;
+    text = renderAll();
+  }
+
+  const extras = k === "y" ? [
+    `※ 연인에게 이 리포트를 보여 줄 때\n점수보다 'Ⅸ. 관계 경계 처방'과 'Ⅹ. 말투 처방'을 먼저 보여 주세요. 숫자는 방어하게 만들고 구체적인 부탁은 대화를 엽니다. "나 이거 읽고 이런 걸 바꿔 보려고 해"로 시작하면 훨씬 덜 부딪힙니다.`,
+    `※ 부모님과의 거리를 정할 때\n부모님의 걱정과 당신의 선택은 둘 다 진심입니다. 다만 인생의 결정권은 당신에게 있습니다. "걱정해 주셔서 고맙고, 결정은 제가 해 볼게요" — 이 두 문장이면 대개 대화가 끝납니다.`,
+    `※ 다시 검사해 볼 때\n잠과 컨디션이 안정된 뒤 2~4주 간격으로 다시 응답해 보세요. 점수의 변화가 '타고난 성향'인지 '요즘의 상태'인지 구분하는 데 도움이 됩니다.`
+  ] : k === "s" ? [
+    `※ 자녀에게 이 리포트를 보여 줄 때\n점수보다 'Ⅸ. 가족 경계 처방'과 'Ⅹ. 말투 처방'을 먼저 보여 주세요. 숫자는 방어하게 만들고 구체적인 부탁은 대화를 엽니다. "나 이거 읽고 이런 걸 바꿔 보려고 해"로 시작하면 훨씬 덜 부딪힙니다.`,
+    `※ 배우자와 함께 읽을 때\n서로의 점수를 비교하지 말고, 각자 '요즘 가장 힘든 장면' 하나씩만 말해 보세요. 비교는 방어를 부르고, 장면은 이해를 부릅니다.`,
+    `※ 다시 검사해 볼 때\n잠과 컨디션이 안정된 뒤 2~4주 간격으로 다시 응답해 보세요. 점수의 변화가 '타고난 성향'인지 '요즘의 상태'인지 구분하는 데 도움이 됩니다.`
+  ] : [
+    `※ 가족에게 이 리포트를 보여 줄 때\n점수보다 'Ⅸ. 가족 경계 처방'과 'Ⅹ. 말투 처방'을 먼저 보여 주세요. 숫자는 방어하게 만들고 구체적인 부탁은 대화를 엽니다. "나 이거 읽고 이런 걸 바꿔 보려고 해"로 시작하면 훨씬 덜 부딪힙니다.`,
+    `※ 다시 검사해 볼 때\n잠과 컨디션이 안정된 뒤 2~4주 간격으로 다시 응답해 보세요. 점수의 변화가 '타고난 성향'인지 '요즘의 상태'인지 구분하는 데 도움이 됩니다.`,
+    `※ 배우자·자녀에게 그대로 쓸 수 있는 문장\n"요즘 내가 예민해서 너한테 함부로 말했어. 미안해. 나는 지금 좀 힘들어. 그리고 이번 주말에 한 시간만 나랑 이야기해 줄 수 있어?" — 사과, 상태 알리기, 구체적 부탁. 이 세 가지가 들어간 문장은 거의 실패하지 않습니다.`
+  ];
+  for (const ex of extras) {
+    if (text.length >= 5560) break;
+    if (text.length + ex.length + 2 <= 5950) text += "\n\n" + ex;
+  }
+  if (text.length < 5500) {
+    const fill = k === "y"
+      ? `\n\n※ 오늘 당장 할 수 있는 한 가지\n휴대폰 알림을 잠시 꺼 두고 10분만 걸어 보세요. 걷는 동안에는 답을 정하지 않아도 됩니다. 정하지 못한 채로 걷는 시간이 생각보다 큰 회복입니다.`
+      : k === "s"
+      ? `\n\n※ 오늘 당장 할 수 있는 한 가지\n오늘 하루에 '내가 하고 싶어서 하는 일' 하나를 넣어 보세요. 자녀나 배우자를 위한 일이 아닌 것이어야 합니다. 그 하나가 남은 하루의 방향을 바꿉니다.`
+      : `\n\n※ 오늘 당장 할 수 있는 한 가지\n오늘 저녁 30분만 휴대폰을 내려놓고 가족과 마주 앉아 보세요. 대답이 짧아도 괜찮습니다. 그 30분이 다음 대화의 문을 엽니다.`;
+    text += fill;
+  }
+  return text;
+}
+/* ---------- 해석 인사이트(카드·결과지용) ---------- */
+function buildCounselingInsights(scores, ageGroup) {
+  const k = trackKey(ageGroup);
+  const { tci, mbti, stai, depression } = scores;
+  const depSub = scores.depSub || { emo: depression, cog: depression, som: depression, an: depression };
+  const lines = [];
+
+  if (tci.HA >= 60 && tci.SD <= 50) {
+    lines.push(`[지금의 고리] 걱정하는 마음(${tci.HA}%)이 큰데 내가 끌고 간다는 감각(${tci.SD}%)이 약해, 같은 걱정이 하루에도 몇 번씩 돌아옵니다. 확인을 줄이는 게 아니라 횟수와 시간을 정해 두는 쪽이 효과적입니다.`);
+  } else if (tci.HA >= 65) {
+    lines.push(`[지금의 고리] 아직 일어나지 않은 일을 미리 걱정하는 마음(${tci.HA}%)이 큽니다. 덕분에 큰일을 막아 왔지만, 마음이 쉬지 못합니다. 걱정은 '확인할 것'과 '기다릴 것'으로 나눠 적어 보세요.`);
+  } else if (tci.NS >= 65 && tci.HA <= 40) {
+    lines.push(`[지금의 고리] 새것에 먼저 뛰어드는 편입니다(끌리는 힘 ${tci.NS}%). 지시받기보다 내가 고를 수 있을 때 집중이 잘 됩니다. 다만 욱하는 결정은 하룻밤 재우세요.`);
+  } else {
+    lines.push(`[지금의 고리] 새로움에 끌리는 힘(${tci.NS}%)과 신중함(${tci.HA}%)이 균형을 이뤄, 무리하지 않으면서도 새 경험에 잘 적응합니다.`);
+  }
+
+  if (tci.RD >= 65) {
+    lines.push(`[관계] ${say(k, "연인과 부모님", "가족", "배우자와 자녀")}의 표정과 말투를 잘 읽는 편입니다(${tci.RD}%). 함께 있는 사람이 편해야 나도 편하고, 따뜻한 인정 한마디가 큰 힘이 됩니다. 다만 상대 기분을 살피느라 내 감정을 미루기 쉽습니다.`);
+  } else if (tci.RD <= 35) {
+    lines.push(`[관계] 남의 평가보다 내 기준이 또렷합니다(${tci.RD}%). 감정적인 설득보다 이유를 차분히 설명해 주면 잘 움직입니다. 다만 마음이 없다기보다 표현이 적을 뿐이라는 걸 한 번씩 말해 주세요.`);
+  } else {
+    lines.push(`[관계] 가까운 사람을 챙기면서도 내 기준은 지키는 편입니다(${tci.RD}%). 오래 참았다가 한 번에 터지지 않도록 서운함은 그때그때 짧게 꺼내 두세요.`);
+  }
+
+  if (tci.CO >= 65 && tci.SD <= 50) {
+    lines.push(`[경계] 함께하는 힘(${tci.CO}%)이 큰데 내 중심(${tci.SD}%)이 약해, ${say(k, "부모님과 연인의 감정", "가족의 감정", "자녀 일까지")}을 다 떠안기 쉽습니다. 본인이 다 해 준다고 고마워하지 않습니다. 당연하게 여길 뿐이에요.`);
+  } else if (tci.SD >= 65 && tci.CO >= 60) {
+    lines.push(`[경계] 스스로 끄는 힘(${tci.SD}%)과 함께하는 힘(${tci.CO}%)이 모두 좋아, 어려운 시기를 버티는 힘이 탄탄합니다. 이제 그 힘을 남이 아니라 당신에게도 쓰세요.`);
+  } else if (tci.SD <= 45) {
+    lines.push(`[경계] 스스로 정하고 밀고 나가는 힘(${tci.SD}%)이 아직 자라는 중입니다. 큰 목표 하나보다 '오늘 20분이면 되는 일'로 쪼개면 훨씬 잘 움직입니다.`);
+  } else {
+    lines.push(`[경계] 스스로 결정하는 힘(${tci.SD}%)과 함께하는 힘(${tci.CO}%)이 고르게 자라고 있습니다. 이 균형을 지키려면 부탁과 거절을 한 번씩 연습해 두세요.`);
+  }
+
+  const llMap = loveRankOf(scores);
+  const commTip = ((mbti[2] === "F")
+    ? "대화할 때는 결론보다 마음이 먼저입니다. '그랬구나, 많이 힘들었겠다'처럼 감정을 한 번 받아 주면 그다음 이야기를 스스로 꺼냅니다."
+    : "대화할 때는 정확함이 먼저입니다. '왜 그런 일이 생겼는지'를 차분히 정리해 주면 신뢰합니다. 다만 힘든 날에는 맞는 말보다 곁에 있어 주는 시간이 더 필요합니다.")
+    + ` 마음이 열리는 1순위는 '${llMap[0].name}'(${llMap[0].val}%)입니다. ${loveTipFor(k, llMap[0].key)}`;
+
+  const diffST = stai.state - stai.trait;
+  let staiAnalysis = "";
+  if (stai.state >= 65 && stai.trait >= 65) {
+    staiAnalysis = `지금의 불안(${stai.state}%)과 평소의 불안(${stai.trait}%)이 함께 높습니다. 쉬는 순간에도 몸이 긴장을 놓지 못할 수 있어, 잠·식사·호흡을 먼저 되찾는 게 순서입니다.`;
+  } else if (stai.state >= 55) {
+    staiAnalysis = `요즘의 긴장(${stai.state}%)이 평소(${stai.trait}%)보다 올라 있습니다. 특정한 일이 만든 '요즘의 긴장'일 가능성이 큽니다(차이 ${diffST}%p).`;
+  } else if (stai.trait >= 65) {
+    staiAnalysis = `평소의 불안(${stai.trait}%)이 지금(${stai.state}%)보다 높습니다. 겉으로는 담담해 보여도 속으로는 실수를 오래 곱씹는 편입니다.`;
+  } else {
+    staiAnalysis = `지금의 불안(${stai.state}%)과 평소의 불안(${stai.trait}%)이 모두 안정 범위입니다.`;
+  }
+
+  const subArr = [
+    { name: "즐거움이 사라진 정도", val: depSub.an },
+    { name: "몸이 먼저 아픈 정도", val: depSub.som },
+    { name: "마음이 가라앉는 정도", val: depSub.emo },
+    { name: "생각이 나를 탓하는 정도", val: depSub.cog }
+  ].sort((a, b) => b.val - a.val);
+  const topDep = subArr[0];
+
+  let depAnalysis = "";
+  if (depression >= 65) {
+    depAnalysis = `우울 점수(${depression}%)는 관심이 필요한 구간이고, 그중 '${topDep.name}'(${topDep.val}%)이 가장 큽니다. 2주 넘게 이어지면 전문 상담을 권합니다.`;
+  } else if (depression >= 50) {
+    depAnalysis = `우울 점수(${depression}%)는 경계선이며, '${topDep.name}'(${topDep.val}%) 신호가 두드러집니다.`;
+  } else {
+    depAnalysis = `우울 점수(${depression}%)는 안정권입니다(상대적으로 높은 곳: ${topDep.name} ${topDep.val}%).`;
+  }
+  if (depSub.som >= 60 && depSub.som - depSub.emo >= 10) {
+    depAnalysis += " 마음이 슬프기보다 몸이 먼저 아픈 형태라, 잠자는 시간과 낮 햇빛을 먼저 챙기는 게 좋습니다.";
+  }
+
+  return { lines: lines, commTip: commTip, llRank: llMap, mentalTip: `${staiAnalysis} ${depAnalysis}`, oneLine: oneLiner(scores, ageGroup), guide: buildBasicGuide(scores, ageGroup) };
+}
+
+/* ---------- 참여자 기본 결과 가이드 (5번 카드) ---------- */
+function josa(word, withBatchim, withoutBatchim) {
+  const s = String(word || "");
+  const code = s.charCodeAt(s.length - 1);
+  if (isNaN(code)) return withoutBatchim;
+  return (code - 0xAC00) % 28 !== 0 ? withBatchim : withoutBatchim;
+}
+
+function buildBasicGuide(scores, ageGroup) {
+  const k = trackKey(ageGroup);
+  const { tci, mbti, mbtiAxes, stai, depression } = scores;
+  const sub = scores.depSub || { emo: depression, cog: depression, som: depression, an: depression };
+  const quote = oneLiner(scores, ageGroup);
+  const love = loveRankOf(scores);
+  const partnerWord = say(k, "연인", "배우자", "배우자");
+
+  /* ① 생활에서 반복되는 장면 */
+  const LOOP_TEXT = {
+    y: {
+      codep: {
+        title: "부모님·연인 일을 다 떠안고 혼자 지치는 장면",
+        body: [
+          "친구 모임에서도, 연인과의 약속에서도, 부모님 전화에서도 늘 '괜찮아, 내가 할게'가 먼저 나옵니다. 정작 약속을 다 지키고 돌아오면 왜 이렇게 지쳤는지 스스로도 설명이 안 됩니다.",
+          "서운함은 엉뚱한 데서 터집니다. 연인이 답장을 늦게 한 일, 부모님이 잔소리한 일, 친구가 약속을 미룬 일이 한꺼번에 겹쳐 그날 밤 혼자 정리합니다.",
+          "당신이 다 해 준다고 사람들이 고마워하지 않습니다. 당연하게 여길 뿐이에요. 부탁 하나를 미루고, 밤 열한 시 이후의 전화는 받지 않는 연습부터 하세요."
+        ]
+      },
+      ha: {
+        title: "연락 확인하고, 다그치고, 밤에 혼자 미안해하는 장면",
+        body: [
+          "톡을 읽고 답이 없으면 머릿속에 최악의 장면이 먼저 그려집니다. 전화를 세 번 걸고 나면 '어디야'가 '왜 안 받아'로 바뀌고, 돌아오는 말은 '감시한다'는 반발입니다.",
+          "그날 밤 혼자 '내가 왜 그랬지' 하며 자책하고, 다음 날 또 같은 일이 생깁니다. 걱정이 많은 게 문제가 아니라, 걱정을 혼자 다 처리하려는 습관이 문제입니다.",
+          "확인은 참는 것으로 줄지 않습니다. '연락은 하루 두 번, 오후와 자기 전'처럼 횟수와 시간을 정해 두어야 줄어듭니다."
+        ]
+      },
+      rd: {
+        title: "그 자리에서 웃고, 사흘 뒤에 터지는 장면",
+        body: [
+          "서운했는데 그 자리에서는 웃고 넘깁니다. 그리고 사흘 뒤 사소한 일에 펑 터집니다. 상대는 '갑자기 왜 저래' 하고, 당신은 '나는 늘 참는데' 하고 더 서운해집니다.",
+          "참는 것은 배려가 아니라 미루기입니다. 서운함은 그날 한 문장으로 꺼내야 그날 안에 끝납니다.",
+          "미루면 상대는 영문을 모르고, 당신은 혼자 결산하게 됩니다. 그래서 같은 다툼이 이름만 바꿔 반복됩니다."
+        ]
+      },
+      psha: {
+        title: "완벽해지기 전엔 시작 못 하고, 시작하면 못 멈추는 장면",
+        body: [
+          "자격증도, 포트폴리오도, 이직 준비도 '제대로 된 다음에' 하다가 몇 달이 지납니다. 반대로 한번 시작하면 밤을 새워서라도 끝냅니다.",
+          "그래서 결과는 남는데 몸이 먼저 망가집니다. 그리고 '아무도 도와주지 않는다'는 말이 나옵니다. 주변에는 '도와주려 했는데 막았다'만 남습니다.",
+          "일정에 빈칸을 넣는 것은 사치가 아니라 안전장치입니다. 한 가지는 일부러 덜 해 보세요."
+        ]
+      },
+      nsps: {
+        title: "벌여 놓고 못 끝내는 장면",
+        body: [
+          "영어 공부, 헬스, 사이드 프로젝트, 독서 모임까지 시작은 누구보다 빠릅니다. 두 달이 지나면 휴대폰과 책상 위에 반쯤 한 일만 남습니다.",
+          "그 앞에 설 때마다 '나는 왜 이 모양이지' 하고 자책합니다. 이 자책이 쌓이면 새로 시작하는 힘까지 같이 꺼집니다.",
+          "새로 시작하기 전에, 지금 벌인 것 중 하나를 끝낼 날을 달력에 먼저 적어 보세요. 이 기질에는 그게 유일한 처방입니다."
+        ]
+      },
+      fallback: {
+        title: "크게 부딪히진 않는데, 자꾸 흐릿해지는 장면",
+        body: [
+          "기질이 한쪽으로 크게 치우치지 않아 상황에 따라 유연하게 반응합니다. 그래서 큰 싸움은 적은데, '내가 무엇 때문에 서운했는지' 스스로도 모른 채 넘어가는 일이 생깁니다.",
+          "그러면 같은 서운함이 몇 달에 한 번씩, 전혀 다른 이유로 다시 올라옵니다.",
+          "그날 서운했던 장면 하나를 세 문장으로 적어 보세요. 세 번만 적으면 패턴이 보입니다."
+        ]
+      }
+    },
+    m: {
+      codep: {
+        title: "혼자 다 해 놓고 혼자 서운해지는 장면",
+        body: [
+          "저녁 준비를 혼자 다 해 놓고, 식구들이 '맛있다' 한마디 없이 자리를 뜨면 그릇을 부딪치며 설거지를 합니다. 그리고 다음 날 아무 일도 없던 것처럼 또 혼자 상을 차립니다.",
+          "싸움은 늘 '설거지', '휴지', '신발' 같은 사소한 데서 터지지만, 진짜 서운함은 '아무도 내가 지금 어떤지 물어보지 않았다'는 쪽에 있습니다. 당신은 해 주는 것으로 사랑을 확인받으려 하고, 가족은 그것을 당연한 것으로 배웠습니다.",
+          "그래서 같은 장면이 매주 반복됩니다. 성격이 나빠서가 아니라, 부탁을 못 하고 기대만 쌓아 두기 때문에 생기는 일입니다."
+        ]
+      },
+      ha: {
+        title: "확인하고, 다그치고, 밤에 혼자 미안해하는 장면",
+        body: [
+          "연락이 없으면 머릿속에 사고 장면이 먼저 그려집니다. 전화를 세 번 걸고 나면 '어디야'가 '왜 안 받아'로 바뀌고, 돌아오는 말은 '감시한다'는 반발입니다.",
+          "그날 밤 혼자 '내가 왜 그랬지' 하며 자책하고, 다음 날 또 같은 일이 생깁니다. 걱정이 많은 게 문제가 아니라, 걱정을 혼자 다 처리하려는 습관이 문제입니다.",
+          "확인은 참는 것으로 줄지 않습니다. '하루 두 번, 오전 열한 시와 저녁 일곱 시'처럼 횟수와 시간을 정해 두어야 줄어듭니다."
+        ]
+      },
+      rd: {
+        title: "그 자리에서 웃고, 사흘 뒤에 터지는 장면",
+        body: [
+          "그 말이 서운했는데 그 자리에서는 웃고 넘깁니다. 그리고 사흘 뒤 아이 숙제 하나에 펑 터집니다. 가족은 '갑자기 왜 저래' 하고, 당신은 '나는 늘 이렇게 참는데' 하고 더 서운해집니다.",
+          "참는 것은 배려가 아니라 미루기입니다. 서운함은 그날 한 문장으로 꺼내야 그날 안에 끝납니다.",
+          "미루면 상대는 영문을 모르고, 당신은 혼자 결산하게 됩니다. 그래서 같은 다툼이 이름만 바꿔 반복됩니다."
+        ]
+      },
+      psha: {
+        title: "완벽해지기 전엔 못 시작하고, 시작하면 못 멈추는 장면",
+        body: [
+          "명절상도, 아이 생일도, 부모님 병원 일정도 내가 정확히 해 두어야 마음이 놓입니다. 가족이 도와준다고 하면 '너는 그거 못 해'로 막습니다.",
+          "결국 또 혼자 하고 몸이 먼저 망가집니다. 그리고 '도와주지 않는 가족 때문에 내가 힘들다'는 말이 나옵니다. 가족 쪽에는 '도와주려 했는데 막았다'만 남습니다.",
+          "일정에 빈칸을 넣는 것은 사치가 아니라 안전장치입니다. 한 가지는 일부러 덜 해 보세요."
+        ]
+      },
+      nsps: {
+        title: "벌여 놓고 못 끝내는 장면",
+        body: [
+          "홈트 기구, 가계부 앱, 아이 영어책, 주말 등산 계획까지 시작은 누구보다 빠릅니다. 두 달이 지나면 창고와 휴대폰 속에 반쯤 한 일만 남습니다.",
+          "그 앞에 설 때마다 '나는 왜 이 모양이지' 하고 자책합니다. 이 자책이 쌓이면 새로 시작하는 힘까지 같이 꺼집니다.",
+          "새로 시작하기 전에, 지금 벌인 것 중 하나를 끝낼 날을 달력에 먼저 적어 보세요. 이 기질에는 그게 유일한 처방입니다."
+        ]
+      },
+      fallback: {
+        title: "크게 부딪히진 않는데, 자꾸 흐릿해지는 장면",
+        body: [
+          "기질이 한쪽으로 크게 치우치지 않아 상황에 따라 유연하게 반응합니다. 그래서 큰 싸움은 적은데, '내가 무엇 때문에 서운했는지' 스스로도 모른 채 넘어가는 일이 생깁니다.",
+          "그러면 같은 서운함이 몇 달에 한 번씩, 전혀 다른 이유로 다시 올라옵니다.",
+          "그날 서운했던 장면 하나를 세 문장으로 적어 보세요. 세 번만 적으면 패턴이 보입니다."
+        ]
+      }
+    },
+    s: {
+      codep: {
+        title: "자녀 일까지 다 떠안고 혼자 지치는 장면",
+        body: [
+          "자녀의 이사도, 손주 돌봄도, 병원 동행도 '내가 아니면 안 된다'며 다 챙깁니다. 정작 저녁에 앉으면 왜 이렇게 지쳤는지 스스로도 설명이 안 됩니다.",
+          "서운함은 엉뚱한 데서 터집니다. 배우자가 TV만 보는 날, 자녀가 전화 한 통 없는 주말에 그동안 쌓인 것이 한꺼번에 올라옵니다.",
+          "당신이 다 해 준다고 가족이 고마워하지 않습니다. 당연하게 여길 뿐이에요. 하던 일 하나를 내려놓고 가족이 그 자리를 채우게 하세요."
+        ]
+      },
+      ha: {
+        title: "자녀·배우자 걱정으로 밤을 새는 장면",
+        body: [
+          "자녀가 차를 타고 먼 길을 가면 도착 연락이 올 때까지 아무 일도 손에 잡히지 않고, 배우자가 병원에 갔다가 늦으면 전화를 세 번 걸게 됩니다.",
+          "그날 밤 혼자 '내가 왜 이렇게까지 하나' 하며 뒤척이고, 다음 날 또 같은 일이 생깁니다. 걱정이 많은 게 문제가 아니라, 걱정을 혼자 다 짊어지는 습관이 문제입니다.",
+          "확인은 참는 것으로 줄지 않습니다. '도착하면 한 줄, 병원 끝나면 한 줄'처럼 규칙을 정해 두면 훨씬 편해집니다."
+        ]
+      },
+      rd: {
+        title: "말없는 밥상에서 참다가 터지는 장면",
+        body: [
+          "서운한데 그 자리에서는 말없이 밥숟가락만 놓습니다. 그리고 며칠 뒤 전혀 다른 일에 펑 터집니다. 배우자는 '갑자기 왜 저래' 하고, 당신은 '평생 참았는데' 하고 더 서운해집니다.",
+          "참은 세월이 길어서 지금은 참는 것인지 체념인지도 구분이 안 될 때가 있습니다. 그 둘은 다릅니다. 참는 건 말할 수 있는데 미루는 것이고, 체념은 말을 포기한 것입니다.",
+          "서운함은 그날 한 문장으로 꺼내야 그날 안에 끝납니다. '오늘 네가 그렇게 말해서 나는 서운했어'부터."
+        ]
+      },
+      psha: {
+        title: "혼자 다 정확히 해 두어야 마음이 놓이는 장면",
+        body: [
+          "병원 예약, 약 챙기기, 경조사 챙기기까지 내가 정확히 해 두어야 마음이 놓입니다. 배우자나 자녀가 도와준다고 하면 '너는 그거 못 해'로 막습니다.",
+          "결국 또 혼자 하고 몸이 먼저 지칩니다. 그리고 '도와주지 않는 가족 때문에 내가 힘들다'는 말이 나옵니다. 가족 쪽에는 '도와주려 했는데 막았다'만 남습니다.",
+          "일정에 빈칸을 넣는 것은 사치가 아니라 안전장치입니다. 한 가지는 일부러 덜 해 보세요."
+        ]
+      },
+      nsps: {
+        title: "은퇴 후 벌여 놓고 못 끝내는 장면",
+        body: [
+          "배우기로 한 악기, 운동, 여행 계획까지 시작은 누구보다 빠릅니다. 몇 달이 지나면 집 한쪽에 반쯤 한 일만 남습니다.",
+          "그 앞에 설 때마다 '나는 왜 이 모양이지' 하고 자책합니다. 이 자책이 쌓이면 새로 시작하는 힘까지 같이 꺼집니다.",
+          "새로 시작하기 전에, 지금 벌인 것 중 하나를 끝낼 날을 달력에 먼저 적어 보세요."
+        ]
+      },
+      fallback: {
+        title: "크게 부딪히진 않는데, 자꾸 흐릿해지는 장면",
+        body: [
+          "기질이 한쪽으로 크게 치우치지 않아 상황에 따라 유연하게 반응합니다. 그래서 큰 다툼은 적은데, '내가 무엇 때문에 서운했는지' 스스로도 모른 채 넘어가는 일이 생깁니다.",
+          "그러면 같은 서운함이 몇 달에 한 번씩, 전혀 다른 이유로 다시 올라옵니다.",
+          "그날 서운했던 장면 하나를 세 문장으로 적어 보세요. 세 번만 적으면 패턴이 보입니다."
+        ]
+      }
+    }
+  };
+
+  const loops = [];
+  const LT = LOOP_TEXT[k];
+  if (tci.CO >= 65 && tci.SD <= 50) loops.push({ score: tci.CO - tci.SD + 40, ...LT.codep });
+  if (tci.HA >= 60 && tci.SD <= 50) loops.push({ score: tci.HA - tci.SD + 35, ...LT.ha });
+  if (tci.RD >= 60 && tci.SD <= 50) loops.push({ score: tci.RD - tci.SD + 30, ...LT.rd });
+  if (tci.PS >= 65 && tci.HA >= 60) loops.push({ score: tci.PS + tci.HA - 110, ...LT.psha });
+  if (tci.NS >= 60 && tci.PS <= 45) loops.push({ score: tci.NS - tci.PS + 20, ...LT.nsps });
+  if (!loops.length) loops.push({ score: 0, ...LT.fallback });
+  loops.sort((a, b) => b.score - a.score);
+  const loop = loops[0];
+
+  const why = say(k,
+    "사람 사이 다툼은 대개 내용이 아니라 속도가 다릅니다. 한 사람은 그 자리에서 결론을 내고, 한 사람은 하루가 지나야 말문이 열립니다. 결론을 재촉하면 후자는 더 닫히고, 침묵하면 전자는 더 불안해집니다. 그래서 '지금 말할까, 내일 말할까'를 먼저 정하는 것만으로도 절반은 줄어듭니다.",
+    "가족 사이 다툼은 대개 내용이 아니라 속도가 다릅니다. 한 사람은 그 자리에서 결론을 내고, 한 사람은 하루가 지나야 말문이 열립니다. 결론을 재촉하면 후자는 더 닫히고, 침묵하면 전자는 더 불안해집니다. 그래서 '지금 말할까, 내일 말할까'를 먼저 정하는 것만으로도 절반은 줄어듭니다.",
+    "오래된 부부 다툼은 대개 내용이 아니라 순서가 문제입니다. 한 사람은 결론부터 말하고, 한 사람은 서운한 마음부터 풀어야 말이 나옵니다. 순서가 어긋나면 같은 말이 매번 새 싸움이 됩니다.");
+
+  const whyScore = say(k,
+    "이 검사가 점수를 먼저 보여 드리는 이유도 같습니다. 점수는 '당신이 이상하다'는 판정이 아니라, 이 장면이 왜 반복되는지를 설명하는 지도입니다. 지도가 있으면 같은 길에서 덜 헤맵니다.",
+    "이 검사가 점수를 먼저 보여 드리는 이유도 같습니다. 점수는 '당신이 이상하다'는 판정이 아니라, 이 장면이 왜 반복되는지를 설명하는 지도입니다. 지도가 있으면 같은 길에서 덜 헤맵니다.",
+    "이 검사가 점수를 먼저 보여 드리는 이유도 같습니다. 점수는 '당신이 이상하다'는 판정이 아니라, 이 장면이 왜 반복되는지 설명하는 지도입니다. 지도가 있으면 같은 길에서 덜 헤맵니다.");
+
+  /* ② 기질·성격의 민낯 */
+  const POOL = {
+    y: [
+      { on: tci.HA >= 60, score: tci.HA, title: "걱정을 미리 사 오는 사람", text: "연인이 차를 타고 나가면 도착 연락이 올 때까지 일이 손에 안 잡히고, 부모님 전화가 오면 '또 무슨 일인가' 싶어 심장이 먼저 뜁니다. 덕분에 큰일을 막아 온 적이 많지만, 마음이 쉬는 날이 없습니다." },
+      { on: tci.HA <= 40, score: 100 - tci.HA, title: "일단 부딪히는 사람", text: "되돌리기 어려운 결정에서도 '해 보면 되지'가 먼저 나옵니다. 그 한 번의 즉흥이 몇 달을 끌고 갈 수 있으니, 돈·이사·결혼 문제만은 하룻밤 재우세요." },
+      { on: tci.RD >= 60, score: tci.RD, title: "온도계가 연인에게 맞춰진 사람", text: "연인 한숨에 하루 기분이 정해지고, 싫은 부탁도 '싫다'를 못 해서 밤에 혼자 후회합니다. 그런데 그 사람은 당신이 그렇게까지 참는 줄 모릅니다." },
+      { on: tci.RD <= 40, score: 100 - tci.RD, title: "선을 긋는 사람", text: "감정 호소보다 이유로 움직이고, 연인이 서운해해도 '그건 그거고' 하고 넘어갑니다. 마음이 없는 게 아니라 표현이 적을 뿐이라는 걸 한 번은 말해 줘야 합니다." },
+      { on: tci.PS >= 60, score: tci.PS, title: "끝을 봐야 잠이 오는 사람", text: "남이 그만두자 해도 마무리를 짓고, 몸이 아파도 '이것만 하고'가 세 번 반복됩니다. 끝내는 힘의 값이 몸으로 청구됩니다." },
+      { on: tci.PS <= 45, score: 100 - tci.PS, title: "불꽃은 큰데 잔불이 짧은 사람", text: "시작은 화려한데 마무리에서 힘이 빠져, 방과 휴대폰에 반쯤 한 일이 쌓입니다. 그 앞에서 자책하는 시간이 실제로 일하는 시간보다 길어집니다." },
+      { on: tci.SD <= 45, score: 100 - tci.SD, title: "결정을 남에게 넘기는 사람", text: "메뉴, 여행지, 이직까지 미루다 결국 '아무거나'가 나옵니다. 미루는 동안 속은 더 타는데 정작 결정은 다른 사람이 합니다." },
+      { on: tci.SD >= 65, score: tci.SD, title: "혼자 다 정리하는 사람", text: "도움을 청할 타이밍을 놓쳐서 주변은 '저 사람은 알아서 한다'고 배웠습니다. 부탁을 한 번 했을 때 그게 관계를 낮추는 일이 아니라는 걸 익히는 중입니다." },
+      { on: tci.CO >= 65, score: tci.CO, title: "모임의 완충재가 된 사람", text: "부모님과 연인 사이 중재, 친구들 사이 통역까지 떠안습니다. 정작 내 감정은 맨 마지막에, 대개 아무도 없는 밤에 처리됩니다." },
+      { on: tci.CO <= 40, score: 100 - tci.CO, title: "할 말은 하는 사람", text: "분위기보다 옳고 그름이 먼저라 주변은 당신 앞에서 조심스러워집니다. 그 조심이 쌓이면 대화가 끊기고, 끊긴 대화는 마음을 멀어지게 합니다." },
+      { on: tci.NS >= 60, score: tci.NS, title: "새로 시작하는 사람", text: "코스도 취미도 계획도 자주 바뀝니다. 주변이 따라오지 못하면 '왜 이렇게 고지식해'가 나오고, 그 말에 상대는 지칩니다." },
+      { on: tci.NS <= 40, score: 100 - tci.NS, title: "정해진 순서가 편한 사람", text: "갑작스러운 약속 변경에 하루가 흐트러지고, 새 방식은 검증될 때까지 못 믿습니다. 그래서 새것을 들고 오면 이유보다 거절이 먼저 나갑니다." },
+      { on: mbti[2] === "T", score: mbtiAxes.T, title: "해결책이 먼저 나오는 사람", text: "친구가 속상하다고 하면 '그래서 어떻게 할 건데'가 먼저 나옵니다. 그 한마디가 상대에게는 '내 마음은 안 궁금하다'로 들립니다." },
+      { on: mbti[2] === "F", score: 100 - mbtiAxes.T, title: "기분이 먼저인 사람", text: "맞는 말보다 어떻게 말했는지가 오래 남습니다. 그래서 논리로 이기고 나서도 기분은 이기지 못해 자리가 조용해집니다." },
+      { on: mbti[3] === "J", score: mbtiAxes.J, title: "계획이 틀어지면 하루가 무너지는 사람", text: "여행 첫날 일정이 밀리면 남은 이틀이 다 망가진 기분이 듭니다. 여유 20%를 미리 넣어 두면 같은 여행이 다르게 느껴집니다." },
+      { on: mbti[3] === "P", score: 100 - mbtiAxes.J, title: "마감이 있어야 움직이는 사람", text: "약속도 준비도 날이 코앞에 닥쳐야 손이 빨라집니다. 다만 그때 화를 내는 사람은 당신이 아니라 옆에서 기다린 상대입니다." },
+      { on: true, score: 10, title: "피곤할 때 원래대로 돌아가는 사람", text: "기질은 피곤할 때 더 선명하게 나옵니다. 잠이 부족한 날, 배가 고픈 날의 내 반응을 보면 진짜 기질이 보입니다. 그날의 말투를 한 번 적어 두세요." },
+      { on: true, score: 9, title: "가장 못 하는 말", text: "고맙다, 미안하다, 힘들다 — 이 세 마디가 가장 어려운 사람이 많습니다. 오늘 한 마디만 골라 문자로라도 보내 보세요. 얼굴로는 안 되는데 문자로는 됩니다." },
+      { on: true, score: 8, title: "싫은데 계속 해 온 일", text: "싫다고 말하지 못해 반복해 온 일이 하나쯤 있습니다. 오늘 한 번은 그 일을 하지 말고 자리를 비워 두세요. 상대가 채우지 못해도 그게 정상입니다." }
+    ],
+    s: [
+      { on: tci.HA >= 60, score: tci.HA, title: "걱정을 미리 사 오는 사람", text: "자녀가 차를 타고 먼 길을 가면 도착 연락이 올 때까지 일이 손에 안 잡히고, 배우자가 병원에 갔다가 늦으면 전화를 세 번 걸게 됩니다. 덕분에 큰일을 막아 온 적이 많지만, 마음이 쉬는 날이 없습니다." },
+      { on: tci.HA <= 40, score: 100 - tci.HA, title: "일단 부딪히는 사람", text: "되돌리기 어려운 결정에서도 '해 보면 되지'가 먼저 나옵니다. 그 한 번의 즉흥이 몇 달을 끌고 갈 수 있으니, 돈·건강·집 문제만은 하룻밤 재우세요." },
+      { on: tci.RD >= 60, score: tci.RD, title: "온도계가 가족에게 맞춰진 사람", text: "배우자 한숨에 하루 기분이 정해지고, 자녀의 말투가 조금만 달라져도 밤에 혼자 곱씹습니다. 그런데 그 사람들은 당신이 그렇게까지 참는 줄 모릅니다." },
+      { on: tci.RD <= 40, score: 100 - tci.RD, title: "선을 긋는 사람", text: "감정 호소보다 이유로 움직이고, 배우자가 서운해해도 '그건 그거고' 하고 넘어갑니다. 마음이 없는 게 아니라 표현이 적을 뿐이라는 걸 한 번은 말해 줘야 합니다." },
+      { on: tci.PS >= 60, score: tci.PS, title: "끝을 봐야 잠이 오는 사람", text: "남이 그만두자 해도 마무리를 짓고, 몸이 아파도 '이것만 하고'가 세 번 반복됩니다. 끝내는 힘의 값이 허리와 잠으로 청구됩니다." },
+      { on: tci.PS <= 45, score: 100 - tci.PS, title: "불꽃은 큰데 잔불이 짧은 사람", text: "시작은 빠른데 마무리에서 힘이 빠져, 집 한쪽에 반쯤 한 일이 쌓입니다. 그 앞에서 자책하는 시간이 실제로 하는 시간보다 길어집니다." },
+      { on: tci.SD <= 45, score: 100 - tci.SD, title: "결정을 남에게 넘기는 사람", text: "병원도, 여행도, 점심 메뉴도 미루다 결국 배우자나 자녀에게 '아무거나'가 나옵니다. 미루는 동안 속은 더 타는데 정작 결정은 다른 사람이 합니다." },
+      { on: tci.SD >= 65, score: tci.SD, title: "혼자 다 정리하는 사람", text: "도움을 청할 타이밍을 놓쳐서 가족은 '저 사람은 알아서 한다'고 배웠습니다. 부탁을 한 번 했을 때 그게 사랑을 낮추는 일이 아니라는 걸 몸으로 익히는 중입니다." },
+      { on: tci.CO >= 65, score: tci.CO, title: "이 집의 완충재가 된 사람", text: "자녀 부부 사이 중재, 손주 돌봄, 형제들 사이 통역까지 떠안습니다. 정작 내 감정은 맨 마지막에, 대개 아무도 없는 밤에 처리됩니다." },
+      { on: tci.CO <= 40, score: 100 - tci.CO, title: "할 말은 하는 사람", text: "분위기보다 옳고 그름이 먼저라 가족은 당신 앞에서 조심스러워집니다. 그 조심이 쌓이면 대화가 끊기고, 끊긴 대화는 마음을 멀어지게 합니다." },
+      { on: tci.NS >= 60, score: tci.NS, title: "새로 시작하는 사람", text: "배움도 여행도 계획도 자주 바뀝니다. 가족이 따라오지 못하면 '왜 이렇게 고지식해'가 나오고, 그 말에 가족은 지칩니다." },
+      { on: tci.NS <= 40, score: 100 - tci.NS, title: "정해진 순서가 편한 사람", text: "갑작스러운 일정 변경에 하루가 흐트러지고, 새 방식은 검증될 때까지 못 믿습니다. 그래서 가족이 새것을 들고 오면 이유보다 거절이 먼저 나갑니다." },
+      { on: mbti[2] === "T", score: mbtiAxes.T, title: "해결책이 먼저 나오는 사람", text: "자녀가 속상하다고 하면 '그래서 어떻게 할 건데'가 먼저 나옵니다. 그 한마디가 자녀에게는 '내 마음은 안 궁금하다'로 들립니다." },
+      { on: mbti[2] === "F", score: 100 - mbtiAxes.T, title: "기분이 먼저인 사람", text: "맞는 말보다 어떻게 말했는지가 오래 남습니다. 그래서 논리로 이기고 나서도 기분은 이기지 못해 집이 조용해집니다." },
+      { on: mbti[3] === "J", score: mbtiAxes.J, title: "계획이 틀어지면 하루가 무너지는 사람", text: "여행 첫날 일정이 밀리면 남은 이틀이 다 망가진 기분이 듭니다. 여유 20%를 미리 넣어 두면 같은 여행이 다르게 느껴집니다." },
+      { on: mbti[3] === "P", score: 100 - mbtiAxes.J, title: "마감이 있어야 움직이는 사람", text: "병원 예약도 서류도 날이 코앞에 닥쳐야 손이 빨라집니다. 다만 그때 조급해하는 사람은 당신이 아니라 옆에서 기다린 가족입니다." },
+      { on: true, score: 10, title: "피곤할 때 원래대로 돌아가는 사람", text: "기질은 피곤할 때 더 선명하게 나옵니다. 잠이 부족한 날, 몸이 아픈 날의 내 반응을 보면 진짜 기질이 보입니다. 그날의 말투를 한 번 적어 두세요." },
+      { on: true, score: 9, title: "가족에게 가장 못 하는 말", text: "고맙다, 미안하다, 힘들다 — 이 세 마디가 가장 어려운 사람이 많습니다. 오늘 한 마디만 골라 문자로라도 보내 보세요. 얼굴로는 안 되는데 문자로는 됩니다." },
+      { on: true, score: 8, title: "이제 그만해도 되는 일", text: "싫다고 말하지 못해 반복해 온 일이 하나쯤 있습니다. 오늘 한 번은 그 일을 하지 말고 자리를 비워 두세요. 가족이 채우지 못해도 그게 정상입니다." }
+    ],
+    m: [
+      { on: tci.HA >= 60, score: tci.HA, title: "걱정을 미리 사 오는 사람", text: "가족이 차를 타고 나가면 도착 연락이 올 때까지 일이 손에 안 잡히고, 현관문을 잠갔는지 확인하러 다시 올라갑니다. 덕분에 큰일을 막아 온 적이 많지만, 마음이 쉬는 날이 없습니다." },
+      { on: tci.HA <= 40, score: 100 - tci.HA, title: "일단 부딪히는 사람", text: "되돌리기 어려운 결정에서도 '해 보면 되지'가 먼저 나옵니다. 그 한 번의 즉흥이 몇 달을 끌고 갈 수 있으니, 돈·이사·아이 문제만은 하룻밤 재우세요." },
+      { on: tci.RD >= 60, score: tci.RD, title: "온도계가 가족에게 맞춰진 사람", text: "배우자 한숨에 하루 기분이 정해지고, 싫은 부탁도 '싫다'를 못 해서 밤에 혼자 후회합니다. 그런데 그 사람들은 당신이 그렇게까지 참는 줄 모릅니다." },
+      { on: tci.RD <= 40, score: 100 - tci.RD, title: "선을 긋는 사람", text: "감정 호소보다 이유로 움직이고, 가족이 서운해해도 '그건 그거고' 하고 넘어갑니다. 마음이 없는 게 아니라 표현이 적을 뿐이라는 걸 한 번은 말해 줘야 합니다." },
+      { on: tci.PS >= 60, score: tci.PS, title: "끝을 봐야 잠이 오는 사람", text: "남이 그만두자 해도 마무리를 짓고, 몸이 아파도 '이것만 하고'가 세 번 반복됩니다. 끝내는 힘의 값이 몸으로 청구됩니다." },
+      { on: tci.PS <= 45, score: 100 - tci.PS, title: "불꽃은 큰데 잔불이 짧은 사람", text: "시작은 화려한데 마무리에서 힘이 빠져, 집안일에 반쯤 한 일이 쌓입니다. 그 앞에서 자책하는 시간이 실제 일하는 시간보다 길어집니다." },
+      { on: tci.SD <= 45, score: 100 - tci.SD, title: "결정을 남에게 넘기는 사람", text: "저녁 메뉴, 학원 선택, 부모님 병원까지 미루다 결국 아이에게 '엄마는 몰라'가 나옵니다. 미루는 동안 속은 더 타는데 정작 결정은 다른 사람이 합니다." },
+      { on: tci.SD >= 65, score: tci.SD, title: "혼자 다 정리하는 사람", text: "도움을 청할 타이밍을 놓쳐서 가족은 '저 사람은 알아서 한다'고 배웠습니다. 부탁을 한 번 했을 때 그게 사랑을 낮추는 일이 아니라는 걸 몸으로 익히는 중입니다." },
+      { on: tci.CO >= 65, score: tci.CO, title: "이 집의 완충재가 된 사람", text: "부모님 감정 쓰레기통, 부부 사이 중재자, 시댁과 처가 사이 통역까지 떠안습니다. 정작 내 감정은 맨 마지막에, 대개 아무도 없는 밤에 처리됩니다." },
+      { on: tci.CO <= 40, score: 100 - tci.CO, title: "할 말은 하는 사람", text: "분위기보다 옳고 그름이 먼저라 가족은 당신 앞에서 조심스러워집니다. 그 조심이 쌓이면 대화가 끊기고, 끊긴 대화는 결정을 늦춥니다." },
+      { on: tci.NS >= 60, score: tci.NS, title: "새로 시작하는 사람", text: "집안 규칙도 식단도 주말 계획도 자주 바뀝니다. 가족이 따라오지 못하면 '왜 이렇게 고지식해'가 나오고, 그 말에 가족은 지칩니다." },
+      { on: tci.NS <= 40, score: 100 - tci.NS, title: "정해진 순서가 편한 사람", text: "갑작스러운 일정 변경에 하루가 흐트러지고, 새 방식은 검증될 때까지 못 믿습니다. 그래서 가족이 새것을 들고 오면 이유보다 거절이 먼저 나갑니다." },
+      { on: mbti[2] === "T", score: mbtiAxes.T, title: "해결책이 먼저 나오는 사람", text: "아이가 속상하다고 하면 '그래서 어떻게 할 건데'가 먼저 나옵니다. 그 한마디가 아이에게는 '내 마음은 안 궁금하다'로 들립니다." },
+      { on: mbti[2] === "F", score: 100 - mbtiAxes.T, title: "기분이 먼저인 사람", text: "맞는 말보다 어떻게 말했는지가 오래 남습니다. 그래서 논리로 이기고 나서도 기분은 이기지 못해 집이 조용해집니다." },
+      { on: mbti[3] === "J", score: mbtiAxes.J, title: "계획이 틀어지면 하루가 무너지는 사람", text: "가족 여행 첫날 일정이 밀리면 남은 삼 일이 다 망가진 기분이 듭니다. 여유 20%를 미리 넣어 두면 같은 여행이 다르게 느껴집니다." },
+      { on: mbti[3] === "P", score: 100 - mbtiAxes.J, title: "마감이 있어야 움직이는 사람", text: "집안 행사도 날이 코앞에 닥쳐야 손이 빨라집니다. 다만 그때 화를 내는 사람은 당신이 아니라 옆에서 기다린 가족입니다." },
+      { on: true, score: 10, title: "피곤할 때 원래대로 돌아가는 사람", text: "기질은 피곤할 때 더 선명하게 나옵니다. 잠이 부족한 날, 배가 고픈 날의 내 반응을 보면 진짜 기질이 보입니다. 그날의 말투를 한 번 적어 두세요." },
+      { on: true, score: 9, title: "가족에게 가장 못 하는 말", text: "고맙다, 미안하다, 힘들다 — 이 세 마디가 가장 어려운 사람이 많습니다. 오늘 한 마디만 골라 문자로라도 보내 보세요. 얼굴로는 안 되는데 문자로는 됩니다." },
+      { on: true, score: 8, title: "싫은데 계속 해 온 일", text: "싫다고 말하지 못해 반복해 온 집안일이 하나쯤 있습니다. 오늘 한 번은 그 일을 하지 말고 자리를 비워 두세요. 가족이 채우지 못해도 그게 정상입니다." }
+    ]
+  };
+  const pool = POOL[k].filter((p) => p.on).sort((a, b) => b.score - a.score).slice(0, 4).map((p) => ({ title: p.title, text: p.text }));
+
+  /* ③ 말투와 경계선 */
+  const SCRIPTS = {
+    y: [
+      {
+        scene: "부모님이 또 잔소리하실 때",
+        bad: "'맨날 그 소리, 제발 좀 그만해요.'",
+        good: "'지금 하신 말씀이 걱정에서 나온 건 알아요. 다만 그렇게 말하면 저는 못 견디겠어요. 결정은 제가 할게요.'",
+        note: "'맨날'이 붙는 순간 상대는 내용이 아니라 자기 마음을 방어합니다. 오늘 일만, 한 문장으로 말하세요."
+      },
+      tci.HA >= 60 ? {
+        scene: "연락이 끊겼을 때",
+        bad: "'왜 답이 없어? 지금 어디야. 누구랑 있어.'",
+        good: "'연락이 없어서 걱정했어. 늦어질 때는 한 줄만 보내 줘. 그러면 나는 안 물어볼게.'",
+        note: "상대가 지킬 수 있는 약속을 붙여야 감시가 아니라 부탁이 됩니다."
+      } : (tci.CO >= 60 || tci.SD <= 50) ? {
+        scene: "혼자 다 하고 나서",
+        bad: "'나 없으면 너희 뭐 먹고 살래? 나는 이 관계에서 종인가 봐.'",
+        good: "'나 오늘 지쳐. 오늘은 네가 저녁 챙겨 줘. 나는 한 시간 쉴게.'",
+        note: "부탁은 설명보다 짧아야 먹힙니다. 세 문장을 넘기면 변명으로 들립니다."
+      } : {
+        scene: "결정을 미룰 때",
+        bad: "'아무거나. 너 알아서 해.'",
+        good: "'나는 A가 좋아. 네가 B를 원하면 B로 하자. 대신 오늘 안에 정하자.'",
+        note: "미루기는 배려가 아닙니다. 선택지를 두 개로 줄여서 내는 것이 가장 빠릅니다."
+      },
+      {
+        scene: "화가 치밀었을 때",
+        bad: "'헤어지자. 당장 끝내자.'",
+        good: "'나 지금 화가 많이 났어. 한 시간만 따로 있고 다시 얘기하자.'",
+        note: "진짜 끝낼 생각이 아니면 그 말은 욱하는 순간 입에 주먹을 집어넣으세요. 그 한마디는 상대 마음을 조금씩 지웁니다."
+      },
+      {
+        scene: "지난 일이 자꾸 따라올 때 (녹용 우려먹기)",
+        bad: "'지난번에도 그랬잖아. 너는 맨날 그래.'",
+        good: "'오늘 일만 말할게. 어제 네가 그렇게 말했을 때 나는 서운했어.'",
+        note: "과거를 소환하면 대화는 재판이 됩니다. 재판에서는 아무도 이기지 못하고, 둘 다 지쳐서 잠자리에 듭니다."
+      },
+      (tci.CO >= 60 || tci.SD <= 45) ? {
+        scene: "도움을 청해야 할 때",
+        bad: "'괜찮아. 내가 다 할게.'",
+        good: "'오늘은 네가 장 좀 봐 줘. 나는 청소할게.'",
+        note: "일을 나누는 건 관계를 가볍게 만드는 게 아니라 오래 가게 만드는 일입니다."
+      } : null
+    ],
+    s: [
+      {
+        scene: "밥상에서 또 잔소리가 나올 때",
+        bad: "'당신은 평생 그 모양이야. 다 당신 잘되라고 하는 소리인데.'",
+        good: "'오늘 그 말이 나한테는 서운했어. 다음엔 이렇게 말해 줘 — 내 눈에는 이렇게 보여.'",
+        note: "'당신은 평생'이 붙는 순간 상대는 내용이 아니라 자기 인생을 방어합니다. 오늘 일만, 한 문장으로 말하세요."
+      },
+      tci.HA >= 60 ? {
+        scene: "자녀가 연락이 없을 때",
+        bad: "'왜 전화 한 번 안 해? 나 죽으면 연락할 거야?'",
+        good: "'연락이 없어서 궁금했어. 일주일에 한 번만 짧게 해 줘. 그러면 나는 안 조를게.'",
+        note: "상대가 지킬 수 있는 약속을 붙여야 잔소리가 아니라 부탁이 됩니다."
+      } : (tci.CO >= 60 || tci.SD <= 50) ? {
+        scene: "혼자 다 하고 나서",
+        bad: "'나 없으면 이 집 어떻게 될 것 같아? 나는 이 집 종인가 봐.'",
+        good: "'나 오늘 지쳐. 저녁은 당신이 챙겨 줘. 나는 한 시간 쉴게.'",
+        note: "부탁은 설명보다 짧아야 먹힙니다. 세 문장을 넘기면 원망으로 들립니다."
+      } : {
+        scene: "결정을 미룰 때",
+        bad: "'아무거나. 당신이 알아서 해.'",
+        good: "'나는 A가 좋아. 당신이 B를 원하면 B로 하자. 대신 오늘 안에 정하자.'",
+        note: "미루기는 배려가 아닙니다. 선택지를 두 개로 줄여서 내는 것이 가장 빠릅니다."
+      },
+      {
+        scene: "화가 치밀었을 때",
+        bad: "'당장 짐 싸서 나가.'",
+        good: "'나 지금 화가 많이 났어. 한 시간만 따로 있고 다시 얘기하자.'",
+        note: "진짜 갈라설 생각이 아니면 그 말은 욱하는 순간 입에 주먹을 집어넣으세요. 그 한마디는 상대 마음을 조금씩 지웁니다."
+      },
+      {
+        scene: "자녀 일이 자꾸 따라올 때 (녹용 우려먹기)",
+        bad: "'너 어릴 때부터 그랬어. 지금도 똑같아.'",
+        good: "'오늘 네가 그렇게 말해서 나는 서운했어. 옛날 일은 안 꺼낼게.'",
+        note: "과거를 소환하면 대화는 재판이 됩니다. 재판에서는 아무도 이기지 못하고, 둘 다 지쳐서 전화를 끊습니다."
+      },
+      (tci.CO >= 60 || tci.SD <= 45) ? {
+        scene: "도움을 청해야 할 때",
+        bad: "'괜찮아. 내가 다 할게.'",
+        good: "'이번 주 병원은 네가 같이 가 줘. 나 혼자는 좀 불안해.'",
+        note: "도움을 청하는 건 약해지는 게 아니라 관계를 오래 가게 하는 일입니다."
+      } : null
+    ],
+    m: [
+      {
+        scene: "밥상에서 또 시작된 잔소리",
+        bad: "'너는 늘 그 모양이야. 다 너 잘되라고 하는 소리인데.'",
+        good: "'오늘 네가 그렇게 말했을 때 나는 한심해 보이는 기분이었어. 다음엔 이렇게 말해 줘 — 이 부분이 내 눈에는 이렇게 보여.'",
+        note: "'너는 늘'이 붙는 순간 상대는 내용이 아니라 자기 성격을 방어합니다. 오늘 일만, 한 문장으로 말하세요."
+      },
+      tci.HA >= 60 ? {
+        scene: "연락이 끊겼을 때",
+        bad: "'왜 전화 안 받아? 지금 어디야. 누구랑 있어.'",
+        good: "'연락이 없어서 걱정했어. 늦어질 때는 한 줄만 보내 줘. 그러면 나는 안 물어볼게.'",
+        note: "상대가 지킬 수 있는 약속을 붙여야 감시가 아니라 부탁이 됩니다."
+      } : (tci.CO >= 60 || tci.SD <= 50) ? {
+        scene: "혼자 다 하고 나서",
+        bad: "'나 없으면 너희 뭐 먹고 살래? 나는 이 집에서 종인가 봐.'",
+        good: "'나 오늘 지쳐. 저녁은 네가 챙겨 줘. 나는 한 시간 쉴게.'",
+        note: "부탁은 설명보다 짧아야 먹힙니다. 세 문장을 넘기면 변명으로 들립니다."
+      } : {
+        scene: "결정을 미룰 때",
+        bad: "'아무거나. 너 알아서 해.'",
+        good: "'나는 A가 좋아. 네가 B를 원하면 B로 하자. 대신 오늘 안에 정하자.'",
+        note: "미루기는 배려가 아닙니다. 선택지를 두 개로 줄여서 내는 것이 가장 빠릅니다."
+      },
+      {
+        scene: "화가 치밀었을 때",
+        bad: "'이혼하자. 당장 나가 살아.'",
+        good: "'나 지금 화가 많이 났어. 한 시간만 따로 있고 다시 얘기하자.'",
+        note: "진짜 갈라설 생각이 아니면 그 말은 욱하는 순간 입에 주먹을 집어넣으세요. 그 한마디는 상대 마음을 조금씩 지웁니다."
+      },
+      {
+        scene: "지난 일이 자꾸 따라올 때 (녹용 우려먹기)",
+        bad: "'작년에도 그랬잖아. 너는 맨날 그래.'",
+        good: "'오늘 일만 말할게. 어제 네가 그렇게 말했을 때 나는 서운했어.'",
+        note: "과거를 소환하면 대화는 재판이 됩니다. 재판에서는 아무도 이기지 못하고, 둘 다 지쳐서 잠자리에 듭니다."
+      },
+      (tci.CO >= 60 || tci.SD <= 45) ? {
+        scene: "도움을 청해야 할 때",
+        bad: "'괜찮아. 내가 다 할게.'",
+        good: "'오늘은 네가 아이 목욕시켜 줘. 나는 설거지할게.'",
+        note: "일을 나누는 건 관계를 가볍게 만드는 게 아니라 오래 가게 만드는 일입니다. 처음 두 번은 서툴러도 그냥 두세요."
+      } : null
+    ]
+  };
+  const scripts = SCRIPTS[k].filter(Boolean);
+
+  const boundary = say(k,
+    "경계선은 벽이 아니라 문입니다. 문장은 딱 한 줄이면 됩니다. '이번 주말엔 내가 하루 쉰다. 부모님 뵈러는 다음 주에 갈게.' 이유를 세 문장 설명하면 그건 협상이 되고, 협상은 대개 싸움이 됩니다. 짧게 말하고, 상대가 불편해 보여도 곧바로 주워 담지 마세요. 그 불편이 관계가 자라는 값입니다.",
+    "경계선은 벽이 아니라 문입니다. 문장은 딱 한 줄이면 됩니다. '이번 주말엔 내가 하루 쉰다. 대신 네가 아이를 봐 줘.' 이유를 세 문장 설명하면 그건 협상이 되고, 협상은 대개 싸움이 됩니다. 짧게 말하고, 상대가 불편해 보여도 곧바로 주워 담지 마세요. 그 불편이 관계가 자라는 값입니다.",
+    "경계선은 벽이 아니라 문입니다. 문장은 딱 한 줄이면 됩니다. '이번 명절은 우리끼리 보낸다. 자녀 집은 다음 주에 간다.' 이유를 세 문장 설명하면 그건 협상이 되고, 협상은 대개 싸움이 됩니다. 짧게 말하고, 상대가 불편해 보여도 곧바로 주워 담지 마세요.");
+
+  /* ④ 마음 온도와 오늘의 처방 */
+  const temp = { head: `지금 마음 온도를 재 보면, 요즘의 긴장은 100칸 중 ${stai.state}칸, 평소 체질의 긴장은 ${stai.trait}칸, 우울은 ${depression}칸입니다.` };
+  if (stai.state >= 70) {
+    temp.anx = "요즘 긴장이 꽤 높습니다. 잠이 얕고 작은 소리에도 놀라고, 사소한 일에 눈물이 납니다. 이건 성격이 아니라 몸이 켜 둔 경고등입니다. 위험하다는 뜻이 아니라, 지금 쉬어야 한다는 신호입니다.";
+  } else if (stai.state >= 50) {
+    temp.anx = "요즘 긴장이 올라와 있습니다. 큰일이 없는데도 어깨에 힘이 들어가고 잠들기 전 생각이 정리되지 않습니다. 일정을 조금 비우고 잠자는 시간부터 맞추면 한결 내려갑니다.";
+  } else if (stai.trait >= 65) {
+    temp.anx = "요즘은 비교적 차분한데, 평소 체질의 긴장이 높은 편입니다. 겉으로는 담담해 보여도 속으로는 실수를 오래 곱씹습니다. 준비를 잘하게 만드는 힘이지만, 걱정이 '준비'가 아니라 '반복'이 되면 힘을 빼앗습니다.";
+  } else {
+    temp.anx = "지금의 긴장과 평소의 긴장이 모두 안정 범위입니다. 스트레스가 있어도 회복이 빠른 편이니, 지금의 잠과 활동 리듬을 그대로 지키는 것이 가장 좋은 예방입니다.";
+  }
+  if (depression >= 65) {
+    temp.dep = `우울은 ${depression}칸으로, 관심이 필요한 구간입니다. 좋아하던 것도 맛이 없고 결정이 안 되고 사람이 부담스럽습니다. 이건 의지가 약해서가 아니라 기운이 빠진 상태입니다. 혼자 버티지 마세요.`;
+  } else if (depression >= 45) {
+    temp.dep = `우울은 ${depression}칸으로 경계선입니다. 아침에 유독 무겁고, 저녁이면 조금 풀리는 패턴이 흔합니다. 잠과 햇빛, 그리고 사람 한 명만 붙잡아도 선을 넘지 않고 돌아옵니다.`;
+  } else {
+    temp.dep = `우울은 ${depression}칸으로 안정권입니다. 다만 기운이 떨어지는 날은 누구에게나 있으니, 그날은 결정을 미루고 밥과 잠부터 챙기세요.`;
+  }
+
+  let rx;
+  if (sub.som >= 60 || sub.som >= sub.emo) {
+    rx = say(k,
+      "오늘 밤, 잠들기 4시간 전부터 커피·에너지드링크를 끊고 평소 자던 시간에 불을 끄세요. 잠이 돌아오면 감정의 절반이 같이 돌아옵니다.",
+      "오늘 밤, 잠들기 4시간 전부터 커피·홍차·콜라를 끊고 평소 자던 시간에 불을 끄세요. 잠이 돌아오면 감정의 절반이 같이 돌아옵니다.",
+      "오늘 밤, 잠들기 4시간 전부터 커피·녹차를 끊고 평소 자던 시간에 불을 끄세요. 약과 잠이 돌아오면 감정의 절반이 같이 돌아옵니다.");
+  } else if (stai.state >= 65) {
+    rx = "하루 두 번, 4초 들이쉬고 6초 내쉬기를 3분만 하세요. 화가 나거나 전화가 무서울 때 그 자리에서 바로요. 몸이 먼저 가라앉아야 말이 부드러워집니다.";
+  } else if (depression >= 60) {
+    rx = say(k,
+      "오늘 오후 햇빛 아래 15분 걷고, 오늘 안에 한 사람에게 '나 요즘 좀 힘들어' 한 문장을 보내세요. 설명은 필요 없습니다.",
+      "오늘 오후 햇빛 아래 15분 걷고, 오늘 안에 한 사람에게 '나 요즘 좀 힘들어' 한 문장을 보내세요. 설명은 필요 없습니다.",
+      "오늘 오후 햇빛 아래 15분 걷고, 오늘 안에 자녀나 친구에게 '나 요즘 좀 힘들어' 한 문장을 보내세요. 설명은 필요 없습니다.");
+  } else {
+    rx = say(k,
+      "이번 주에 나만의 두 시간을 달력에 먼저 적으세요. 약속보다 먼저요. 미루면 그 두 시간은 반드시 사라집니다.",
+      "이번 주에 나만의 두 시간을 달력에 먼저 적으세요. 가족 일정보다 먼저요. 미루면 그 두 시간은 반드시 사라집니다.",
+      "이번 주에 나만의 두 시간을 달력에 먼저 적으세요. 병원 일정보다 먼저요. 미루면 그 두 시간은 반드시 사라집니다.");
+  }
+
+  const closing = "이 네 칸에서 하나만 골라 오늘 해 보세요. 2주 넘게 잠·식욕·기분의 변화가 이어지거나 '사라지고 싶다'는 생각이 스치면, 자살예방상담전화 109(24시간)나 정신건강상담 1577-0199로 바로 연락하세요. 무료입니다.";
+
+  const loveLine = `마음이 열리는 통로는 사람마다 다릅니다. 당신은 '${love[0].name}'(${love[0].val}%)에서 사랑을 가장 크게 느끼고, '${love[1].name}'(${love[1].val}%)${josa(love[1].name, "이", "가")} 그 뒤를 잇습니다. ${loveHighFor(k, love[0].key)} 그래서 ${partnerWord}${josa(partnerWord, "이", "가")} 아무리 일을 많이 해 줘도 '${love[0].name}'${josa(love[0].name, "이", "가")} 빠지면 마음이 비어 있습니다. 이건 요구가 아니라 사용법이니, 오늘 ${partnerWord}에게 이렇게 말해 두세요. "나한테는 ${love[0].name}${josa(love[0].name, "이", "가")} 제일 커. 그거 하나만 해 줘도 나는 다 풀려."`;
+
+  return {
+    quote: quote,
+    loop: loop,
+    why: why,
+    whyScore: whyScore,
+    naked: pool,
+    scripts: scripts,
+    boundary: boundary,
+    temp: temp,
+    rx: rx,
+    loveLine: loveLine,
+    closing: closing
+  };
+}
+
+function basicGuideText(scores, ageGroup) {
+  const g = buildBasicGuide(scores, ageGroup);
+  const parts = [g.quote, g.loop.title].concat(g.loop.body, [g.why, g.whyScore]);
+  g.naked.forEach((n) => parts.push(n.title + " " + n.text));
+  g.scripts.forEach((s) => parts.push(s.scene + " " + s.bad + " " + s.good + " " + (s.note || "")));
+  parts.push(g.boundary, g.temp.head, g.temp.anx, g.temp.dep, g.rx, g.loveLine, g.closing);
+  return parts.join("\n");
+}
+
+/* ---------- DOM 도우미 ---------- */
+function el(tag, attrs = {}, children = []) {
+  const node = document.createElement(tag);
+  Object.entries(attrs).forEach(([k, v]) => {
+    if (k === "class") node.className = v;
+    else if (k === "text") node.textContent = v;
+    else if (k.startsWith("on") && typeof v === "function") node.addEventListener(k.slice(2).toLowerCase(), v);
+    else if (v !== undefined && v !== null) node.setAttribute(k, v);
+  });
+  children.forEach((c) => {
+    if (typeof c === "string") node.appendChild(document.createTextNode(c));
+    else if (c) node.appendChild(c);
+  });
+  return node;
+}
+
+function copyText(text) {
+  return new Promise((resolve) => {
+    try {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "readonly");
+      ta.style.position = "fixed";
+      ta.style.top = "0";
+      ta.style.left = "-9999px";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      ta.setSelectionRange(0, text.length);
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      ta.remove();
+      resolve(!!ok);
+    } catch (e) {
+      resolve(false);
+    }
+  });
+}
+
+function saveTextFile(filename, text) {
+  const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.download = filename;
+  link.href = url;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 4000);
+}
+
+function disclaimerEl() {
+  return el("p", {
+    class: "disclaimer",
+    text: "이 검사는 금동이마음톡톡센터가 '이호선 상담소' 스타일의 가족·관계 점검을 모티브로 제작한 1차 셀프테스트이며, 의료·법률·전문 상담을 대체하지 않습니다."
+  });
+}
+
+/* ---------- 결과지 본문 ---------- */
+function renderReport(item, isAdminView, afterSummary) {
+  const scores = item.scores;
+  const { tci, mbti, mbtiAxes, stai, depression } = scores;
+  const depSub = scores.depSub || { emo: depression, cog: depression, som: depression, an: depression };
+  const insights = buildCounselingInsights(scores, item.age_group);
+  const box = el("div");
+
+  box.appendChild(el("div", { class: "card" }, [
+    el("div", { class: "divider-gold" }),
+    el("div", { class: "mbti-badge", text: mbti }),
+    el("h2", { class: "card-title", text: `${item.nickname}님 (${displayAge(item.age_group)}) 1차 결과지` }),
+    el("p", { class: "sub", text: `응답 일관성(신뢰도) ${scores.consistency ?? 85}% · 총 100문항 · 가족·관계 프리심리테스트` }),
+    el("div", { class: "one-line" }, [
+      el("span", { text: "이호선 상담소장 스타일 한 줄" }),
+      document.createTextNode(`“${insights.oneLine}”`)
+    ])
+  ]));
+
+  if (afterSummary) box.appendChild(afterSummary);
+
+  if (item.report_text && item.report_text.trim()) {
+    const rcard = el("div", { class: "card report-card" }, [
+      el("h3", { class: "card-title", text: "📜 종합 처방 리포트" }),
+      el("p", { class: "sub", text: `금동이마음톡톡센터에서 ${item.nickname}님의 결과를 바탕으로 정리한 종합 처방 리포트입니다 (${item.report_text.length.toLocaleString()}자).` }),
+      el("div", { class: "report-body", text: item.report_text })
+    ]);
+    const row = el("div", { class: "btn-row", style: "margin-top:12px;" }, [
+      el("button", {
+        class: "btn btn-ghost btn-sm",
+        text: "📋 리포트 복사",
+        onClick: async (e) => {
+          const ok = await copyText(item.report_text);
+          e.target.textContent = ok ? "✅ 복사했어요" : "본문을 길게 눌러 복사해 주세요";
+          setTimeout(() => { e.target.textContent = "📋 리포트 복사"; }, 2400);
+        }
+      }),
+      el("button", {
+        class: "btn btn-ghost btn-sm",
+        text: "💾 .txt 저장",
+        onClick: () => saveTextFile(`이호선상담소_pretest_${item.nickname}_종합리포트.txt`, item.report_text)
+      })
+    ]);
+    rcard.appendChild(row);
+    box.appendChild(rcard);
+  }
+
+  /* 챕터 카드 이미지 */
+  const chapters = [
+    { key: "tci", label: "Ch.1 기질·성격" },
+    { key: "mbti", label: "Ch.2 대화 코드" },
+    { key: "love", label: "Ch.3 사랑의 언어" },
+    { key: "clinical", label: "Ch.4 불안·우울" }
+  ];
+  let activeCh = chapters[0].key;
+  const chTabs = el("div", { class: "chip-row", style: "margin-bottom:12px;" });
+  const chImg = el("img", { style: "width:100%;border-radius:16px;border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,0.06);display:block;" });
+  const refreshChapter = () => {
+    Array.from(chTabs.children).forEach((btn, idx) => {
+      btn.className = `chip ${chapters[idx].key === activeCh ? "active" : ""}`;
+    });
+    chImg.src = drawChapterCard(activeCh, item, insights);
+  };
+  chapters.forEach((ch) => {
+    chTabs.appendChild(el("button", {
+      class: `chip ${ch.key === activeCh ? "active" : ""}`,
+      text: ch.label,
+      onClick: () => { activeCh = ch.key; refreshChapter(); }
+    }));
+  });
+  chImg.src = drawChapterCard(activeCh, item, insights);
+
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "🖼️ 카드형 결과지 (이미지 저장)" }),
+    el("p", { class: "sub", text: "챕터 버튼을 누르면 해석이 담긴 카드 이미지로 바뀝니다. 길게 눌러 저장하거나 아래 버튼을 쓰세요." }),
+    chTabs,
+    chImg,
+    el("button", {
+      class: "btn btn-primary",
+      style: "margin-top:12px;",
+      text: "📥 이 챕터 카드 이미지 저장하기",
+      onClick: () => {
+        const link = document.createElement("a");
+        link.download = `이호선상담소_pretest_${item.nickname}_${activeCh}.png`;
+        link.href = drawChapterCard(activeCh, item, insights);
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+      }
+    })
+  ]));
+
+  /* 기질·성격 */
+  const tciGrid = el("div", { class: "metric-grid two" });
+  [
+    ["새것에 끌리는 힘 (NS)", tci.NS, "새 경험·호기심·변화 시도"],
+    ["걱정하고 조심하는 마음 (HA)", tci.HA, "미리 걱정·확인·안전 추구"],
+    ["사람 마음 읽는 힘 (RD)", tci.RD, "공감·눈치·관계 지향"],
+    ["끝까지 붙잡는 힘 (PS)", tci.PS, "끈기·책임·완벽주의"],
+    ["내 삶을 내가 끄는 힘 (SD·성격)", tci.SD, "자기 주도·조절·책임"],
+    ["함께 어울리는 힘 (CO·성격)", tci.CO, "배려·수용·협동"]
+  ].forEach(([name, val, desc]) => {
+    tciGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: name }),
+        el("span", { class: "metric-score", text: `${val}% (${bandLabel(val)})` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill", style: `width:${val}%` })]),
+      el("p", { class: "metric-desc", text: desc })
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "1. 기질·성격 지표" }),
+    el("p", { class: "sub", text: "타고난 기질 4가지(NS·HA·RD·PS)와 성숙도를 보는 성격 2가지(SD·CO)입니다." }),
+    tciGrid
+  ]));
+
+  /* MBTI */
+  const mbtiGrid = el("div", { class: "metric-grid two" });
+  [
+    ["외향(E) vs 내향(I)", mbtiAxes.E, mbti[0]],
+    ["직관(N) vs 감각(S)", mbtiAxes.N, mbti[1]],
+    ["사고(T) vs 감정(F)", mbtiAxes.T, mbti[2]],
+    ["판단(J) vs 인식(P)", mbtiAxes.J, mbti[3]]
+  ].forEach(([label, val, letter]) => {
+    mbtiGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: label }),
+        el("span", { class: "metric-score", text: `${letter} (${val}%)` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill warm", style: `width:${val}%` })])
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "2. MBTI 4지표 — 부부·가족 대화 코드" }),
+    mbtiGrid
+  ]));
+
+  /* 사랑의 언어 */
+  const llList = [
+    ["💬 인정하는 말", scores.loveLang.word, "칭찬·격려·진심 어린 말"],
+    ["🕰️ 함께하는 시간", scores.loveLang.time, "온전한 집중·대화·같이 보내는 시간"],
+    ["🎁 선물", scores.loveLang.gift, "기억하고 챙겨 주는 마음의 증표"],
+    ["🤝 도움의 손길", scores.loveLang.act, "실질적인 배려·일 거들어 주기"],
+    ["🫂 스킨십", scores.loveLang.touch, "토닥임·손잡기·따뜻한 접촉"]
+  ].sort((a, b) => b[1] - a[1]);
+  const llGrid = el("div", { class: "metric-grid two" });
+  llList.forEach(([label, val, desc], idx) => {
+    llGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: idx === 0 ? `${label} (1순위)` : idx === 1 ? `${label} (2순위)` : label }),
+        el("span", { class: "metric-score", text: `${val}%` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill warm", style: `width:${val}%` })]),
+      el("p", { class: "metric-desc", text: desc })
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "3. 5가지 사랑의 언어" }),
+    el("p", { class: "sub", text: `가장 잘 통하는 1순위는 '${llList[0][0].slice(3)}', 2순위는 '${llList[1][0].slice(3)}'입니다.` }),
+    llGrid
+  ]));
+
+  /* 불안·우울 */
+  const clinicalGrid = el("div", { class: "metric-grid" });
+  [
+    ["STAI 상태불안 (요즘의 온도)", stai.state, "bar-fill indigo", "현재 시점의 일시적 긴장·몸의 각성"],
+    ["STAI 특성불안 (평소의 체질)", stai.trait, "bar-fill indigo", "타고나거나 누적된 예민함·걱정 성향"],
+    ["우울척도 종합", depression, "bar-fill amber", "정서·인지·신체화·무쾌감 4개 요인 통합"]
+  ].forEach(([label, val, cls, desc]) => {
+    clinicalGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: label }),
+        el("span", { class: "metric-score", text: `${val}% · ${clinicalBand(val)}` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: cls, style: `width:${val}%` })]),
+      el("p", { class: "metric-desc", text: desc })
+    ]));
+  });
+  const subGrid = el("div", { class: "metric-grid two", style: "margin-top:12px;" });
+  [
+    ["정서적 우울·공허", depSub.emo],
+    ["인지적 자책·결정곤란", depSub.cog],
+    ["신체화·수면·피로", depSub.som],
+    ["무쾌감·흥미 저하", depSub.an]
+  ].forEach(([label, val]) => {
+    subGrid.appendChild(el("div", { class: "metric-box" }, [
+      el("div", { class: "metric-head" }, [
+        el("span", { text: label }),
+        el("span", { class: "metric-score", text: `${val}% (${bandLabel(val)})` })
+      ]),
+      el("div", { class: "bar-track" }, [el("div", { class: "bar-fill amber", style: `width:${val}%` })])
+    ]));
+  });
+  box.appendChild(el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "4. 불안·우울 심층 프로파일" }),
+    el("p", { class: "sub", text: "이 검사는 선별용이며 진단이 아닙니다. 높게 나온 영역은 생활 점검과 상담의 참고 자료로 쓰세요." }),
+    clinicalGrid,
+    el("p", { class: "sub", style: "margin-top:14px;margin-bottom:6px;font-weight:700;", text: "우울 4대 하위 요인" }),
+    subGrid
+  ]));
+
+  /* 해석 — 참여자 기본 결과 가이드 */
+  const g = insights.guide;
+  const gCard = el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "5. 지표 기반 해석 & 소통 가이드" }),
+    el("p", { class: "sub", text: "100문항을 푼 보람이 있도록, 점수표 대신 우리 집에서 실제로 벌어지는 장면으로 풀었습니다. ①~④ 중 지금 내 이야기 같은 곳부터 읽어 보세요." })
+  ]);
+
+  const block1 = el("div", { class: "guide-block" }, [
+    el("h4", { text: "① 소장님 한 줄 + 집에서 반복되는 장면" }),
+    el("div", { class: "guide-quote", text: `“${g.quote}”` }),
+    el("p", { style: "font-weight:800;", text: g.loop.title })
+  ]);
+  g.loop.body.forEach((t) => block1.appendChild(el("p", { text: t })));
+  block1.appendChild(el("p", { text: g.why }));
+  block1.appendChild(el("p", { text: g.whyScore }));
+  gCard.appendChild(block1);
+
+  const block2 = el("div", { class: "guide-block" }, [
+    el("h4", { text: "② 내 기질·성격의 민낯 — 집에서 실제로 하는 행동" }),
+    el("p", { text: "아래는 점수가 아니라, 오늘 저녁 우리 집에서 실제로 벌어질 수 있는 장면들입니다. 세 개 이상 '내 이야기'라면 그게 지금 손볼 자리입니다." })
+  ]);
+  const nakedList = el("ul", { class: "naked-list" });
+  g.naked.forEach((n) => {
+    const li = el("li");
+    li.appendChild(el("b", { text: n.title }));
+    li.appendChild(document.createTextNode(" " + n.text));
+    nakedList.appendChild(li);
+  });
+  block2.appendChild(nakedList);
+  gCard.appendChild(block2);
+
+  const block3 = el("div", { class: "guide-block" }, [
+    el("h4", { text: "③ 당장 바꿀 말투와 경계선" })
+  ]);
+  g.scripts.forEach((s) => {
+    block3.appendChild(el("p", { style: "font-weight:800;margin-bottom:2px;", text: s.scene }));
+    const say = el("div", { class: "say" });
+    say.appendChild(el("div", { class: "say-row say-bad" }, [
+      el("span", { class: "say-tag", text: "이렇게 말하면 싸움이 커집니다" }),
+      document.createTextNode(s.bad)
+    ]));
+    say.appendChild(el("div", { class: "say-row say-good" }, [
+      el("span", { class: "say-tag", text: "이렇게 바꿔 말하세요" }),
+      document.createTextNode(s.good)
+    ]));
+    block3.appendChild(say);
+    if (s.note) block3.appendChild(el("p", { text: s.note }));
+  });
+  block3.appendChild(el("p", { text: g.boundary }));
+  gCard.appendChild(block3);
+
+  const block4 = el("div", { class: "guide-block" }, [
+    el("h4", { text: "④ 요즘 내 마음 온도와 오늘부터 할 1가지" }),
+    el("p", { text: g.temp.head }),
+    el("p", { text: g.temp.anx }),
+    el("p", { text: g.temp.dep }),
+    el("p", { text: g.loveLine }),
+    el("div", { class: "rx-box" }, [
+      el("b", { text: "오늘부터 딱 하나 — " }),
+      document.createTextNode(g.rx)
+    ]),
+    el("p", { text: g.closing })
+  ]);
+  gCard.appendChild(block4);
+  box.appendChild(gCard);
+
+  if (!isAdminView) box.appendChild(disclaimerEl());
+  return box;
+}
+
+/* 종합판 결과 코드 카드 — 참여자 화면과 owner 검사 완료 화면이 같이 쓴다 */
+function renderResultCodeCard(item, opts) {
+  const options = opts || {};
+  const code = item.result_code || "";
+  const isBottom = options.variant === "bottom";
+  const card = el("div", { class: `card ${isBottom ? "" : "code-hero"}` }, [
+    el("div", { class: "divider-gold" }),
+    el("h3", { class: "card-title", text: "🎫 내 종합판 결과 코드 (금동이마음톡톡센터 전달용)" }),
+    el("p", {
+      class: "sub",
+      text: isBottom
+        ? `위 코드를 카톡으로 금동이마음톡톡센터에 보내면, ${say(trackKey(item.age_group), "관계 경계", "가족 경계", "가족 경계")}·말투·4주 실천까지 담은 5,500자 분량의 '이호선 상담소장 스타일 종합 처방 리포트'를 받아 볼 수 있어요.`
+        : "이 코드 하나에 100문항 응답이 그대로 담겨 있습니다. 복사해서 금동이마음톡톡센터로 보내 주세요."
+    }),
+    el("div", { class: "code-box", text: code })
+  ]);
+  const row = el("div", { class: "btn-row" });
+  row.appendChild(el("button", {
+    class: "btn btn-warm btn-sm",
+    text: "📋 종합판 결과 코드 복사",
+    onClick: async (e) => {
+      const ok = await copyText(code);
+      e.target.textContent = ok ? "✅ 복사했어요 — 카톡에 붙여넣기" : "코드를 길게 눌러 복사해 주세요";
+      setTimeout(() => { e.target.textContent = "📋 종합판 결과 코드 복사"; }, 2600);
+    }
+  }));
+  row.appendChild(el("button", {
+    class: "btn btn-ghost btn-sm",
+    text: "💾 코드 .txt 저장",
+    onClick: () => saveTextFile(`이호선상담소_결과코드_${item.nickname}.txt`, code)
+  }));
+  if (isBottom) {
+    row.appendChild(el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "🔄 처음부터 다시 검사",
+      onClick: () => {
+        state.mySubmission = null;
+        state.testStep = "intro";
+        state.qIdx = 0;
+        state.answers = Array(QUESTIONS.length).fill(null);
+        render();
+      }
+    }));
+  }
+  card.appendChild(row);
+  card.appendChild(el("p", {
+    class: "notice",
+    text: isBottom
+      ? "복사가 안 되는 화면이라면 코드를 길게 눌러 전체 선택 후 복사해 주세요. 코드는 이 화면 맨 위에도 있습니다."
+      : "복사 버튼이 동작하지 않는 화면이라면, 위 코드를 길게 눌러 선택한 뒤 복사해 주세요."
+  }));
+  return card;
+}
+
+/* 결과 화면 — 참여자와 owner가 같은 화면을 본다 (코드는 위·아래 두 번) */
+function renderResultScreen(item, opts) {
+  const options = opts || {};
+  const wrap = el("div");
+  if (options.banner) {
+    wrap.appendChild(el("div", { class: "card" }, [
+      el("div", { class: "divider-gold" }),
+      el("h2", { class: "card-title", text: "🎉 100문항 검사를 마쳤습니다" }),
+      el("p", { class: "sub", text: "결과지는 지금 이 자리에서 바로 보실 수 있습니다. 종합판 결과 코드는 이 화면 맨 위와 맨 아래 두 곳에 놓았으니, 스크롤을 끝까지 내리지 않아도 복사할 수 있어요." })
+    ]));
+  }
+  wrap.appendChild(renderReport(item, !!options.isAdminView, renderResultCodeCard(item, { variant: "top" })));
+  wrap.appendChild(renderResultCodeCard(item, { variant: "bottom" }));
+  return wrap;
+}
+
+/* 참여자용: 결과지 + 종합판 결과 코드 */
+function renderMemberResult(item) {
+  return renderResultScreen(item, { isAdminView: false });
+}
+
+/* ---------- 캔버스 카드 ---------- */
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+  let cur = "";
+  let cy = y;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === "\n") {
+      ctx.fillText(cur, x, cy);
+      cur = "";
+      cy += lineHeight;
+      continue;
+    }
+    const test = cur + ch;
+    if (ctx.measureText(test).width > maxWidth && cur.length > 0) {
+      ctx.fillText(cur, x, cy);
+      cur = ch;
+      cy += lineHeight;
+    } else {
+      cur = test;
+    }
+  }
+  if (cur.trim()) {
+    ctx.fillText(cur, x, cy);
+    cy += lineHeight;
+  }
+  return cy;
+}
+
+function ensureRoundRect(ctx) {
+  if (typeof ctx.roundRect === "function") return;
+  ctx.roundRect = function (x, y, w, h, r) {
+    const rr = Math.min(r || 0, w / 2, h / 2);
+    this.moveTo(x + rr, y);
+    this.arcTo(x + w, y, x + w, y + h, rr);
+    this.arcTo(x + w, y + h, x, y + h, rr);
+    this.arcTo(x, y + h, x, y, rr);
+    this.arcTo(x, y, x + w, y, rr);
+    this.closePath();
+  };
+}
+
+function drawChapterCard(chapterKey, item, insights) {
+  const canvas = document.createElement("canvas");
+  canvas.width = 900;
+  canvas.height = 1260;
+  const ctx = canvas.getContext("2d");
+  ensureRoundRect(ctx);
+
+  const theme = {
+    tci: { accent: "#9E3B2B", soft: "#F8E2D8", title: "Chapter 1 · 기질·성격 프로파일" },
+    mbti: { accent: "#A66B1E", soft: "#F9EDD2", title: "Chapter 2 · 부부·가족 대화 코드" },
+    love: { accent: "#8E3A55", soft: "#F7E3EA", title: "Chapter 3 · 5가지 사랑의 언어" },
+    clinical: { accent: "#5B4370", soft: "#EFE6F3", title: "Chapter 4 · 불안 & 우울 소견" }
+  }[chapterKey] || { accent: "#9E3B2B", soft: "#F8E2D8", title: BRAND };
+
+  ctx.fillStyle = "#FBF3E7";
+  ctx.fillRect(0, 0, 900, 1260);
+
+  ctx.fillStyle = "#FFFCF6";
+  ctx.strokeStyle = "#E7D5BF";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.roundRect(36, 36, 828, 1188, 32);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = theme.soft;
+  ctx.beginPath();
+  ctx.roundRect(76, 76, 530, 44, 22);
+  ctx.fill();
+  ctx.fillStyle = theme.accent;
+  ctx.font = "bold 21px sans-serif";
+  ctx.fillText(theme.title, 98, 106);
+
+  ctx.fillStyle = "#7C6553";
+  ctx.font = "19px sans-serif";
+  ctx.fillText("금동이마음톡톡센터", 620, 105);
+
+  ctx.fillStyle = "#2A1810";
+  ctx.font = "bold 40px sans-serif";
+  ctx.fillText(`${item.nickname}님 (${displayAge(item.age_group)})`, 76, 176);
+
+  const drawBarList = (rows, startY, barColor) => {
+    let y = startY;
+    rows.forEach(([label, val, sub]) => {
+      ctx.fillStyle = "#2A1810";
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(label, 76, y);
+      ctx.fillStyle = barColor;
+      ctx.font = "bold 24px sans-serif";
+      ctx.fillText(`${val}%`, 755, y);
+
+      ctx.fillStyle = "#F1E4D2";
+      ctx.beginPath();
+      ctx.roundRect(76, y + 14, 748, 16, 8);
+      ctx.fill();
+
+      ctx.fillStyle = barColor;
+      ctx.beginPath();
+      ctx.roundRect(76, y + 14, Math.max(20, (748 * val) / 100), 16, 8);
+      ctx.fill();
+
+      if (sub) {
+        ctx.fillStyle = "#7C6553";
+        ctx.font = "19px sans-serif";
+        ctx.fillText(sub, 76, y + 54);
+        y += 86;
+      } else {
+        y += 64;
+      }
+    });
+    return y;
+  };
+
+  let boxTop = 760;
+  let boxTitle = "✨ 상세 해석";
+  let bodyLines = [];
+
+  if (chapterKey === "tci") {
+    const t = item.scores.tci;
+    const endY = drawBarList([
+      ["새것에 끌리는 힘 (NS)", t.NS, `새 경험·변화 시도 (${bandLabel(t.NS)})`],
+      ["걱정하고 조심하는 마음 (HA)", t.HA, `미리 걱정·확인 (${bandLabel(t.HA)})`],
+      ["사람 마음 읽는 힘 (RD)", t.RD, `공감·눈치 (${bandLabel(t.RD)})`],
+      ["끝까지 붙잡는 힘 (PS)", t.PS, `끈기·책임 (${bandLabel(t.PS)})`],
+      ["내 삶을 내가 끄는 힘 (SD)", t.SD, `자기 주도·조절 (${bandLabel(t.SD)})`],
+      ["함께 어울리는 힘 (CO)", t.CO, `배려·수용 (${bandLabel(t.CO)})`]
+    ], 240, theme.accent);
+    boxTop = endY + 8;
+    boxTitle = "🔍 기질·성격 심층 해석";
+    bodyLines = insights.lines;
+  } else if (chapterKey === "mbti") {
+    const m = item.scores.mbti;
+    const ax = item.scores.mbtiAxes;
+    ctx.fillStyle = theme.soft;
+    ctx.beginPath();
+    ctx.roundRect(76, 215, 220, 82, 20);
+    ctx.fill();
+    ctx.fillStyle = theme.accent;
+    ctx.font = "bold 46px sans-serif";
+    ctx.fillText(m, 128, 272);
+
+    ctx.fillStyle = "#7C6553";
+    ctx.font = "21px sans-serif";
+    ctx.fillText(`${MBTI_NICK[m] || "고유한 성향"}`, 320, 265);
+
+    const endY = drawBarList([
+      ["외향(E) vs 내향(I)", ax.E, `${m[0]} 우세 · 에너지 충전 방향`],
+      ["직관(N) vs 감각(S)", ax.N, `${m[1]} 우세 · 정보를 받는 방식`],
+      ["사고(T) vs 감정(F)", ax.T, `${m[2]} 우세 · 판단과 대화 코드`],
+      ["판단(J) vs 인식(P)", ax.J, `${m[3]} 우세 · 일상의 계획성`]
+    ], 350, theme.accent);
+    boxTop = endY + 22;
+    boxTitle = "💬 가족에게 말 거는 법";
+    bodyLines = [insights.commTip];
+  } else if (chapterKey === "love") {
+    const ll = item.scores.loveLang || { word: 50, time: 50, gift: 50, act: 50, touch: 50 };
+    const sorted = [
+      ["💬 인정하는 말", ll.word, "구체적인 칭찬·격려·따뜻한 말"],
+      ["🕰️ 함께하는 시간", ll.time, "온전한 집중·대화·나란히 있는 시간"],
+      ["🎁 선물", ll.gift, "취향을 기억한 마음의 증표"],
+      ["🤝 도움의 손길", ll.act, "실질적인 배려·일 거들어 주기"],
+      ["🫂 스킨십", ll.touch, "토닥임·손잡기·따뜻한 접촉"]
+    ].sort((a, b) => b[1] - a[1]);
+    sorted[0][0] += " ★1순위";
+    sorted[1][0] += " ★2순위";
+
+    const endY = drawBarList(sorted, 240, theme.accent);
+    boxTop = endY + 16;
+    boxTitle = `💗 제1 사랑의 언어: ${sorted[0][0].replace(" ★1순위", "")}`;
+    bodyLines = [
+      `가장 크게 마음을 여는 통로는 '${sorted[0][0].replace(" ★1순위", "")}'(${sorted[0][1]}%)이고, 다음은 '${sorted[1][0].replace(" ★2순위", "")}'(${sorted[1][1]}%)입니다.`,
+      insights.commTip
+    ];
+  } else {
+    const st = item.scores.stai;
+    const dp = item.scores.depression;
+    const sub = item.scores.depSub || { emo: dp, cog: dp, som: dp, an: dp };
+    const endY = drawBarList([
+      ["STAI 상태불안", st.state, `요즘의 온도 (${clinicalBand(st.state)})`],
+      ["STAI 특성불안", st.trait, `평소의 체질 (${clinicalBand(st.trait)})`],
+      ["우울척도 종합", dp, `정서·인지·신체화·무쾌감 (${clinicalBand(dp)})`],
+      ["정서적 우울", sub.emo, `공허감·가라앉음 (${bandLabel(sub.emo)})`],
+      ["인지적 자책", sub.cog, `자기비난·결정곤란 (${bandLabel(sub.cog)})`],
+      ["신체화·무쾌감", Math.round((sub.som + sub.an) / 2), `수면·피로·흥미 저하 (${bandLabel(Math.round((sub.som + sub.an) / 2))})`]
+    ], 240, theme.accent);
+    boxTop = endY + 12;
+    boxTitle = "🩺 불안·우울 소견";
+    bodyLines = [insights.mentalTip];
+  }
+
+  const boxHeight = Math.max(240, 1184 - boxTop);
+  ctx.fillStyle = "#F6ECDC";
+  ctx.beginPath();
+  ctx.roundRect(76, boxTop, 748, boxHeight, 22);
+  ctx.fill();
+
+  ctx.fillStyle = theme.accent;
+  ctx.font = "bold 25px sans-serif";
+  ctx.fillText(boxTitle, 106, boxTop + 48);
+
+  ctx.fillStyle = "#2A1810";
+  ctx.font = "22px sans-serif";
+  let ty = boxTop + 92;
+  bodyLines.forEach((line) => {
+    if (ty < 1165) {
+      ty = wrapCanvasText(ctx, "• " + line, 106, ty, 688, 32) + 10;
+    }
+  });
+
+  return canvas.toDataURL("image/png");
+}
+
+/* ---------- 검사 진행 ---------- */
+function renderTestFlow() {
+  const wrap = el("div");
+  if (state.testStep === "intro") {
+    const nameInput = el("input", { type: "text", placeholder: "예: 수지언니, 파란고래 (나만의 닉네임)" });
+    nameInput.value = state.nickname;
+    nameInput.addEventListener("input", (e) => { state.nickname = e.target.value; });
+
+    const ages = TRACK_LABELS;
+    const ageRow = el("div", { class: "chip-row" });
+    ages.forEach((a) => {
+      ageRow.appendChild(el("button", {
+        class: `chip ${state.ageGroup === a ? "active" : ""}`,
+        text: a,
+        onClick: () => { state.ageGroup = a; render(); }
+      }));
+    });
+
+    wrap.appendChild(el("div", { class: "card" }, [
+      el("div", { class: "divider-gold" }),
+      el("h2", { class: "card-title", text: "상담실 문 앞까지 오기 전에" }),
+      el("p", { class: "sub", text: "지금 나와 가족의 상태가 궁금한 분들을 위한 1차 셀프테스트입니다. 총 100문항, 약 9~10분. 정답은 없습니다. 연령대를 고르면 100문항과 결과 해설이 그 생애주기의 실제 고민으로 바뀝니다. 최근 두 달을 떠올리며 솔직하게 골라 주세요. 완료하면 결과지를 바로 볼 수 있어요." }),
+      el("div", { class: "field" }, [
+        el("label", { text: "닉네임" }),
+        nameInput,
+        el("p", { class: "sub", style: "margin-top:6px;font-size:12px;", text: "개인정보가 필요하지 않아요. 본인만의 닉네임으로 검사하는 걸 추천해요." }),
+      ]),
+      el("div", { class: "field" }, [el("label", { text: "연령대 (문항·해설이 여기에 맞춰 바뀝니다)" }), ageRow]),
+      el("button", {
+        class: "btn btn-primary",
+        text: "검사 시작하기 →",
+        onClick: () => {
+          if (!state.nickname.trim()) state.nickname = "응답자";
+          state.testStep = "quiz";
+          state.qIdx = 0;
+          render();
+        }
+      }),
+      el("p", { class: "notice", text: "이 테스트는 가족·관계 점검을 위한 1차 셀프테스트이며, 의료·법률·전문 상담을 대체하지 않습니다." })
+    ]));
+    return wrap;
+  }
+
+  if (state.testStep === "quiz") {
+    const q = QUESTIONS[state.qIdx];
+    const pctv = Math.round(((state.qIdx + 1) / QUESTIONS.length) * 100);
+    const card = el("div", { class: "card" }, [
+      el("div", { class: "progress-wrap" }, [
+        el("div", { class: "progress-meta" }, [
+          el("span", { text: `${state.qIdx + 1} / ${QUESTIONS.length}` }),
+          el("span", { text: `${pctv}%` })
+        ]),
+        el("div", { class: "progress-bar" }, [el("div", { class: "progress-fill", style: `width:${pctv}%` })])
+      ]),
+      el("span", { class: "q-tag", text: `문항 ${state.qIdx + 1}` }),
+      el("h3", { class: "q-text", text: qText(q, state.ageGroup) })
+    ]);
+
+    const opts = el("div", { class: "likert" });
+    LIKERT_LABELS.forEach((opt) => {
+      const selected = state.answers[state.qIdx] === opt.v;
+      opts.appendChild(el("button", {
+        class: `likert-btn ${selected ? "selected" : ""}`,
+        onClick: () => {
+          state.answers[state.qIdx] = opt.v;
+          if (state.qIdx < QUESTIONS.length - 1) {
+            state.qIdx += 1;
+            window.scrollTo(0, 0);
+            render();
+          } else {
+            submitQuiz();
+          }
+        }
+      }, [el("span", { text: opt.label }), el("span", { class: "likert-num", text: String(opt.v) })]));
+    });
+    card.appendChild(opts);
+
+    const navRow = el("div", { class: "btn-row" });
+    if (state.qIdx > 0) {
+      navRow.appendChild(el("button", {
+        class: "btn btn-ghost btn-sm",
+        text: "← 이전 문항",
+        onClick: () => { state.qIdx -= 1; render(); }
+      }));
+    }
+    card.appendChild(navRow);
+    wrap.appendChild(card);
+    return wrap;
+  }
+
+  if (state.testStep === "done") {
+    const sub = state.mySubmission;
+    if (!sub) return wrap;
+    wrap.appendChild(renderResultScreen(sub, { banner: true, isAdminView: isAdmin() }));
+    if (isAdmin()) {
+      wrap.appendChild(el("div", { class: "card" }, [
+        el("p", { class: "sub", style: "margin:0 0 10px;", text: "이 검사 결과로 5,500~6,000자 종합 처방 리포트를 만들려면 [내 화면(어드민)]으로 가세요. 참여자에게 보낼 때도 그 화면을 씁니다." }),
+        el("button", {
+          class: "btn btn-primary",
+          text: "📝 내 화면(어드민)에서 종합 처방 리포트 만들기 →",
+          onClick: () => { state.view = "admin"; window.scrollTo(0, 0); render(); }
+        })
+      ]));
+    }
+    return wrap;
+  }
+  return wrap;
+}
+
+function submitQuiz() {
+  const scores = computeScores(state.answers);
+  const resultCode = encodeResultCode(state.nickname, state.ageGroup, state.answers);
+  const local = {
+    nickname: state.nickname || "응답자",
+    age_group: state.ageGroup,
+    answers: state.answers.slice(),
+    scores,
+    result_code: resultCode,
+    revealed: true,
+    report_text: ""
+  };
+  state.mySubmission = local;
+  state.testStep = "done";
+  window.scrollTo(0, 0);
+  render();
+
+  if (state.hasBackend) {
+    fetch("api/submit", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        nickname: local.nickname,
+        age_group: local.age_group,
+        answers: local.answers,
+        scores,
+        result_code: resultCode
+      })
+    }).then((res) => {
+      if (res.ok) return loadSession(true);
+    }).catch(() => {});
+  }
+}
+
+/* ---------- 어드민 ---------- */
+function renderReportStudio(item) {
+  const card = el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: "📝 이호선 상담소장 스타일 종합 처방 리포트" }),
+    el("p", { class: "sub", text: `${item.nickname}님(${displayAge(item.age_group)})의 기질 4척도·성격 2척도·MBTI 4지표·사랑의 언어·STAI·우울 4요인을 실제 점수 구간별로 조합해 5,500~6,000자 서술형 리포트를 만듭니다. 관계 경계·말투(빠·삐·용)·생활(막·공·나·만)·4주 실천까지, 선택한 생애주기(미혼·청년 / 기혼·중년 / 장년·시니어)에 맞춰 씁니다.` })
+  ]);
+
+  const info = el("p", { class: "sub", style: "margin:8px 0 0;" });
+  if (state.reportText && state.reportTarget) {
+    const len = state.reportText.length;
+    const okRange = len >= 5500 && len <= 6000;
+    info.innerHTML = "";
+    info.appendChild(document.createTextNode(`${state.reportTarget} · `));
+    info.appendChild(el("span", { class: "char-count", text: `${len.toLocaleString()}자` }));
+    info.appendChild(document.createTextNode(` ${okRange ? "✅ 목표 구간(5,500~6,000자)" : "⚠️ 목표 구간(5,500~6,000자) 확인"}${state.reportInfo ? " · " + state.reportInfo : ""}`));
+  }
+  const actions = el("div", { class: "btn-row", style: "margin-top:12px;" });
+
+  if (!state.reportBusy) {
+    actions.appendChild(el("button", {
+      class: "btn btn-primary",
+      style: "width:auto;",
+      text: state.reportText ? "🔁 리포트 다시 생성" : "📝 종합 처방 리포트 생성",
+      onClick: () => {
+        state.reportBusy = true;
+        render();
+        setTimeout(() => {
+          const text = makeReport(item);
+          state.reportText = text;
+          state.reportTarget = `${item.nickname}님 결과`;
+          state.reportInfo = "";
+          state.reportBusy = false;
+          render();
+        }, 30);
+      }
+    }));
+  } else {
+    actions.appendChild(el("p", { class: "sub", text: "리포트를 작성하는 중입니다…" }));
+  }
+  card.appendChild(actions);
+  card.appendChild(info);
+
+  if (state.reportText) {
+    const area = el("textarea", { class: "report-area", rows: "14" });
+    area.value = state.reportText;
+    area.addEventListener("input", (e) => {
+      state.reportText = e.target.value;
+      state.reportInfo = "직접 수정함";
+      card.querySelector(".char-count").textContent = `${e.target.value.length.toLocaleString()}자`;
+    });
+    card.appendChild(el("div", { class: "field", style: "margin-top:12px;" }, [
+      el("label", { text: `리포트 본문 (${state.reportText.length.toLocaleString()}자 · 여기서 바로 고칠 수 있어요)` }),
+      area
+    ]));
+
+    const row = el("div", { class: "btn-row" });
+    row.appendChild(el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "📋 복사",
+      onClick: async (e) => {
+        const ok = await copyText(state.reportText);
+        e.target.textContent = ok ? "✅ 복사됨" : "본문을 길게 눌러 복사해 주세요";
+        setTimeout(() => { e.target.textContent = "📋 복사"; }, 2400);
+      }
+    }));
+    row.appendChild(el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "💾 .txt 저장",
+      onClick: () => saveTextFile(`이호선상담소_pretest_${item.nickname}_종합처방리포트.txt`, state.reportText)
+    }));
+    if (item.id) {
+      row.appendChild(el("button", {
+        class: "btn btn-warm btn-sm",
+        text: "📨 참여자에게 전달(공개)",
+        onClick: async (e) => {
+          const btn = e.target;
+          btn.disabled = true;
+          btn.textContent = "전달 중…";
+          try {
+            const res = await fetch("api/report", {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({ id: item.id, report_text: state.reportText })
+            });
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok || !data.ok) throw new Error(data.error || "전달 실패");
+            btn.textContent = "✅ 참여자 화면에 전달됨";
+            await loadSession(true);
+            setTimeout(() => { btn.textContent = "📨 참여자에게 전달(공개)"; btn.disabled = false; }, 2000);
+          } catch (err) {
+            btn.textContent = "⚠️ 전달 실패 — 다시 시도";
+            btn.disabled = false;
+          }
+        }
+      }));
+    } else {
+      row.appendChild(el("span", { class: "notice", style: "margin:0;", text: "웹 참여자는 앱으로 전달되지 않으니 복사·.txt로 카톡에 보내 주세요." }));
+    }
+    card.appendChild(row);
+    card.appendChild(el("p", { class: "notice", text: "복사가 되지 않으면 본문을 길게 눌러 전체 선택 후 복사해 주세요. .txt 저장은 파일로 내려받아 카톡에 첨부할 수 있습니다." }));
+  }
+  return card;
+}
+
+function renderSubmissionView(item) {
+  const wrap = el("div");
+  const head = el("div", { class: "card" }, [
+    el("h3", { class: "card-title", text: `👤 ${item.nickname} (${displayAge(item.age_group)})` }),
+    el("p", { class: "sub", text: `응답 ${new Date((item.created_at || 0) * 1000).toLocaleString("ko-KR")} · ${item.scores.mbti} · 신뢰도 ${item.scores.consistency ?? 85}%` })
+  ]);
+  const note = el("textarea", { placeholder: "이 참여자에게 함께 남길 한마디 (선택)" });
+  note.value = item.owner_note || "";
+  head.appendChild(el("div", { class: "field" }, [el("label", { text: "한마디 메모" }), note]));
+  head.appendChild(el("div", { class: "btn-row" }, [
+    el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "💾 메모 저장",
+      onClick: async () => {
+        await fetch("api/reveal", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: item.id, revealed: true, owner_note: note.value })
+        });
+        await loadSession(true);
+      }
+    })
+  ]));
+  wrap.appendChild(head);
+  wrap.appendChild(renderReportStudio(item));
+  if (item.report_text) {
+    wrap.appendChild(el("div", { class: "card" }, [
+      el("h3", { class: "card-title", text: "📜 현재 참여자 화면에 공개된 리포트" }),
+      el("p", { class: "sub", text: `${item.report_text.length.toLocaleString()}자` }),
+      el("div", { class: "report-body", text: item.report_text })
+    ]));
+  }
+  wrap.appendChild(renderReport(item, true));
+  return wrap;
+}
+
+function renderDecodeView() {
+  const wrap = el("div");
+  const ta = el("textarea", { placeholder: "LH5- 로 시작하는 결과 코드를 붙여넣으세요 (카톡으로 받은 코드 그대로)" });
+  if (state.decoded) ta.value = state.decoded.result_code;
+  const errBox = el("p", { class: "sub", style: "color:var(--warm);margin-top:8px;" });
+
+  wrap.appendChild(el("div", { class: "card" }, [
+    el("h2", { class: "card-title", text: "결과 코드 해석 · 리포트 발행" }),
+    el("p", { class: "sub", text: "웹(카톡·당근·스레드 링크)에서 검사한 참여자가 보내온 LH5- 코드를 붙여넣으면 전체 점수를 복원해 5,500자 종합 처방 리포트까지 만들 수 있어요." }),
+    el("div", { class: "field" }, [ta]),
+    el("button", {
+      class: "btn btn-primary",
+      text: "코드 해석하기",
+      onClick: () => {
+        try {
+          state.decoded = decodeResultCode(ta.value);
+          state.reportText = "";
+          state.reportTarget = null;
+          state.reportInfo = "";
+          state.targetKind = "decoded";
+          errBox.textContent = "";
+          render();
+        } catch (err) {
+          errBox.textContent = err.message || "코드를 읽을 수 없어요.";
+        }
+      }
+    }),
+    errBox
+  ]));
+
+  if (state.decoded) {
+    wrap.appendChild(renderReportStudio(state.decoded));
+    wrap.appendChild(renderReport(state.decoded, true));
+  }
+  return wrap;
+}
+
+function renderAdmin() {
+  const wrap = el("div");
+
+  const listCard = el("div", { class: "card" }, [
+    el("h2", { class: "card-title", text: `🗂 피클 참여자 결과함 (${state.submissions.length})` }),
+    el("p", { class: "sub", text: "이 목록은 비비킴님 화면에만 보입니다. 참여자에게는 자기 결과만 보여요." })
+  ]);
+  if (!state.submissions.length) {
+    listCard.appendChild(el("p", { class: "sub", text: "아직 앱으로 들어온 참여자가 없습니다. 웹(카톡·당근·스레드 링크) 참여자는 아래 '결과 코드 해석'에서 LH5- 코드로 불러올 수 있어요." }));
+  } else {
+    state.submissions.forEach((s) => {
+      const isSel = state.targetKind === "submission" && state.selectedSubId === s.id;
+      listCard.appendChild(el("div", {
+        class: `sub-item ${isSel ? "active" : ""}`,
+        onClick: () => {
+          state.selectedSubId = s.id;
+          state.targetKind = "submission";
+          state.reportText = s.report_text || "";
+          state.reportTarget = s.report_text ? `${s.nickname}님 결과` : null;
+          state.reportInfo = s.report_text ? "이미 전달된 리포트" : "";
+          render();
+        }
+      }, [
+        el("div", { class: "sub-item-head" }, [
+          el("span", { text: `${s.nickname} (${displayAge(s.age_group)}) · ${s.scores.mbti}` }),
+          el("span", { class: `status-dot ${s.report_text ? "done" : ""}`, text: s.report_text ? "리포트 전달됨" : "리포트 미전달" })
+        ])
+      ]));
+    });
+  }
+  wrap.appendChild(listCard);
+
+  const sel = state.targetKind === "submission" ? state.submissions.find((s) => s.id === state.selectedSubId) : null;
+  if (sel) wrap.appendChild(renderSubmissionView(sel));
+  else wrap.appendChild(renderDecodeView());
+
+  if (state.targetKind === "submission") {
+    const back = el("button", {
+      class: "btn btn-ghost btn-sm",
+      text: "↩ 결과 코드로 리포트 만들기",
+      onClick: () => {
+        state.targetKind = "decoded";
+        state.selectedSubId = null;
+        state.reportText = "";
+        state.reportTarget = null;
+        render();
+      }
+    });
+    wrap.insertBefore(el("div", { style: "margin-bottom:12px;" }, [back]), wrap.firstChild.nextSibling);
+  }
+  wrap.appendChild(disclaimerEl());
+  return wrap;
+}
+
+/* ---------- 렌더 ---------- */
+function isAdmin() {
+  return state.hasBackend ? state.role === "owner" : state.webAdmin;
+}
+
+function render() {
+  const root = document.getElementById("appRoot");
+  root.innerHTML = "";
+  const pill = document.getElementById("rolePill");
+  const tabs = document.getElementById("ownerTabs");
+  const admin = isAdmin();
+
+  if (admin) {
+    pill.textContent = state.hasBackend ? "내 화면(어드민)" : "웹 어드민";
+    tabs.classList.remove("hidden");
+    document.querySelectorAll(".tab-btn").forEach((b) => {
+      b.classList.toggle("active", b.dataset.view === state.view);
+    });
+    if (state.view === "test") root.appendChild(renderTestFlow());
+    else root.appendChild(renderAdmin());
+    return;
+  }
+
+  pill.textContent = "참여자";
+  tabs.classList.add("hidden");
+  if (state.mySubmission) {
+    root.appendChild(renderMemberResult(state.mySubmission));
+  } else {
+    root.appendChild(renderTestFlow());
+  }
+}
+
+async function loadSession() {
+  if (STATIC_ONLY) {
+    state.hasBackend = false;
+    state.isViewOnly = true;
+    render();
+    return;
+  }
+  try {
+    const res = await fetch("api/session", { cache: "no-store" });
+    if (!res.ok) throw new Error("no backend");
+    const data = await res.json();
+    state.hasBackend = true;
+    state.role = data.role === "owner" ? "owner" : "member";
+    if (state.role === "owner") {
+      state.submissions = data.submissions || [];
+      if (!state.selectedSubId && state.submissions.length) state.selectedSubId = state.submissions[0].id;
+    } else {
+      state.submissions = [];
+    }
+    if (data.my_submission) state.mySubmission = data.my_submission;
+  } catch (e) {
+    state.hasBackend = false;
+    state.isViewOnly = true;
+  }
+  render();
+}
+
+/* 시작 */
+(function init() {
+  try {
+    const params = new URLSearchParams(location.search);
+    if (params.get("admin") === "bibi") state.webAdmin = true;
+  } catch (e) {}
+  state.view = "admin";
+
+  document.querySelectorAll(".tab-btn").forEach((b) => {
+    b.addEventListener("click", () => {
+      state.view = b.dataset.view || "admin";
+      render();
+    });
+  });
+
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (!state.hasBackend) return;
+    if (state.testStep === "quiz" && !state.mySubmission) return;
+    loadSession();
+  });
+
+  loadSession();
+})();
+</script>
+</body>
+</html>
