@@ -677,7 +677,8 @@ const state = {
   nickname: "",
   ageGroup: "기혼·중년",
   qIdx: 0,
-  answers: Array(QUESTIONS.length).fill(null)
+  answers: Array(QUESTIONS.length).fill(null),
+  fromResultLink: false
 };
 
 /* ---------- 점수 계산 ---------- */
@@ -1857,6 +1858,83 @@ function saveTextFile(filename, text) {
   setTimeout(() => URL.revokeObjectURL(url), 4000);
 }
 
+/* ---------- 내 결과 링크(?r=결과코드) ---------- */
+function resultBaseUrl() {
+  try {
+    const origin = (location.origin && location.origin !== "null") ? location.origin : "";
+    const path = location.pathname || "";
+    return origin + path;
+  } catch (e) {
+    return "";
+  }
+}
+
+function buildResultLink(code) {
+  return resultBaseUrl() + "?r=" + encodeURIComponent(code || "");
+}
+
+function setResultLinkParam(code) {
+  try {
+    if (window.history && typeof window.history.replaceState === "function") {
+      window.history.replaceState(null, "", buildResultLink(code));
+    }
+  } catch (e) {}
+}
+
+function clearResultLinkParam() {
+  try {
+    if (window.history && typeof window.history.replaceState === "function") {
+      window.history.replaceState(null, "", resultBaseUrl());
+    }
+  } catch (e) {}
+}
+
+/* ?r= 로 들어온 결과 코드 복원. 잘못된 코드면 예외 없이 false를 돌려 일반 시작 화면으로 둔다. */
+function restoreFromResultLink(rawCode) {
+  try {
+    if (!rawCode) return false;
+    const item = decodeResultCode(rawCode);
+    if (!item.result_code || item.result_code.indexOf("LH5-") !== 0) return false;
+    state.mySubmission = item;
+    state.testStep = "done";
+    state.fromResultLink = true;
+    state.webAdmin = false;
+    state.role = "member";
+    state.submissions = [];
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+async function copyResultLink(text) {
+  try {
+    if (typeof navigator !== "undefined" && navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch (e) {}
+  return await copyText(text);
+}
+
+function makeResultLinkButton(item) {
+  const btnText = "🔗 내 결과 링크 복사하기";
+  return el("button", {
+    class: "btn btn-primary btn-sm",
+    text: btnText,
+    onClick: async (e) => {
+      const target = (e && e.target) || null;
+      const url = buildResultLink(item.result_code || "");
+      const ok = await copyResultLink(url);
+      if (target) {
+        target.textContent = ok ? "✅ 결과 링크를 복사했어요 — 카톡에 붙여넣기" : "복사가 안 되면 결과 링크를 길게 눌러 복사해 주세요";
+        setTimeout(() => { target.textContent = btnText; }, 2800);
+      }
+      return ok;
+    }
+  });
+}
+
 function disclaimerEl() {
   return el("p", {
     class: "disclaimer",
@@ -2167,24 +2245,31 @@ function renderResultCodeCard(item, opts) {
     text: "💾 코드 .txt 저장",
     onClick: () => saveTextFile(`이호선상담소_결과코드_${item.nickname}.txt`, code)
   }));
+  /* 내 결과 링크(?r=) 복사 버튼 — 참여자 결과 화면 위·아래 코드 영역에 함께 둔다 */
+  row.appendChild(makeResultLinkButton(item));
   if (isBottom) {
     row.appendChild(el("button", {
       class: "btn btn-ghost btn-sm",
       text: "🔄 처음부터 다시 검사",
       onClick: () => {
         state.mySubmission = null;
+        state.fromResultLink = false;
         state.testStep = "intro";
         state.qIdx = 0;
         state.answers = Array(QUESTIONS.length).fill(null);
+        if (!isAdmin()) clearResultLinkParam();
         render();
       }
     }));
   }
   card.appendChild(row);
+  if (isBottom) {
+    card.appendChild(el("p", { class: "sub", style: "margin-top:10px;font-size:12px;word-break:break-all;", text: "내 결과 링크: " + buildResultLink(code) }));
+  }
   card.appendChild(el("p", {
     class: "notice",
     text: isBottom
-      ? "복사가 안 되는 화면이라면 코드를 길게 눌러 전체 선택 후 복사해 주세요. 코드는 이 화면 맨 위에도 있습니다."
+      ? "복사가 안 되는 화면이라면 코드나 결과 링크를 길게 눌러 전체 선택 후 복사해 주세요. 코드는 이 화면 맨 위에도 있습니다."
       : "복사 버튼이 동작하지 않는 화면이라면, 위 코드를 길게 눌러 선택한 뒤 복사해 주세요."
   }));
   return card;
@@ -2547,6 +2632,8 @@ function submitQuiz() {
   };
   state.mySubmission = local;
   state.testStep = "done";
+  /* 참여자 검사 완료 시 주소창에 결과 링크(?r=)를 반영해 새로고침해도 결과가 유지되게 한다. (어드민 화면은 기존 주소 유지) */
+  if (!isAdmin()) setResultLinkParam(resultCode);
   window.scrollTo(0, 0);
   render();
 
@@ -2831,6 +2918,16 @@ function render() {
 }
 
 async function loadSession() {
+  /* ?r= 결과 링크로 복원한 화면은 항상 참여자 전용 — 서버 세션이 있어도 어드민/타인 목록을 절대 불러오지 않는다 */
+  if (state.fromResultLink) {
+    state.hasBackend = false;
+    state.role = "member";
+    state.webAdmin = false;
+    state.submissions = [];
+    state.isViewOnly = true;
+    render();
+    return;
+  }
   if (STATIC_ONLY) {
     state.hasBackend = false;
     state.isViewOnly = true;
@@ -2861,7 +2958,10 @@ async function loadSession() {
 (function init() {
   try {
     const params = new URLSearchParams(location.search);
-    if (params.get("admin") === "bibi") state.webAdmin = true;
+    const r = params.get("r");
+    const restored = r ? restoreFromResultLink(r) : false;
+    /* 유효한 ?r= 결과 링크로 복원한 경우에는 어드민 파라미터가 함께 있어도 참여자 화면만 보여 준다 */
+    if (!restored && params.get("admin") === "bibi") state.webAdmin = true;
   } catch (e) {}
   state.view = "admin";
 
